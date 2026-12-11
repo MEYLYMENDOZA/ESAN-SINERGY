@@ -1,0 +1,7 @@
+pandas
+openpyxl
+matplotlib
+google-genai
+nicegui
+fastapi
+uvicorn

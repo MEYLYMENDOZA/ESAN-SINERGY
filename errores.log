@@ -1,0 +1,46 @@
+2026-11-23 15:22:00,667 | WARNING | Gemini respondió 503 (límite u ocupado). Espero 10 s y reintento (1/5)...
+2026-11-23 16:17:28,139 | WARNING | Gemini respondió 503 (límite u ocupado). Espero 10 s y reintento (1/5)...
+2026-11-23 16:24:10,606 | WARNING | Gemini respondió 503 (límite u ocupado). Espero 10 s y reintento (1/5)...
+2026-11-23 16:24:22,343 | WARNING | Gemini respondió 503 (límite u ocupado). Espero 20 s y reintento (2/5)...
+2026-11-23 16:24:43,926 | WARNING | Gemini respondió 503 (límite u ocupado). Espero 40 s y reintento (3/5)...
+2026-11-23 16:25:26,045 | WARNING | Gemini respondió 503 (límite u ocupado). Espero 60 s y reintento (4/5)...
+2026-11-23 16:26:45,155 | WARNING | Gemini respondió 503 (límite u ocupado). Espero 10 s y reintento (1/5)...
+2026-11-23 16:26:59,867 | WARNING | Gemini respondió 503 (límite u ocupado). Espero 10 s y reintento (1/5)...
+2026-11-23 16:27:12,030 | WARNING | Gemini respondió 503 (límite u ocupado). Espero 20 s y reintento (2/5)...
+2026-11-23 16:32:51,775 | WARNING | Gemini respondió 503 (límite u ocupado). Espero 10 s y reintento (1/5)...
+2026-11-23 16:41:53,813 | ERROR | Falló la herramienta 'crear_grafico': Tipo de gráfico desconocido: 'pastel'. Usa 'ranking' o 'por_tipo'.
+Traceback (most recent call last):
+  File "C:\Users\victo\OneDrive\Documentos\AGENTE QR_CX ESAN\agente_chat.py", line 70, in envoltura
+    return funcion(*args, **kwargs)
+  File "C:\Users\victo\OneDrive\Documentos\AGENTE QR_CX ESAN\agente_chat.py", line 149, in crear_grafico
+    raise ValueError(f"Tipo de gráfico desconocido: '{tipo_de_grafico}'. Usa 'ranking' o 'por_tipo'.")
+ValueError: Tipo de gráfico desconocido: 'pastel'. Usa 'ranking' o 'por_tipo'.
+2026-11-23 16:41:53,816 | ERROR | Falló la herramienta 'crear_grafico': [WinError 183] No se puede crear un archivo que ya existe: 'C:\\Users\\victo\\AppData\\Local\\Temp\\claude\\289c4b4099814aa5\\f68d8321-5f48-4ba7-9cfa-fee4359c2304\\scratchpad\\bloqueo\\graficos'
+Traceback (most recent call last):
+  File "C:\Users\victo\OneDrive\Documentos\AGENTE QR_CX ESAN\agente_chat.py", line 70, in envoltura
+    return funcion(*args, **kwargs)
+  File "C:\Users\victo\OneDrive\Documentos\AGENTE QR_CX ESAN\agente_chat.py", line 152, in crear_grafico
+    CARPETA_GRAFICOS.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\victo\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [WinError 183] No se puede crear un archivo que ya existe: 'C:\\Users\\victo\\AppData\\Local\\Temp\\claude\\289c4b4099814aa5\\f68d8321-5f48-4ba7-9cfa-fee4359c2304\\scratchpad\\bloqueo\\graficos'
+2026-11-23 16:42:27,201 | ERROR |    ❌ [Programa] La herramienta 'crear_grafico' falló: [WinError 183] No se puede crear un archivo que ya existe: 'C:\\Users\\victo\\AppData\\Local\\Temp\\claude\\289c4b4099814aa5\\f68d8321-5f48-4ba7-9cfa-fee4359c2304\\scratchpad\\bloqueo\\graficos'
+Traceback (most recent call last):
+  File "C:\Users\victo\OneDrive\Documentos\AGENTE QR_CX ESAN\agente_chat.py", line 70, in envoltura
+    return funcion(*args, **kwargs)
+  File "C:\Users\victo\OneDrive\Documentos\AGENTE QR_CX ESAN\agente_chat.py", line 153, in crear_grafico
+    CARPETA_GRAFICOS.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\victo\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [WinError 183] No se puede crear un archivo que ya existe: 'C:\\Users\\victo\\AppData\\Local\\Temp\\claude\\289c4b4099814aa5\\f68d8321-5f48-4ba7-9cfa-fee4359c2304\\scratchpad\\bloqueo\\graficos'
+2026-11-23 22:46:25,037 | WARNING | 6 comentario(s) sospechoso(s): no se envían a la IA ni se usan en el análisis.
+2026-11-23 22:46:40,804 | WARNING | 6 comentario(s) sospechoso(s): no se envían a la IA ni se usan en el análisis.
+2026-11-23 22:53:11,987 | WARNING | 1 comentario(s) sospechoso(s): no se envían a la IA ni se usan en el análisis.
+2026-11-23 23:36:53,134 | WARNING | 6 comentario(s) sospechoso(s): no se envían a la IA ni se usan en el análisis.
+2026-11-23 23:39:27,180 | WARNING | La IA escribió cifras que Python no calculó: 1.37
+2026-11-23 23:39:27,181 | WARNING | La IA escribió cifras que Python no calculó: 73
+2026-11-23 23:39:27,183 | WARNING | Se quitaron del resumen de la IA frases con cifras que Python no calculó: 60, 50

@@ -1,0 +1,338 @@
+[
+  {
+    "correo": "2608772@esan.edu.pe",
+    "codigo": "2608772",
+    "nombre": "Jose Jonathan Aguirre Ruiz",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2606022@esan.edu.pe",
+    "codigo": "2606022",
+    "nombre": "Cesar Sandro Alan Renteria",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "0902058@esan.edu.pe",
+    "codigo": "0902058",
+    "nombre": "Cesar Alegria Barrientos",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2608744@esan.edu.pe",
+    "codigo": "2608744",
+    "nombre": "Paul Santos Almeida Vargas",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2607804@esan.edu.pe",
+    "codigo": "2607804",
+    "nombre": "Kelly Thais Almonacid Laura",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2608775@esan.edu.pe",
+    "codigo": "2608775",
+    "nombre": "Karina Sachi Alvarez Quichiz",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2603046@esan.edu.pe",
+    "codigo": "2603046",
+    "nombre": "Jose Francisco Ayala Carreño",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2605347@esan.edu.pe",
+    "codigo": "2605347",
+    "nombre": "Alonso Caceres Medina",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2603131@esan.edu.pe",
+    "codigo": "2603131",
+    "nombre": "Solansh Tiffany Castañeda Garcia",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2109262@esan.edu.pe",
+    "codigo": "2109262",
+    "nombre": "Jaime Enrique Coral Valdivia",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2608771@esan.edu.pe",
+    "codigo": "2608771",
+    "nombre": "Tulio Franz Drexler Gamarra",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2606950@esan.edu.pe",
+    "codigo": "2606950",
+    "nombre": "Alexander Jose Enriquez Señas",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2602683@esan.edu.pe",
+    "codigo": "2602683",
+    "nombre": "Atenas Thalia Gonzales Torres",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2608378@esan.edu.pe",
+    "codigo": "2608378",
+    "nombre": "Jhonny Guevara Latorre",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2100467@esan.edu.pe",
+    "codigo": "2100467",
+    "nombre": "Genesis Belen Jacobo Cullanco",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2608773@esan.edu.pe",
+    "codigo": "2608773",
+    "nombre": "Carlos Aurelio Luna Vargas",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2608770@esan.edu.pe",
+    "codigo": "2608770",
+    "nombre": "Sergio Andres Manrique Zumaran",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2604351@esan.edu.pe",
+    "codigo": "2604351",
+    "nombre": "Johanna Laura Mendoza Guevara",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2608004@esan.edu.pe",
+    "codigo": "2608004",
+    "nombre": "Harold Alfredo Mogollon Carrion",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2603473@esan.edu.pe",
+    "codigo": "2603473",
+    "nombre": "Ines Medali Moncada Lozano",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2606386@esan.edu.pe",
+    "codigo": "2606386",
+    "nombre": "Zaida Lorena Nicole Noa Alarcon",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2601920@esan.edu.pe",
+    "codigo": "2601920",
+    "nombre": "Jazmin Johana Patiño Perez",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2608774@esan.edu.pe",
+    "codigo": "2608774",
+    "nombre": "Tito Roque Junior Quevedo Guerrero",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2608742@esan.edu.pe",
+    "codigo": "2608742",
+    "nombre": "Jose Carlos Ruiz Ponce",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2508331@esan.edu.pe",
+    "codigo": "2508331",
+    "nombre": "Carlos Alexander Salvador Vergara",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2607538@esan.edu.pe",
+    "codigo": "2607538",
+    "nombre": "Jorge Luis Silva Guerrero",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2608296@esan.edu.pe",
+    "codigo": "2608296",
+    "nombre": "Melissa Alessandra Trinidad Aquise",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "1403092@esan.edu.pe",
+    "codigo": "1403092",
+    "nombre": "Johnny Javier Urbano Barriga",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2607909@esan.edu.pe",
+    "codigo": "2607909",
+    "nombre": "Pedro Andres Velasquez Alarcon",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2607509@esan.edu.pe",
+    "codigo": "2607509",
+    "nombre": "Yuri Yasmin Vera Cari",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2006307@esan.edu.pe",
+    "codigo": "2006307",
+    "nombre": "Alejandro Enrique Vinatea Lopez",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2608749@esan.edu.pe",
+    "codigo": "2608749",
+    "nombre": "Angela Vizcarra Castillo",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2518176@esan.edu.pe",
+    "codigo": "2518176",
+    "nombre": "Yarixa Yuleisy Alzugaray Rodriguez",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "1513859@esan.edu.pe",
+    "codigo": "1513859",
+    "nombre": "Hector Javier Azabache Vasquez",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2514446@esan.edu.pe",
+    "codigo": "2514446",
+    "nombre": "Suleika Nohely Espinoza Bravo",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2509783@esan.edu.pe",
+    "codigo": "2509783",
+    "nombre": "Angie Nicoll Fernandez Anzualdo",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2513718@esan.edu.pe",
+    "codigo": "2513718",
+    "nombre": "Jose Sanders Dway Gonzalez Diaz",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2511407@esan.edu.pe",
+    "codigo": "2511407",
+    "nombre": "Marco Antonio Huaman Mendoza",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2518301@esan.edu.pe",
+    "codigo": "2518301",
+    "nombre": "Edgar Macedo Geronimo",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2509874@esan.edu.pe",
+    "codigo": "2509874",
+    "nombre": "Paul Manuel Mendoza Neira",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "1702445@esan.edu.pe",
+    "codigo": "1702445",
+    "nombre": "Ronald Alberto Mori Palomino",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2517435@esan.edu.pe",
+    "codigo": "2517435",
+    "nombre": "Nicolas Daniel Palomino Cabrejos",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2305071@esan.edu.pe",
+    "codigo": "2305071",
+    "nombre": "Ximena Aracely Rojas Mamani",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2515704@esan.edu.pe",
+    "codigo": "2515704",
+    "nombre": "Jeffrey Rodrigo Saldivar Gómez",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2511194@esan.edu.pe",
+    "codigo": "2511194",
+    "nombre": "Santiago Orlando Sales Gonzales",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "1806037@esan.edu.pe",
+    "codigo": "1806037",
+    "nombre": "Gustavo Adolfo San Miguel Guizado",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2207110@esan.edu.pe",
+    "codigo": "2207110",
+    "nombre": "Irving Jose Sanchez Contreras",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  },
+  {
+    "correo": "2503892@esan.edu.pe",
+    "codigo": "2503892",
+    "nombre": "Andres Jhonatan Zavaleta Jara",
+    "promocion": "2026-1",
+    "maestria": "Maestría en Supply Management"
+  }
+]
