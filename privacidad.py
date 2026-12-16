@@ -97,3 +97,11 @@ def _marca_numero(m: re.Match) -> str:
         return "[teléfono]"
     # 7–8 dígitos sin prefijo: lo resuelve la regla de códigos de alumno.
     return m.group(0)
+
+def anonimizar_texto(texto: str) -> str:
+    if not texto:
+        return ""
+    limpio = re.sub(r"[\w.+-]+@[\w-]+\.[\w.-]+", "[CORREO_OCULTO]", texto)
+    limpio = re.sub(r"\b\d{6,8}\b", "[CODIGO_OCULTO]", limpio)
+    limpio = re.sub(r"\+?\d[\d\s-]{7,14}\d", "[TELEFONO_OCULTO]", limpio)
+    return limpio

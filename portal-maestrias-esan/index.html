@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal de Maestrías ESAN — Intranet Académica</title>
+  <title>Maestría en Supply Management — Intranet Académica ESAN</title>
   <link rel="icon" href="data:," />
   <style>
     :root {
@@ -181,11 +181,56 @@
       color: var(--ink);
       font-size: 0.92rem;
       outline: none;
+      width: 100%;
     }
 
     .field input:focus,
     .field select:focus {
       border-color: var(--red);
+    }
+
+    .pwd-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .pwd-input-wrap input {
+      padding-right: 40px;
+    }
+
+    .btn-eye-toggle {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-eye-toggle:hover {
+      color: var(--ink);
+      background: rgba(148, 163, 184, 0.14);
+    }
+
+    input[type="password"]::-ms-reveal,
+    input[type="password"]::-ms-clear {
+      display: none !important;
+    }
+
+    input[type="password"]::-webkit-credentials-auto-fill-button {
+      visibility: hidden;
+      display: none !important;
+      pointer-events: none;
     }
 
     .field-hint {
@@ -224,6 +269,22 @@
 
     .btn-primary:hover {
       background: var(--red-dark);
+    }
+
+    .btn-link-subtle {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      padding: 6px 4px;
+    }
+
+    .btn-link-subtle:hover {
+      color: var(--red);
     }
 
     /* ================= PORTAL ================= */
@@ -300,12 +361,16 @@
       padding: 6px 10px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
-    .nav-pill:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.18);
+    .nav-pill:hover,
+    .nav-pill.active-nav {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
     }
 
     .topbar-actions {
@@ -359,12 +424,6 @@
       font-size: clamp(1.45rem, 2.5vw, 2.1rem);
       font-weight: 800;
       line-height: 1.2;
-    }
-
-    .hero-banner p {
-      margin-top: 10px;
-      color: #cbd5e1;
-      font-size: 0.93rem;
     }
 
     .hero-actions {
@@ -428,7 +487,7 @@
     }
 
     .student-card .val {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: #ffffff;
       margin-bottom: 10px;
@@ -442,37 +501,6 @@
       padding: 26px 0 64px;
     }
 
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    .stat-box {
-      background: var(--card-bg);
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--red);
-      border-radius: var(--radius-md);
-      padding: 15px 16px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .stat-box small {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .stat-box strong {
-      display: block;
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--ink);
-      margin-top: 4px;
-    }
-
     .card {
       background: var(--card-bg);
       border: 1px solid var(--line);
@@ -480,7 +508,7 @@
       padding: 20px;
       box-shadow: var(--shadow-sm);
       margin-bottom: 18px;
-      scroll-margin-top: 76px;
+      scroll-margin-top: 86px;
     }
 
     .card-header-row {
@@ -518,24 +546,6 @@
       color: var(--muted);
     }
 
-    .btn-malla-actual {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 13px;
-      border-radius: var(--radius-sm);
-      background: var(--red);
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 0.8rem;
-      font-weight: 700;
-      transition: background 0.15s ease;
-    }
-
-    .btn-malla-actual:hover {
-      background: var(--red-dark);
-    }
-
     .module-links {
       display: flex;
       flex-direction: column;
@@ -567,6 +577,78 @@
       font-weight: 700;
       color: var(--red);
       white-space: nowrap;
+    }
+
+    /* ================= TIMELINE FECHAS DE MATRÍCULA & COMUNICACIONES ================= */
+    .timeline-block {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .timeline-block-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .timeline-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-left: 4px;
+    }
+
+    .timeline-list::before {
+      content: "";
+      position: absolute;
+      left: 14px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: var(--line);
+    }
+
+    .timeline-item {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .timeline-dot {
+      position: relative;
+      z-index: 1;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 3px solid var(--blue-esic);
+      background: var(--card-bg);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .timeline-dot.active-red {
+      border-color: var(--red);
+    }
+
+    .timeline-content strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .timeline-content span {
+      display: block;
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
     /* ================= MALLA CURRICULAR Y CURSOS DICTADOS ACTUALMENTE ================= */
@@ -735,10 +817,17 @@
 
     .trip-calendar-layout {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-columns: 1.02fr 0.98fr;
       gap: 18px;
       align-items: start;
-      margin-top: 6px;
+      margin-top: 14px;
+    }
+
+    .cal-card-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px;
     }
 
     .cal-header-bar {
@@ -751,16 +840,17 @@
     }
 
     .cal-header-bar strong {
-      font-size: 0.92rem;
+      font-size: 0.96rem;
       font-weight: 800;
     }
 
     .cal-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.75rem;
+      gap: 10px;
+      font-size: 0.74rem;
       color: var(--muted);
+      margin-bottom: 12px;
     }
 
     .leg-item {
@@ -796,27 +886,27 @@
     .cal-weekdays {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
+      gap: 6px;
       text-align: center;
       font-size: 0.74rem;
       font-weight: 700;
       color: var(--muted);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
+      gap: 6px;
     }
 
     .cal-day-btn {
-      height: 36px;
-      border-radius: 7px;
+      height: 38px;
+      border-radius: 8px;
       border: 1px solid var(--line);
-      background: var(--surface);
+      background: var(--card-bg);
       color: var(--ink);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -852,26 +942,26 @@
       color: #93c5fd;
     }
 
-    .cal-day-btn.user-extra-red {
-      outline: 2px solid var(--red-dark);
-      box-shadow: 0 0 0 2px rgba(212, 17, 52, 0.25);
+    .cal-day-btn.user-extra-day {
+      outline: 2px solid #059669;
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.22);
     }
 
     .agenda-panel {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
-      padding: 14px 16px;
+      padding: 16px 18px;
     }
 
     .agenda-panel h4 {
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       font-weight: 800;
       margin-bottom: 4px;
     }
 
     .agenda-panel p {
-      font-size: 0.8rem;
+      font-size: 0.81rem;
       color: var(--muted);
       margin-bottom: 12px;
     }
@@ -882,16 +972,8 @@
       gap: 10px;
     }
 
-    .agenda-actions-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 4px;
-    }
-
     .btn-gcal {
-      flex: 1;
-      min-width: 170px;
+      width: 100%;
       padding: 10px 14px;
       border-radius: var(--radius-sm);
       border: none;
@@ -918,7 +1000,6 @@
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 4px;
     }
 
     .btn-gcal-all:hover {
@@ -929,6 +1010,7 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
+      margin-top: 8px;
       margin-bottom: 12px;
     }
 
@@ -975,13 +1057,13 @@
       justify-content: space-between;
       gap: 8px;
       background: var(--card-bg);
-      border-left: 3px solid var(--red);
+      border-left: 3px solid #059669;
       border-top: 1px solid var(--line-soft);
       border-right: 1px solid var(--line-soft);
       border-bottom: 1px solid var(--line-soft);
       border-radius: 6px;
       padding: 7px 10px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 600;
     }
 
@@ -1071,7 +1153,7 @@
       background: #15803d;
     }
 
-    /* ================= MODAL TRÁMITE / CONSTANCIA ================= */
+    /* ================= MODAL TRÁMITE / CONSTANCIA / CAMBIO CLAVE / PANEL ADMIN ================= */
     .doc-modal-backdrop {
       display: none;
       position: fixed;
@@ -1095,6 +1177,135 @@
       border-radius: var(--radius-lg);
       padding: 22px;
       box-shadow: var(--shadow-md);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .admin-modal-card {
+      width: min(780px, 100%);
+    }
+
+    .admin-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .admin-kpi-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .admin-kpi-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .admin-kpi-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .admin-chart-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .admin-chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 120px;
+      padding-top: 12px;
+    }
+
+    .admin-bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .admin-bar-fill {
+      width: 100%;
+      max-width: 44px;
+      background: var(--red);
+      border-radius: 6px 6px 0 0;
+      min-height: 6px;
+      transition: height 0.2s ease;
+    }
+
+    .admin-bar-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .admin-bar-lbl {
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .admin-faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .admin-faq-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      font-size: 0.8rem;
+    }
+
+    .admin-faq-count {
+      background: var(--red-soft);
+      color: var(--red);
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      white-space: nowrap;
+    }
+
+    .modal-close-btn {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-radius: var(--radius-sm);
+      padding: 4px 10px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .modal-close-btn:hover {
+      border-color: var(--red);
+      color: var(--red);
     }
 
     /* ================= BOT WIDGET ================= */
@@ -1103,7 +1314,7 @@
       right: 18px;
       bottom: 18px;
       z-index: 40;
-      display: inline-flex;
+      display: none;
       align-items: center;
       gap: 8px;
       background: var(--red);
@@ -1228,6 +1439,17 @@
       color: #ffffff;
     }
 
+    .bot-inline-link {
+      color: var(--red);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .bot-inline-link:hover {
+      color: var(--red-dark);
+    }
+
     .bot-form {
       display: flex;
       gap: 8px;
@@ -1308,11 +1530,11 @@
         padding: 32px 24px;
       }
       .hero-grid,
-      .stats-row,
       .curr-extra-grid,
       .trip-info-grid,
       .trip-calendar-layout,
-      .coord-card {
+      .coord-card,
+      .admin-kpi-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -1325,19 +1547,23 @@
         <span class="brand-badge">
           <img class="esan-logo-img" src="../images/logoUNIVERS.ESAN-021.png" alt="Logo Universidad ESAN" />
           <span class="topbar-logo" style="display:none;">ESAN</span>
-          <span>INTRANET ACADÉMICA · ESAN</span>
+          <span>INTRANET ACADÉMICA · SUPPLY MANAGEMENT</span>
         </span>
         <div class="login-hero">
-          <h1>Portal de Maestrías <span>ESAN</span></h1>
+          <h1>Maestría en <span>Supply Management</span></h1>
           <p>
-            Acceso privado por código de alumno. Consulta tu maestría asignada, revisa los cursos dictados actualmente y la malla actual, accede a trámites oficiales, agenda en Google Calendar y contacta a tu coordinación.
+            Acceso privado por código de alumno para la Maestría en Supply Management. Revisa los cursos vigentes, accede a trámites oficiales, agenda el viaje de mayo 2027 en Google Calendar y contacta a coordinación.
           </p>
         </div>
 
         <div class="login-features">
           <div class="login-feat">
             <strong>Agenda en Google Calendar</strong>
-            <span>Agenda de golpe los días marcados o programa el día exacto que elijas.</span>
+            <span>Agenda de golpe los días marcados o programa el rango adicional que elijas.</span>
+          </div>
+          <div class="login-feat">
+            <strong>Malla de Supply Management</strong>
+            <span>Consulta las 37 asignaturas de gestión y estrategia de cadena de suministro.</span>
           </div>
         </div>
       </div>
@@ -1349,13 +1575,8 @@
         <p class="subtitle">Ingresa tu correo institucional (@esan.edu.pe) o código de alumno.</p>
 
         <div id="login-error" class="login-error"></div>
-        <div id="web-reset-notice" style="display:none; background:rgba(212,17,52,0.08); border:1px solid var(--red); border-radius:var(--radius-sm); padding:12px 14px; margin-bottom:14px; font-size:0.84rem; color:var(--ink);">
-          <div style="font-weight:800; color:var(--red); margin-bottom:4px;">● Restablece tu contraseña en el portal</div>
-          <p id="web-reset-notice-text" style="color:var(--muted); margin-bottom:10px; font-size:0.81rem;">
-            Cerraste tu primera sesión ingresada con tu código. Restablece tu contraseña aquí mismo (mínimo 8 caracteres, mayúscula, minúsculas, número y carácter especial).
-          </p>
-          <button type="button" id="btn-notice-reset-now" class="btn-primary" style="padding:8px 12px; font-size:0.82rem;">Restablecer contraseña ahora</button>
-        </div>
+
+        <div id="web-reset-notice" style="display:none; background:rgba(212,17,52,0.07); border:1px solid rgba(212,17,52,0.35); border-radius:var(--radius-sm); padding:11px 13px; margin-bottom:14px; font-size:0.82rem; color:var(--ink);"></div>
 
         <form id="login-form" autocomplete="off">
           <div class="field">
@@ -1369,58 +1590,70 @@
               autocorrect="off"
               autocapitalize="off"
               spellcheck="false"
-              placeholder="Ej. 2607889@esan.edu.pe o 2607889"
+              placeholder="Ej. 2608772@esan.edu.pe o 2608772"
               required
             />
           </div>
 
           <div class="field">
             <label for="esan_clave_input">Contraseña (código de alumno)</label>
-            <input
-              id="esan_clave_input"
-              name="esan_clave_field"
-              type="text"
-              autocomplete="off"
-              autocorrect="off"
-              autocapitalize="off"
-              spellcheck="false"
-              data-lpignore="true"
-              style="-webkit-text-security: disc; -moz-text-security: disc; text-security: disc;"
-              placeholder="Ingresa tu código de alumno"
-              required
-            />
-            <span class="field-hint">Ingresa tu código de alumno o correo institucional.</span>
+            <div class="pwd-input-wrap">
+              <input
+                id="esan_clave_input"
+                name="esan_clave_field"
+                type="password"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+                data-lpignore="true"
+                placeholder="Ingresa tu código de alumno o contraseña"
+                required
+              />
+              <button
+                type="button"
+                class="btn-eye-toggle"
+                data-target-pwd="esan_clave_input"
+                aria-label="Mostrar u ocultar contraseña"
+                title="Mostrar u ocultar contraseña"
+              ></button>
+            </div>
+            <span class="field-hint">Usa tu código de alumno en tu primer ingreso o tu contraseña actualizada.</span>
           </div>
 
-          <button type="submit" id="btn-login-submit" class="btn-primary">Ingresar a mi maestría</button>
-          <button type="button" id="btn-open-reset-pwd" class="btn-ghost" style="width:100%; margin-top:10px; color:var(--ink); border-color:var(--line); background:var(--surface);">Restablecer o cambiar contraseña</button>
+          <button type="submit" id="btn-login-submit" class="btn-primary">Ingresar a Supply Management</button>
+
+          <div style="margin-top:10px; text-align:center;">
+            <button type="button" id="btn-open-reset-pwd" class="btn-link-subtle">Cambiar o restablecer contraseña</button>
+          </div>
         </form>
       </div>
     </div>
   </section>
 
   <div id="portal-app">
-    <header class="topbar">
+    <header class="topbar" id="site-topbar">
       <div class="wrap topbar-inner">
         <div class="topbar-brand">
           <img class="esan-logo-img" src="../images/logoUNIVERS.ESAN-021.png" alt="Universidad ESAN" />
           <span class="topbar-logo" style="display:none;">ESAN</span>
           <div class="topbar-title">
-            <strong id="top-program-name">Maestría</strong>
+            <strong id="top-program-name">Maestría en Supply Management</strong>
             <span id="top-student-info">Alumno</span>
           </div>
         </div>
 
         <nav class="topbar-nav" aria-label="Secciones del portal">
-          <a class="nav-pill" href="#sec-academico">1. Académico</a>
-          <a class="nav-pill" href="#sec-malla">2. Cursos y malla actual</a>
-          <a class="nav-pill" href="#sec-viaje">3. Viaje internacional</a>
-          <a class="nav-pill" href="#sec-tramites">4. Trámites</a>
-          <a class="nav-pill" href="#sec-grado">5. Grado y tesis</a>
-          <a class="nav-pill" href="#sec-coordinacion">6. Contacto</a>
+          <button type="button" class="nav-pill" data-target-sec="sec-academico" data-seccion="academico">1. Académico</button>
+          <button type="button" class="nav-pill" data-target-sec="sec-malla" data-seccion="malla">2. Cursos y malla actual</button>
+          <button type="button" class="nav-pill" data-target-sec="sec-viaje" data-seccion="viaje">3. Viaje internacional</button>
+          <button type="button" class="nav-pill" data-target-sec="sec-tramites" data-seccion="tramites">4. Trámites</button>
+          <button type="button" class="nav-pill" data-target-sec="sec-grado" data-seccion="grado">5. Grado y tesis</button>
+          <button type="button" class="nav-pill" data-target-sec="sec-coordinacion" data-seccion="coordinacion">6. Contacto</button>
         </nav>
 
         <div class="topbar-actions">
+          <button type="button" class="btn-ghost" id="btn-open-admin" style="display:none;">Panel admin</button>
           <button type="button" class="btn-ghost" id="btn-theme">Tema claro/oscuro</button>
           <button type="button" class="btn-ghost" id="btn-logout">Cerrar sesión</button>
         </div>
@@ -1430,9 +1663,8 @@
     <section class="hero-banner">
       <div class="wrap hero-grid">
         <div>
-          <span class="program-tag" id="hero-tag">PROGRAMA ASIGNADO</span>
-          <h2 id="hero-title">Cargando maestría...</h2>
-          <p id="hero-focus"></p>
+          <span class="program-tag" id="hero-tag">MAESTRÍA EN SUPPLY MANAGEMENT</span>
+          <h2 id="hero-title">Maestría en Supply Management</h2>
           <div class="hero-actions" id="hero-direct-actions"></div>
         </div>
 
@@ -1447,14 +1679,46 @@
     </section>
 
     <main class="wrap portal-main">
-
-
       <section class="card" id="sec-academico">
         <div class="card-header-row">
           <h3>1. Módulo Académico</h3>
           <span class="card-subtitle">Calendario, reglamentos y normativa del programa</span>
         </div>
         <div class="module-links" id="mod-academico-links"></div>
+
+        <div class="timeline-block">
+          <div class="timeline-block-title">Fechas de matrícula</div>
+          <div class="timeline-list">
+            <div class="timeline-item">
+              <span class="timeline-dot active-red"></span>
+              <div class="timeline-content">
+                <strong>2.º periodo</strong>
+                <span>Del 26 al 30 de octubre de 2026</span>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div class="timeline-content">
+                <strong>3.er periodo</strong>
+                <span>Del 7 al 11 de junio de 2027</span>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div class="timeline-content">
+                <strong>4.º periodo</strong>
+                <span>Del 15 al 17 de diciembre de 2027 y del 6 al 7 de enero de 2028</span>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div class="timeline-content">
+                <strong>5.º periodo</strong>
+                <span>Del 26 al 30 de junio de 2028</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="card" id="sec-malla">
@@ -1463,15 +1727,6 @@
             <h3>2. Cursos Dictados Actualmente</h3>
             <span class="card-subtitle" id="curr-subtitle">Asignaturas vigentes y estructura por periodo (desplázate para ver todos los cursos)</span>
           </div>
-          <a
-            id="btn-ver-malla-actual"
-            class="btn-malla-actual"
-            href="https://docs.google.com/document/d/1ZrgJazcD3qxuHreY6aQIMlSOngzy1Hz_FY_ZXlZjuxA/edit?tab=t.0"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Ver malla actual ↗
-          </a>
         </div>
         <div class="curriculum-summary-bar" id="curr-summary-bar"></div>
         <div class="period-tabs" id="curr-period-tabs"></div>
@@ -1496,7 +1751,7 @@
       <section class="card" id="sec-viaje">
         <div class="card-header-row">
           <h3>3. Módulo Viaje Internacional — España (Mayo 2027)</h3>
-          <span class="card-subtitle">Agenda de golpe todos los días marcados o selecciona el día exacto que deseas agendar</span>
+          <span class="card-subtitle">Agenda de golpe todo el viaje o agrega una fecha/rango adicional en Google Calendar</span>
         </div>
 
         <div class="trip-notice">
@@ -1506,29 +1761,65 @@
         <div class="trip-info-grid">
           <div class="trip-box">
             <strong>Madrid · ESIC</strong>
-            <p>10 días de clases y actividades académicas del programa (azul).</p>
+            <p>10 días de clases en el campus de Pozuelo de Alarcón (Av. de Valdenigrales, s/n) (azul).</p>
           </div>
           <div class="trip-box">
             <strong>Barcelona · Escola Europea</strong>
-            <p>4 días de clases especializadas y actividades del programa (rojo).</p>
+            <p>4 días de clases, con viaje en barco Barcelona–Roma, ida y vuelta (rojo).</p>
           </div>
           <div class="trip-box">
             <strong>Llegada a Madrid</strong>
             <p>Día marcado entre puntos (6 de mayo de 2027) previo a las sesiones en Madrid.</p>
           </div>
+          <div class="trip-box">
+            <strong>Alojamiento</strong>
+            <p>Eliges libremente (hotel, Airbnb u otro), de preferencia cerca del campus. En el barco, cabina compartida a cargo de Escola Europea.</p>
+          </div>
+          <div class="trip-box">
+            <strong>Vestimenta</strong>
+            <p>Primer día: ropa cómoda. Clases: business casual. Visitas empresariales: pantalón, polo de manga larga y zapatillas. Clausura: formal.</p>
+          </div>
         </div>
 
-        <div class="module-links" id="mod-viaje-links" style="margin-bottom:16px;"></div>
+        <div class="module-links" id="mod-viaje-links"></div>
+
+        <div class="timeline-block">
+          <div class="timeline-block-title">Qué se te comunica y cuándo</div>
+          <div class="timeline-list">
+            <div class="timeline-item">
+              <span class="timeline-dot active-red"></span>
+              <div class="timeline-content">
+                <strong>Enero 2027</strong>
+                <span>Ratificación de fechas e información complementaria de Barcelona.</span>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div class="timeline-content">
+                <strong>Marzo y abril 2027</strong>
+                <span>Detalles del embarque y desembarque en el puerto de Barcelona.</span>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div class="timeline-content">
+                <strong>Abril 2027</strong>
+                <span>Entrega de cartas firmadas por el Director de ESIC, que indican que tu viaje es académico.</span>
+              </div>
+            </div>
+          </div>
+        </div>
 
         <div class="trip-calendar-layout">
-          <div>
+          <div class="cal-card-box">
             <div class="cal-header-bar">
               <strong id="cal-month-label">Mayo 2027</strong>
-              <div class="cal-legend">
-                <span class="leg-item"><span class="leg-swatch-red"></span> Barcelona · Escola Europea (4 días)</span>
-                <span class="leg-item"><span class="leg-swatch-blue"></span> Madrid · ESIC (10 días)</span>
-                <span class="leg-item"><span class="leg-swatch-dotted"></span> Llegada a Madrid</span>
-              </div>
+            </div>
+
+            <div class="cal-legend">
+              <span class="leg-item"><span class="leg-swatch-red"></span> Barcelona · Escola Europea (4 días)</span>
+              <span class="leg-item"><span class="leg-swatch-blue"></span> Madrid · ESIC (10 días)</span>
+              <span class="leg-item"><span class="leg-swatch-dotted"></span> Llegada a Madrid</span>
             </div>
 
             <div class="cal-weekdays">
@@ -1539,10 +1830,10 @@
 
           <div class="agenda-panel">
             <h4>Agenda de viaje en Google Calendar</h4>
-            <p>Agenda de golpe todos los días marcados (rojo + azul + llegada), por separado según su color o haz clic en un día para agendarlo.</p>
+            <p>Primero agenda todo el viaje marcado (o por grupo) y, si el alumno tiene una fecha o rango adicional, prográmalo por su cuenta en Google Calendar.</p>
 
-            <button type="button" class="btn-gcal-all" id="btn-gcal-default-only" style="margin-top:0; margin-bottom:8px;">
-              1) Agendar de golpe todos los días marcados (Rojo + Azul + Llegada)
+            <button type="button" class="btn-gcal-all" id="btn-gcal-default-only">
+              1) Agendar todo el viaje marcado (Rojo + Azul + Llegada)
             </button>
 
             <div class="group-buttons-row">
@@ -1553,28 +1844,26 @@
 
             <form class="agenda-form-stack" id="agenda-form">
               <div class="field" style="margin-bottom:0;">
-                <label for="agenda-fecha">Fecha de inicio del rango (Mayo 2027)</label>
+                <label for="agenda-fecha">Fecha adicional / inicio (Mayo 2027)</label>
                 <input id="agenda-fecha" type="date" min="2027-05-01" max="2027-05-31" required />
               </div>
 
               <div class="field" style="margin-bottom:0;">
-                <label for="agenda-fecha-fin">Fecha de fin del rango (Mayo 2027)</label>
+                <label for="agenda-fecha-fin">Fecha adicional / fin (Mayo 2027)</label>
                 <input id="agenda-fecha-fin" type="date" min="2027-05-01" max="2027-05-31" required />
               </div>
 
               <div class="field" style="margin-bottom:0;">
-                <label for="agenda-motivo">Actividad o nota para el rango seleccionado</label>
+                <label for="agenda-motivo">Actividad o nota adicional del alumno</label>
                 <select id="agenda-motivo">
-                  <option value="Rango de viaje / actividades académicas">Rango de viaje / actividades académicas</option>
+                  <option value="Fecha adicional del alumno · Viaje España">Fecha adicional del alumno · Viaje España</option>
                   <option value="Sesiones en Madrid · ESIC">Sesiones en Madrid · ESIC</option>
                   <option value="Sesiones en Barcelona · Escola Europea">Sesiones en Barcelona · Escola Europea</option>
                   <option value="Trámite migratorio / vuelos y alojamiento">Trámite migratorio / vuelos y alojamiento</option>
                 </select>
               </div>
 
-              <div class="agenda-actions-row">
-                <button type="submit" class="btn-gcal">2) Agendar rango en Google Calendar</button>
-              </div>
+              <button type="submit" class="btn-gcal">2) Agendar fecha adicional en Google Calendar</button>
             </form>
 
             <div class="agenda-saved-list" id="agenda-saved-list"></div>
@@ -1610,7 +1899,7 @@
     <footer class="site-footer">
       <div class="wrap">
         <div>
-          <div>Universidad ESAN · Portal de Maestrías</div>
+          <div>Universidad ESAN · Maestría en Supply Management</div>
           <div class="footer-channels" aria-label="Canales oficiales de Maestrías ESAN">
             <a class="footer-channel-link" href="https://whatsapp.com/channel/0029Vb7WtaY9cDDcALmV0j0P" target="_blank" rel="noopener noreferrer">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.36.12 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.78 1.48h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.49-8.41zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.84 9.84 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 7c0 5.45-4.44 9.89-9.89 9.89zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
@@ -1626,35 +1915,82 @@
             </a>
           </div>
         </div>
-        <span id="footer-program-info">Intranet Académica</span>
+        <span id="footer-program-info">Maestría en Supply Management · Intranet Académica</span>
       </div>
     </footer>
   </div>
 
+  <!-- MODAL PANEL ADMINISTRATIVO -->
+  <div class="doc-modal-backdrop" id="admin-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+    <div class="doc-modal-card admin-modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px;">
+        <span style="font-weight:800; color:var(--red); font-size:0.82rem;">● PANEL ADMINISTRATIVO · SUPPLY MANAGEMENT</span>
+        <button type="button" id="admin-modal-close" class="modal-close-btn" aria-label="Cerrar panel">✕ Cerrar</button>
+      </div>
+      <h4 id="admin-modal-title" style="font-size:1.08rem; font-weight:800; margin-bottom:10px;">Métricas, vistas de alumnos y preguntas frecuentes</h4>
+
+      <div class="admin-kpi-grid" id="admin-kpi-grid"></div>
+
+      <div class="admin-chart-wrap">
+        <div style="font-size:0.82rem; font-weight:800; margin-bottom:4px;">Vistas de la plataforma (leads / sesiones y secciones)</div>
+        <div class="admin-chart-bars" id="admin-chart-bars"></div>
+      </div>
+
+      <div>
+        <div style="font-size:0.82rem; font-weight:800; margin-bottom:8px;">Preguntas más frecuentes realizadas por los alumnos</div>
+        <div class="admin-faq-list" id="admin-faq-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CAMBIO / RESTABLECIMIENTO DE CONTRASEÑA -->
   <div class="doc-modal-backdrop" id="pwd-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pwd-modal-title">
     <div class="doc-modal-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <span style="font-weight:800; color:var(--red); font-size:0.85rem;">● SEGURIDAD DE CUENTA · CAMBIO DE CONTRASEÑA</span>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
+        <span style="font-weight:800; color:var(--red); font-size:0.82rem;">● SEGURIDAD DE CUENTA · CAMBIO DE CONTRASEÑA</span>
+        <button type="button" id="pwd-modal-close" class="modal-close-btn" aria-label="Salir">✕ Salir</button>
       </div>
       <h4 id="pwd-modal-title" style="font-size:1.05rem; font-weight:800; margin-bottom:6px;">Actualiza tu contraseña predeterminada</h4>
       <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">
         Por seguridad, tu contraseña inicial es tu código de alumno. Configura una nueva contraseña de <strong>mínimo 8 caracteres</strong> que incluya <strong>mayúsculas</strong>, <strong>minúsculas</strong> y <strong>números o caracteres especiales</strong>, y no sea igual a tu código.
       </p>
       <div id="pwd-modal-error" class="login-error"></div>
-      <form id="pwd-change-form">
+      <form id="pwd-change-form" autocomplete="off">
         <div class="field">
           <label for="new-password-input">Nueva contraseña</label>
-          <input id="new-password-input" type="password" autocomplete="new-password" placeholder="Ej. Supply2026!" required />
+          <div class="pwd-input-wrap">
+            <input id="new-password-input" type="password" autocomplete="new-password" placeholder="Ej. Supply2026!" required />
+            <button
+              type="button"
+              class="btn-eye-toggle"
+              data-target-pwd="new-password-input"
+              aria-label="Mostrar u ocultar nueva contraseña"
+              title="Mostrar u ocultar nueva contraseña"
+            ></button>
+          </div>
         </div>
         <div class="field">
           <label for="confirm-password-input">Confirmar nueva contraseña</label>
-          <input id="confirm-password-input" type="password" autocomplete="new-password" placeholder="Repite tu nueva contraseña" required />
+          <div class="pwd-input-wrap">
+            <input id="confirm-password-input" type="password" autocomplete="new-password" placeholder="Repite tu nueva contraseña" required />
+            <button
+              type="button"
+              class="btn-eye-toggle"
+              data-target-pwd="confirm-password-input"
+              aria-label="Mostrar u ocultar confirmación de contraseña"
+              title="Mostrar u ocultar confirmación de contraseña"
+            ></button>
+          </div>
         </div>
-        <button type="submit" class="btn-primary">Guardar nueva contraseña y continuar</button>
+        <div style="display:flex; gap:8px; margin-top:4px;">
+          <button type="button" id="pwd-modal-cancel" class="btn-ghost" style="color:var(--ink); border-color:var(--line); background:var(--surface); padding:11px 14px;">Salir</button>
+          <button type="submit" class="btn-primary" style="flex:1;">Guardar nueva contraseña</button>
+        </div>
       </form>
     </div>
   </div>
 
+  <!-- MODAL TRÁMITE / CONSTANCIA -->
   <div class="doc-modal-backdrop" id="doc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="doc-modal-doc-title">
     <div class="doc-modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -1683,31 +2019,287 @@
     <span>Asistente ESAN</span>
   </button>
 
-  <aside class="bot-panel" id="bot-panel" aria-label="Asistente de la maestría">
+  <aside class="bot-panel" id="bot-panel" aria-label="Asistente de Supply Management">
     <div class="bot-header">
       <div>
-        <strong id="bot-title">Asistente de tu Maestría</strong>
+        <strong id="bot-title">Asistente · Maestría en Supply Management</strong>
         <span id="bot-sub">Consultas del programa</span>
       </div>
       <button type="button" class="bot-close" id="bot-close" aria-label="Cerrar asistente">✕</button>
     </div>
 
     <div class="bot-quick-prompts">
-      <button type="button" class="bot-quick-btn" data-q="¿Cuáles son los cursos dictados actualmente?">Cursos dictados</button>
-      <button type="button" class="bot-quick-btn" data-q="¿Qué grado y certificaciones otorga mi maestría?">Grado y certificados</button>
-      <button type="button" class="bot-quick-btn" data-q="¿Qué fechas tiene el viaje internacional en mayo 2027?">Viaje mayo 2027</button>
-      <button type="button" class="bot-quick-btn" data-q="¿Cuál es el contacto de coordinación?">Coordinación</button>
+      <button type="button" class="bot-quick-btn" data-q="¿Cuál es el % en el reporte de originalidad suma la similitud?">Similitud tesis</button>
+      <button type="button" class="bot-quick-btn" data-q="¿Dónde está el reglamento general de maestrías?">Reglamento</button>
+      <button type="button" class="bot-quick-btn" data-q="¿Cuáles son los costos referenciales de retiro y reincorporación?">Retiro / Reinc.</button>
+      <button type="button" class="bot-quick-btn" data-q="¿Cuál es el nivel mínimo de segundo idioma exigido?">Idioma</button>
     </div>
 
     <div class="bot-messages" id="bot-messages"></div>
 
     <form class="bot-form" id="bot-form">
-      <input id="bot-input" type="text" placeholder="Escribe tu consulta sobre tu maestría..." autocomplete="off" required />
+      <input id="bot-input" type="text" placeholder="Escribe tu consulta sobre Supply Management..." autocomplete="off" required />
       <button type="submit">Enviar</button>
     </form>
   </aside>
 
   <script>
+    const PROGRAMA_OBJETIVO = "Maestría en Supply Management";
+    const ADMIN_EMAIL = "maestrías.especializadas@esan.edu.pe";
+    const ADMIN_PASSWORD = "maestrías123!";
+    let isAdminSession = false;
+
+    function normalizarCorreoAdmin(val) {
+      return String(val || "")
+        .trim()
+        .toLowerCase()
+        .normalize("NFC")
+        .replace(/\s+/g, "");
+    }
+
+    const API_BASE = window.location.origin && window.location.origin.startsWith("http")
+      ? window.location.origin
+      : "http://127.0.0.1:8000";
+
+    const EYE_OPEN_SVG = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+    const EYE_CLOSED_SVG = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
+
+    function initPasswordEyeToggles() {
+      document.querySelectorAll(".btn-eye-toggle").forEach(btn => {
+        const inputId = btn.dataset.targetPwd;
+        const inputEl = document.getElementById(inputId);
+        if (!inputEl) return;
+        btn.innerHTML = inputEl.type === "password" ? EYE_OPEN_SVG : EYE_CLOSED_SVG;
+
+        btn.addEventListener("click", () => {
+          const mostrar = inputEl.type === "password";
+          inputEl.type = mostrar ? "text" : "password";
+          btn.innerHTML = mostrar ? EYE_CLOSED_SVG : EYE_OPEN_SVG;
+          btn.setAttribute("aria-pressed", String(mostrar));
+          inputEl.focus();
+        });
+      });
+    }
+
+    const ADMIN_STORAGE_KEY = "esan_supply_admin_telemetry_real_v1";
+
+    function loadTelemetry() {
+      const defaults = {
+        platformViews: 0,
+        uniqueStudents: [],
+        sectionViews: {
+          "1. Académico": 0,
+          "2. Cursos y malla": 0,
+          "3. Viaje 2027": 0,
+          "4. Trámites": 0,
+          "5. Grado y tesis": 0,
+          "6. Contacto": 0
+        },
+        faqCounts: {},
+        sessionQuestionCounts: {}
+      };
+
+      try {
+        const raw = JSON.parse(localStorage.getItem(ADMIN_STORAGE_KEY) || "null");
+        if (!raw) {
+          return {
+            platformViews: 0,
+            uniqueStudents: [],
+            sectionViews: { ...defaults.sectionViews },
+            faqCounts: {},
+            sessionQuestionCounts: {}
+          };
+        }
+        return {
+          platformViews: Number(raw.platformViews) || 0,
+          uniqueStudents: Array.isArray(raw.uniqueStudents) ? raw.uniqueStudents : [],
+          sectionViews: { ...defaults.sectionViews, ...(raw.sectionViews || {}) },
+          faqCounts: { ...(raw.faqCounts || {}) },
+          sessionQuestionCounts: { ...(raw.sessionQuestionCounts || {}) }
+        };
+      } catch (_) {
+        return {
+          platformViews: 0,
+          uniqueStudents: [],
+          sectionViews: { ...defaults.sectionViews },
+          faqCounts: {},
+          sessionQuestionCounts: {}
+        };
+      }
+    }
+
+    function saveTelemetry(data) {
+      try {
+        localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(data));
+      } catch (_) {}
+    }
+
+    function registrarVistaPlataforma(codigoAlumno = "") {
+      if (isAdminSession) return;
+      const t = loadTelemetry();
+      t.platformViews = (Number(t.platformViews) || 0) + 1;
+      const codeStr = String(codigoAlumno || "").trim();
+      if (codeStr && !t.uniqueStudents.includes(codeStr)) {
+        t.uniqueStudents.push(codeStr);
+      }
+      saveTelemetry(t);
+    }
+
+    function registrarPreguntaFrecuente(pregunta, usuarioId = "anonimo") {
+      const clean = String(pregunta || "").trim();
+      if (!clean) return;
+      const t = loadTelemetry();
+      const matchedKey = Object.keys(t.faqCounts).find(
+        k => normalizarTexto(k) === normalizarTexto(clean)
+      );
+      const keyFinal = matchedKey || clean;
+      t.faqCounts[keyFinal] = (Number(t.faqCounts[keyFinal]) || 0) + 1;
+
+      const normPregunta = normalizarTexto(clean);
+      const userMapKey = `${usuarioId}::${normPregunta}`;
+      t.sessionQuestionCounts[userMapKey] = (Number(t.sessionQuestionCounts[userMapKey]) || 0) + 1;
+      saveTelemetry(t);
+      return t.sessionQuestionCounts[userMapKey];
+    }
+
+    function resetSessionQuestionCounts(usuarioId = "anonimo") {
+      const t = loadTelemetry();
+      const prefix = `${usuarioId}::`;
+      Object.keys(t.sessionQuestionCounts || {}).forEach(k => {
+        if (k.startsWith(prefix)) delete t.sessionQuestionCounts[k];
+      });
+      saveTelemetry(t);
+    }
+
+    function renderAdminPanel() {
+      const t = loadTelemetry();
+      const totalPreguntas = Object.values(t.faqCounts).reduce((acc, v) => acc + (Number(v) || 0), 0);
+      const alumnosLista = Array.isArray(alumnosCache) && alumnosCache.length ? alumnosCache : FALLBACK_ALUMNOS_SUPPLY;
+
+      document.getElementById("admin-kpi-grid").innerHTML = `
+        <div class="admin-kpi-box">
+          <div class="admin-kpi-label">Vistas de la plataforma</div>
+          <div class="admin-kpi-val">${t.platformViews}</div>
+        </div>
+        <div class="admin-kpi-box">
+          <div class="admin-kpi-label">Alumnos activos registrados</div>
+          <div class="admin-kpi-val">${t.uniqueStudents.length} / ${alumnosLista.length}</div>
+        </div>
+        <div class="admin-kpi-box">
+          <div class="admin-kpi-label">Consultas en el asistente</div>
+          <div class="admin-kpi-val">${totalPreguntas}</div>
+        </div>
+      `;
+
+      const secEntries = Object.entries(t.sectionViews);
+      const maxVal = Math.max(1, ...secEntries.map(([, v]) => Number(v) || 0));
+      document.getElementById("admin-chart-bars").innerHTML = secEntries.map(([label, count]) => {
+        const num = Number(count) || 0;
+        const pct = Math.max(8, Math.round((num / maxVal) * 100));
+        return `
+          <div class="admin-bar-col" title="${label}: ${num} vistas">
+            <span class="admin-bar-num">${num}</span>
+            <div class="admin-bar-fill" style="height:${pct}%;"></div>
+            <span class="admin-bar-lbl">${label}</span>
+          </div>
+        `;
+      }).join("");
+
+      const faqSorted = Object.entries(t.faqCounts)
+        .sort((a, b) => (Number(b[1]) || 0) - (Number(a[1]) || 0))
+        .slice(0, 6);
+
+      const alumnosHtml = alumnosLista.map((a, idx) => `
+        <div class="admin-faq-row">
+          <span>${idx + 1}. <strong>${a.nombre || "Alumno matriculado"}</strong> (${a.codigo || ""} · ${a.correo || ""})</span>
+          <span class="admin-faq-count">${t.uniqueStudents.includes(String(a.codigo || "")) ? "Activo" : a.promocion || "2026-1"}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("admin-faq-list").innerHTML = `
+        ${faqSorted.length ? faqSorted.map(([q, c]) => `
+          <div class="admin-faq-row">
+            <span>${q}</span>
+            <span class="admin-faq-count">${c} consultas</span>
+          </div>
+        `).join("") : `<div class="admin-faq-row"><span>Aún no se han registrado consultas de alumnos en el asistente.</span><span class="admin-faq-count">0 consultas</span></div>`}
+        <div style="font-size:0.82rem; font-weight:800; margin:10px 0 6px;">Listado de alumnos matriculados (${alumnosLista.length})</div>
+        <div style="max-height:180px; overflow-y:auto; display:flex; flex-direction:column; gap:5px;">
+          ${alumnosHtml}
+        </div>
+      `;
+    }
+
+    function abrirPanelAdmin() {
+      if (!isAdminSession) return;
+      renderAdminPanel();
+      document.getElementById("admin-modal-backdrop")?.classList.add("open");
+    }
+
+    function cerrarPanelAdmin() {
+      document.getElementById("admin-modal-backdrop")?.classList.remove("open");
+    }
+
+    document.getElementById("btn-open-admin")?.addEventListener("click", abrirPanelAdmin);
+    document.getElementById("admin-modal-close")?.addEventListener("click", cerrarPanelAdmin);
+    document.getElementById("admin-modal-backdrop")?.addEventListener("click", (e) => {
+      if (e.target.id === "admin-modal-backdrop") cerrarPanelAdmin();
+    });
+
+    async function registrarVistaSeccion(seccionNombre) {
+      if (!currentSession || !seccionNombre) return;
+      const labelMap = {
+        academico: "1. Académico",
+        malla: "2. Cursos y malla",
+        viaje: "3. Viaje 2027",
+        tramites: "4. Trámites",
+        grado: "5. Grado y tesis",
+        coordinacion: "6. Contacto"
+      };
+      const key = labelMap[seccionNombre] || seccionNombre;
+      if (!isAdminSession && labelMap[seccionNombre]) {
+        const t = loadTelemetry();
+        t.sectionViews[key] = (Number(t.sectionViews[key]) || 0) + 1;
+        saveTelemetry(t);
+      }
+
+      if (window.location.protocol === "file:") return;
+      try {
+        await fetch(`${API_BASE}/api/evento`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            correo: currentSession.student?.correo || "",
+            codigo: currentSession.student?.codigo || "",
+            maestria: PROGRAMA_OBJETIVO,
+            seccion: seccionNombre
+          })
+        });
+      } catch (_) {}
+    }
+
+    function navegarASeccion(sectionId, seccionLog = "") {
+      const targetEl = document.getElementById(sectionId);
+      if (!targetEl) return;
+
+      const headerEl = document.getElementById("site-topbar");
+      const headerOffset = (headerEl ? headerEl.getBoundingClientRect().height : 72) + 16;
+      const elementTop = targetEl.getBoundingClientRect().top + window.scrollY;
+      const scrollDest = Math.max(0, elementTop - headerOffset);
+
+      window.scrollTo({
+        top: scrollDest,
+        behavior: "smooth"
+      });
+
+      document.querySelectorAll(".topbar-nav .nav-pill").forEach(pill => {
+        pill.classList.toggle("active-nav", pill.dataset.targetSec === sectionId);
+      });
+
+      if (seccionLog) {
+        registrarVistaSeccion(seccionLog);
+      }
+    }
 
     const ENLACES_OFICIALES = {
       paginaOriginal: "https://www.esan.edu.pe/maestrias",
@@ -1721,6 +2313,65 @@
       reglamentoTesis: "https://transparenciauniversitaria.esan.edu.pe/wp-content/uploads/2025/03/Reglamento-de-Tesis-de-Grado-de-Maestrias_FI-03.08.2026-1.pdf",
       pronunciamientoIA: "https://drive.google.com/file/d/1VoFWWgBay7z2c2dfyaGeHwRuYGLDOrTL/view"
     };
+
+    const GUIA_DOCUMENTOS_MODULOS = [
+      {
+        keys: ["calendario academico", "calendario"],
+        titulo: "Calendario Académico",
+        pasos: "Módulo Académico → 1.er enlace: Calendario Académico",
+        url: ENLACES_OFICIALES.calendarioAcademico,
+        sectionId: "sec-academico"
+      },
+      {
+        keys: ["reglamento general de maestrias", "reglamento general", "reglamento"],
+        titulo: "Reglamento General de Maestrías",
+        pasos: "Módulo Académico → 2.do enlace: Reglamento General de Maestrías",
+        url: ENLACES_OFICIALES.reglamentoGeneral,
+        sectionId: "sec-academico"
+      },
+      {
+        keys: ["transferencia universitaria posgrado", "transferencia universitaria", "transferencia"],
+        titulo: "Transferencia Universitaria (Posgrado)",
+        pasos: "Módulo Académico → 3.er enlace: Transparencia Universitaria (Posgrado) · También en Módulo Trámites y Certificación → 3.er enlace (la información es la misma en ambos módulos)",
+        url: ENLACES_OFICIALES.transparencia,
+        sectionId: "sec-academico"
+      },
+      {
+        keys: ["pagina oficial de maestrias", "pagina oficial", "maestrias esan"],
+        titulo: "Página Oficial de Maestrías",
+        pasos: "Módulo Académico → 4.to enlace: Página Oficial de Maestrías",
+        url: ENLACES_OFICIALES.paginaOriginal,
+        sectionId: "sec-academico"
+      },
+      {
+        keys: ["tramites con registro esan", "tramites con registros esan", "registros esan", "tramites"],
+        titulo: "Trámites con Registros ESAN",
+        pasos: "Módulo Trámites y Certificación → 1.er enlace: Trámites con Registros ESAN",
+        url: ENLACES_OFICIALES.tramitesRegistros,
+        sectionId: "sec-tramites"
+      },
+      {
+        keys: ["validacion de certificado de idioma", "validacion de idioma", "certificado de idioma", "idioma"],
+        titulo: "Validación de Certificado de Idioma",
+        pasos: "Módulo Trámites y Certificación → 2.do enlace: Validación de Certificado de Idioma",
+        url: ENLACES_OFICIALES.validacionIdioma,
+        sectionId: "sec-tramites"
+      },
+      {
+        keys: ["reglamento de tesis de grado de maestrias", "reglamento de tesis", "tesis"],
+        titulo: "Reglamento de Tesis de Grado de Maestrías",
+        pasos: "Módulo Grado y Titulación → 1.er enlace: Reglamento de Tesis de Grado de Maestrías",
+        url: ENLACES_OFICIALES.reglamentoTesis,
+        sectionId: "sec-grado"
+      },
+      {
+        keys: ["pronunciamiento sobre el uso de la ia", "pronunciamiento sobre el uso de ia", "uso de la ia", "ia", "inteligencia artificial"],
+        titulo: "Pronunciamiento sobre el Uso de la IA",
+        pasos: "Módulo Grado y Titulación → 2.do enlace: Pronunciamiento sobre el Uso de IA",
+        url: ENLACES_OFICIALES.pronunciamientoIA,
+        sectionId: "sec-grado"
+      }
+    ];
 
     const INFO_TRAMITES = {
       [ENLACES_OFICIALES.tramitesRegistros]: {
@@ -1758,8 +2409,6 @@
     };
 
     const LOGO_ESAN_ARCHIVO = "logoUNIVERS.ESAN-021.png";
-
-
 
     const CURSOS_SUPPLY_MANAGEMENT = [
       { codigo: "PI", nombre: "SUPPLY CHAIN AND SUSTAINABILITY STRATEGY", creditos: "1.50", sesiones: "12", horas: "24", extra: "A distancia · PI" },
@@ -1801,521 +2450,53 @@
       { codigo: "PV", nombre: "SEMINARIO DE INVESTIGACIÓN II", creditos: "1.50", sesiones: "12", horas: "24", extra: "Presencial · PV" }
     ];
 
-    const CURSOS_36_PROJECT_MANAGEMENT = [
-      { codigo: "PM-01", nombre: "Fundamentos de la gerencia de proyectos", creditos: "1.5", sesiones: "12", horas: "24", extra: "Vigente · Malla PM" },
-      { codigo: "PM-02", nombre: "Gestión del alcance", creditos: "1.5", sesiones: "12", horas: "24", extra: "Vigente · Malla PM" },
-      { codigo: "PM-03", nombre: "Herramientas para gerencia de portafolios y proyectos", creditos: "1.5", sesiones: "12", horas: "24", extra: "Vigente · Malla PM" },
-      { codigo: "PM-04", nombre: "Definición y planificación de proyectos", creditos: "1.5", sesiones: "12", horas: "24", extra: "Vigente · Malla PM" },
-      { codigo: "PM-05", nombre: "Gestión de los stakeholders y la calidad en proyectos", creditos: "1.5", sesiones: "12", horas: "24", extra: "Vigente · Malla PM" },
-      { codigo: "PM-06", nombre: "Gestión de la innovación y cambio en la empresa", creditos: "1.5", sesiones: "12", horas: "24", extra: "Vigente · Malla PM" },
-      { codigo: "PM-07", nombre: "Gestión financiera", creditos: "1.5", sesiones: "12", horas: "24", extra: "Vigente · Malla PM" },
-      { codigo: "PM-08", nombre: "Transformative Executive Journey: Gestión eficaz del tiempo y la frustración", creditos: "1.0", sesiones: "8", horas: "16", extra: "Vigente · Malla PM" },
-      { codigo: "PM-09", nombre: "Transformative Executive Journey: Autoconocimiento e inteligencia emocional", creditos: "1.0", sesiones: "8", horas: "16", extra: "Vigente · Malla PM" },
-      { codigo: "PM-10", nombre: "Gestión del cronograma y costos", creditos: "1.5", sesiones: "12", horas: "24", extra: "Vigente · Malla PM" },
-      { codigo: "PM-11", nombre: "Gestión de portafolio en la empresa y PMO", creditos: "1.5", sesiones: "12", horas: "24", extra: "Vigente · Malla PM" },
-      { codigo: "PM-12", nombre: "Gestión de programas", creditos: "1.5", sesiones: "12", horas: "24", extra: "Vigente · Malla PM" },
-      { codigo: "PM-13", nombre: "Proyectos de emprendimiento", creditos: "1.5", sesiones: "12", horas: "24", extra: "Vigente · Malla PM" },
-      { codigo: "PM-14", nombre: "Gestión ágil de proyectos", creditos: "1.5", sesiones: "12", horas: "24", extra: "Vigente · Malla PM" },
-      { codigo: "PM-15", nombre: "Gestión de riesgos", creditos: "1.5", sesiones: "12", horas: "24", extra: "Vigente · Malla PM" },
-      { codigo: "PM-16", nombre: "Gestión de recursos", creditos: "1.5", sesiones: "12", horas: "24", extra: "Vigente · Malla PM" },
-      { codigo: "PM-17", nombre: "Transformative Executive Journey: Comunicación efectiva y storytelling", creditos: "1.0", sesiones: "8", horas: "16", extra: "Vigente · Malla PM" },
-      { codigo: "PM-18", nombre: "Transformative Executive Journey: Creatividad y pensamiento disruptivo", creditos: "1.0", sesiones: "8", horas: "16", extra: "Vigente · Malla PM" },
-      { codigo: "PM-19", nombre: "Gestión de adquisiciones", creditos: "1.5", sesiones: "12", horas: "24", extra: "Vigente · Malla PM" },
-      { codigo: "PM-20", nombre: "Aspectos legales éticos y de sostenibilidad en proyectos", creditos: "1.5", sesiones: "12", horas: "24", extra: "Vigente · Malla PM" },
-      { codigo: "PM-21", nombre: "Gestión de la integración de proyectos", creditos: "1.5", sesiones: "12", horas: "24", extra: "Vigente · Malla PM" },
-      { codigo: "PM-22", nombre: "Inteligencia artificial para la gestión de proyectos", creditos: "1.5", sesiones: "12", horas: "24", extra: "Vigente · Malla PM" },
-      { codigo: "PM-23", nombre: "Dirección y control de proyectos", creditos: "1.5", sesiones: "12", horas: "24", extra: "Vigente · Malla PM" },
-      { codigo: "PM-24", nombre: "Gestión de proyectos sostenibles con enfoque PM4R", creditos: "1.5", sesiones: "12", horas: "24", extra: "Vigente · Malla PM" },
-      { codigo: "PM-25", nombre: "Seminario de investigación I", creditos: "1.5", sesiones: "12", horas: "24", extra: "Vigente · Malla PM" },
-      { codigo: "PM-26", nombre: "Transformative Executive Journey: Networking y desarrollo de relaciones", creditos: "1.0", sesiones: "8", horas: "16", extra: "Vigente · Malla PM" },
-      { codigo: "PM-27", nombre: "Transformative Executive Journey: Gestión de la marca personal", creditos: "1.0", sesiones: "8", horas: "16", extra: "Vigente · Malla PM" },
-      { codigo: "PM-28", nombre: "Taller de preparación para la certificación PMP", creditos: "1.5", sesiones: "12", horas: "24", extra: "Vigente · Malla PM" },
-      { codigo: "PM-29", nombre: "Proyectos de construcción en BIM", creditos: "1.5", sesiones: "12", horas: "24", extra: "Vigente · Malla PM" },
-      { codigo: "PM-30", nombre: "Tópicos avanzados de project management", creditos: "1.5", sesiones: "12", horas: "24", extra: "Vigente · Malla PM" },
-      { codigo: "PM-31", nombre: "Gestión de proyectos complejos", creditos: "1.5", sesiones: "12", horas: "24", extra: "Vigente · Malla PM" },
-      { codigo: "PM-32", nombre: "Transformative Executive Journey: Liderazgo inspirador y coaching", creditos: "1.0", sesiones: "8", horas: "16", extra: "Vigente · Malla PM" },
-      { codigo: "PM-33", nombre: "Transformative Executive Journey: Desarrollo y gestión de equipos de alto desempeño", creditos: "1.0", sesiones: "8", horas: "16", extra: "Vigente · Malla PM" },
-      { codigo: "PM-34", nombre: "Transformative Executive Journey: Negociación y manejo de conflictos", creditos: "1.0", sesiones: "8", horas: "16", extra: "Vigente · Malla PM" },
-      { codigo: "PM-35", nombre: "Seminario Internacional", creditos: "2.25", sesiones: "18", horas: "36", extra: "Vigente · Malla PM" },
-      { codigo: "PM-36", nombre: "Seminario de investigación II", creditos: "1.5", sesiones: "12", horas: "24", extra: "Vigente · Malla PM" }
-    ];
-
-
-    const CURSOS_36_MADITTE = [
-      { codigo: "OBL-01", nombre: "Sistemas empresariales", creditos: "1.5", sesiones: "12", horas: "24", extra: "Obligatorio" },
-      { codigo: "OBL-02", nombre: "Estrategia y gestión empresarial", creditos: "1.5", sesiones: "12", horas: "24", extra: "Obligatorio" },
-      { codigo: "OBL-03", nombre: "Ingeniería de Software", creditos: "1.5", sesiones: "12", horas: "24", extra: "Obligatorio" },
-      { codigo: "OBL-04", nombre: "Economía de la información y transformación digital", creditos: "1.5", sesiones: "12", horas: "24", extra: "Obligatorio" },
-      { codigo: "OBL-05", nombre: "Gerencia de proyectos de tecnologías de información", creditos: "1.5", sesiones: "12", horas: "24", extra: "Obligatorio" },
-      { codigo: "OBL-06", nombre: "Gestión de innovación y el cambio en la empresa", creditos: "1.5", sesiones: "12", horas: "24", extra: "Obligatorio" },
-      { codigo: "OBL-07", nombre: "Transformative Executive Journey: Gestión eficaz del tiempo y la frustración", creditos: "1.0", sesiones: "8", horas: "16", extra: "Obligatorio" },
-      { codigo: "OBL-08", nombre: "Transformative Executive Journey: Autoconocimiento e inteligencia emocional", creditos: "1.0", sesiones: "8", horas: "16", extra: "Obligatorio" },
-      { codigo: "OBL-09", nombre: "E-Commerce y supply chain management", creditos: "1.5", sesiones: "12", horas: "24", extra: "Obligatorio" },
-      { codigo: "OBL-10", nombre: "Gestión ágil de proyectos", creditos: "1.5", sesiones: "12", horas: "24", extra: "Obligatorio" },
-      { codigo: "OBL-11", nombre: "Tecnologías para la industria 4.0", creditos: "1.5", sesiones: "12", horas: "24", extra: "Obligatorio" },
-      { codigo: "OBL-12", nombre: "Business process management", creditos: "1.5", sesiones: "12", horas: "24", extra: "Obligatorio" },
-      { codigo: "OBL-13", nombre: "Digital business models", creditos: "1.5", sesiones: "12", horas: "24", extra: "Obligatorio" },
-      { codigo: "OBL-14", nombre: "Gestión financiera", creditos: "1.5", sesiones: "12", horas: "24", extra: "Obligatorio" },
-      { codigo: "OBL-15", nombre: "Business analytics", creditos: "1.5", sesiones: "12", horas: "24", extra: "Obligatorio" },
-      { codigo: "OBL-16", nombre: "Transformative executive journey: Creatividad y pensamiento disruptivo", creditos: "1.0", sesiones: "8", horas: "16", extra: "Obligatorio" },
-      { codigo: "OBL-17", nombre: "Transformative executive journey: Comunicación efectiva y storytelling", creditos: "1.0", sesiones: "8", horas: "16", extra: "Obligatorio" },
-      { codigo: "OBL-18", nombre: "Gestión de talento humano", creditos: "1.5", sesiones: "12", horas: "24", extra: "Obligatorio" },
-      { codigo: "OBL-19", nombre: "Arquitectura empresarial", creditos: "1.5", sesiones: "12", horas: "24", extra: "Obligatorio" },
-      { codigo: "OBL-20", nombre: "Seguridad informática y ciberseguridad", creditos: "1.5", sesiones: "12", horas: "24", extra: "Obligatorio" },
-      { codigo: "OBL-21", nombre: "Inteligencia artificial aplicada a los negocios", creditos: "1.5", sesiones: "12", horas: "24", extra: "Obligatorio" },
-      { codigo: "OBL-22", nombre: "Gerencia de redes y telecomunicaciones", creditos: "1.5", sesiones: "12", horas: "24", extra: "Obligatorio" },
-      { codigo: "OBL-23", nombre: "Seminario de investigación I", creditos: "1.5", sesiones: "12", horas: "24", extra: "Obligatorio" },
-      { codigo: "OBL-24", nombre: "Gestión de servicios de TIC", creditos: "1.5", sesiones: "12", horas: "24", extra: "Obligatorio" },
-      { codigo: "OBL-25", nombre: "Transformative executive journey: Networking y desarrollo de relaciones", creditos: "1.0", sesiones: "8", horas: "16", extra: "Obligatorio" },
-      { codigo: "OBL-26", nombre: "Transformative executive journey: Gestión de la marca personal", creditos: "1.0", sesiones: "8", horas: "16", extra: "Obligatorio" },
-      { codigo: "OBL-27", nombre: "Seminario internacional", creditos: "2.25", sesiones: "18", horas: "36", extra: "Obligatorio" },
-      { codigo: "OBL-28", nombre: "Aspectos legales éticos y de sostenibilidad en entornos digitales", creditos: "1.5", sesiones: "12", horas: "24", extra: "Obligatorio" },
-      { codigo: "OBL-29", nombre: "Marketing digital", creditos: "1.5", sesiones: "12", horas: "24", extra: "Obligatorio" },
-      { codigo: "OBL-30", nombre: "Tecnologías emergentes", creditos: "1.5", sesiones: "12", horas: "24", extra: "Obligatorio" },
-      { codigo: "OBL-31", nombre: "Dirección de tecnologías de información", creditos: "1.5", sesiones: "12", horas: "24", extra: "Obligatorio" },
-      { codigo: "OBL-32", nombre: "Planeamiento estratégico de tecnologías de información", creditos: "1.5", sesiones: "12", horas: "24", extra: "Obligatorio" },
-      { codigo: "OBL-33", nombre: "Transformative executive journey: Liderazgo inspirador y coaching", creditos: "1.0", sesiones: "8", horas: "16", extra: "Obligatorio" },
-      { codigo: "OBL-34", nombre: "Transformative executive journey: Desarrollo y gestión de equipos de alto desempeño", creditos: "1.0", sesiones: "8", horas: "16", extra: "Obligatorio" },
-      { codigo: "OBL-35", nombre: "Transformative executive journey: Negociación y manejo de conflictos", creditos: "1.0", sesiones: "8", horas: "16", extra: "Obligatorio" },
-      { codigo: "OBL-36", nombre: "Seminario de Investigación II", creditos: "1.5", sesiones: "12", horas: "24", extra: "Obligatorio" }
-    ];
-
-    const COORDINADORES_POR_PROGRAMA = {
-      "Maestría en Dirección de Marketing y Ventas": {
-        nombre: "Carlita Leydi Ordoñez Medina",
-        cargo: "Coordinación Académica · MADMV",
-        telefono: "941 364 394",
-        whatsapp: "51941364394",
-        correo: "cordonez@esan.edu.pe",
-        fotoArchivo: "Carlita Leydi Ordoñez Medina.jpg"
-      },
-      "Maestría en Dirección de Marketing e Innovación Digital": {
-        nombre: "Carlita Leydi Ordoñez Medina",
-        cargo: "Coordinación Académica · MADMID",
-        telefono: "941 364 394",
-        whatsapp: "51941364394",
-        correo: "cordonez@esan.edu.pe",
-        fotoArchivo: "Carlita Leydi Ordoñez Medina.jpg"
-      },
-      "Maestría en Marketing": {
-        nombre: "Carlita Leydi Ordoñez Medina",
-        cargo: "Coordinación Académica · Marketing",
-        telefono: "941 364 394",
-        whatsapp: "51941364394",
-        correo: "cordonez@esan.edu.pe",
-        fotoArchivo: "Carlita Leydi Ordoñez Medina.jpg"
-      },
-      "Maestría en Finanzas": {
-        nombre: "Cesar Rivas",
-        cargo: "Coordinación Académica · MAF",
-        telefono: "984 475 502",
-        whatsapp: "51984475502",
-        correo: "crivas@esan.edu.pe",
-        fotoArchivo: ""
-      },
-      "Maestría en Administración de Agronegocios": {
-        nombre: "Cesar Rivas",
-        cargo: "Coordinación Académica · MAAA",
-        telefono: "984 475 502",
-        whatsapp: "51984475502",
-        correo: "crivas@esan.edu.pe",
-        fotoArchivo: ""
-      },
-      "Maestría en Data Analytics & Artificial Intelligence": {
-        nombre: "Cesar Rivas",
-        cargo: "Coordinación Académica · MADAI",
-        telefono: "992 717 031",
-        whatsapp: "51992717031",
-        correo: "crivas@esan.edu.pe",
-        fotoArchivo: ""
-      },
-      "Maestría en Finanzas y Tributación Empresarial": {
-        nombre: "Crecia Huamani Ortiz",
-        cargo: "Coordinación Académica · MAFTE",
-        telefono: "981 013 731",
-        whatsapp: "51981013731",
-        correo: "chuamani@esan.edu.pe",
-        fotoArchivo: "Crecia Huamani Ortiz.jpg"
-      },
-      "Maestría en Finanzas y Derecho Corporativo": {
-        nombre: "Crecia Huamani Ortiz",
-        cargo: "Coordinación Académica · MAFDC",
-        telefono: "941 495 864",
-        whatsapp: "51941495864",
-        correo: "chuamani@esan.edu.pe",
-        fotoArchivo: "Crecia Huamani Ortiz.jpg"
-      },
-      "Maestría en Gerencia de Servicios de Salud": {
-        nombre: "Karen Meza",
-        cargo: "Coordinación Académica · MAGSS",
-        telefono: "984 772 016",
-        whatsapp: "51984772016",
-        correo: "kmeza@esan.edu.pe",
-        fotoArchivo: ""
-      },
-      "Maestría en Gerencia de la Construcción": {
-        nombre: "Evelyn Gonzales Luna",
-        cargo: "Coordinación Académica · MAGECO",
-        telefono: "984 772 016",
-        whatsapp: "51984772016",
-        correo: "egonzales@esan.edu.pe",
-        fotoArchivo: "Evelyn Gonzales Luna.jpg"
-      },
-      "Maestría en Gestión y Desarrollo Inmobiliario": {
-        nombre: "Evelyn Gonzales Luna",
-        cargo: "Coordinación Académica · MAGDI",
-        telefono: "941 364 394",
-        whatsapp: "51941364394",
-        correo: "egonzales@esan.edu.pe",
-        fotoArchivo: "Evelyn Gonzales Luna.jpg"
-      },
-      "Maestría en Supply Management": {
-        nombre: "Milagros Cruz Huillcas",
-        cargo: "Coordinación Académica · Maestría en Supply Management",
-        telefono: "975 436 749",
-        whatsapp: "51975436749",
-        correo: "mcruzh@esan.edu.pe",
-        fotoArchivo: "Milagros Cruz Huillcas.jpg"
-      },
-      "Maestría en Project Management": {
-        nombre: "Yenny Carolina Burgos Pérez",
-        cargo: "Coordinación Académica · MAPM",
-        telefono: "981 486 324",
-        whatsapp: "51981486324",
-        correo: "cburgos@esan.edu.pe",
-        fotoArchivo: "Yenny Carolina Burgos Pérez.jpg"
-      },
-      "Maestría en Dirección de Tecnologías de Información": {
-        nombre: "Yenny Carolina Burgos Pérez",
-        cargo: "Coordinación Académica · MADTI",
-        telefono: "981 486 324",
-        whatsapp: "51981486324",
-        correo: "cburgos@esan.edu.pe",
-        fotoArchivo: "Yenny Carolina Burgos Pérez.jpg"
-      },
-      "Maestría en Tecnologías de Información": {
-        nombre: "Yenny Carolina Burgos Pérez",
-        cargo: "Coordinación Académica · MADTI",
-        telefono: "981 486 324",
-        whatsapp: "51981486324",
-        correo: "cburgos@esan.edu.pe",
-        fotoArchivo: "Yenny Carolina Burgos Pérez.jpg"
-      },
-      "Maestría en Dirección de Tecnología y Transformación Empresarial": {
-        nombre: "Yenny Carolina Burgos Pérez",
-        cargo: "Coordinación Académica · MADITTE",
-        telefono: "981 486 324",
-        whatsapp: "51981486324",
-        correo: "cburgos@esan.edu.pe",
-        fotoArchivo: "Yenny Carolina Burgos Pérez.jpg"
-      },
-      "Maestría en Dirección de Tecnologías y Transformación Empresarial": {
-        nombre: "Yenny Carolina Burgos Pérez",
-        cargo: "Coordinación Académica · MADITTE",
-        telefono: "981 486 324",
-        whatsapp: "51981486324",
-        correo: "cburgos@esan.edu.pe",
-        fotoArchivo: "Yenny Carolina Burgos Pérez.jpg"
-      },
-      "Maestría en Supply Chain Management": {
-        nombre: "Milagros Cruz Huillcas",
-        cargo: "Coordinación Académica · MASCM",
-        telefono: "975 436 749",
-        whatsapp: "51975436749",
-        correo: "mcruzh@esan.edu.pe",
-        fotoArchivo: "Milagros Cruz Huillcas.jpg"
-      },
-      "Maestría en Quality & Process Management": {
-        nombre: "Milagros Cruz Huillcas",
-        cargo: "Coordinación Académica · MAQPM",
-        telefono: "980 978 891",
-        whatsapp: "51980978891",
-        correo: "mcruzh@esan.edu.pe",
-        fotoArchivo: "Milagros Cruz Huillcas.jpg"
-      },
-      "Maestría en Gestión de la Ciberseguridad y Privacidad": {
-        nombre: "Yadira Reyes",
-        cargo: "Coordinación Académica · MAGECI",
-        telefono: "946 161 564",
-        whatsapp: "51946161564",
-        correo: "yreyes@esan.edu.pe",
-        fotoArchivo: ""
-      },
-      "Maestría en Gestión de la Energía": {
-        nombre: "Yadira Reyes",
-        cargo: "Coordinación Académica · MAGE",
-        telefono: "986 643 865",
-        whatsapp: "51986643865",
-        correo: "yreyes@esan.edu.pe",
-        fotoArchivo: ""
-      },
-      "Maestría en Gestión y Sostenibilidad Minera": {
-        nombre: "Yudy Palomino",
-        cargo: "Coordinación Académica · MAGSM",
-        telefono: "994 753 349",
-        whatsapp: "51994753349",
-        correo: "ypalomino@esan.edu.pe",
-        fotoArchivo: ""
-      },
-      "Maestría en Organización y Dirección de Personas": {
-        nombre: "Yudy Palomino",
-        cargo: "Coordinación Académica · MAODP",
-        telefono: "994 753 349",
-        whatsapp: "51994753349",
-        correo: "ypalomino@esan.edu.pe",
-        fotoArchivo: ""
-      }
-    };
-
-    const COORDINADOR_DEFAULT = {
-      nombre: "Coordinación de Maestrías ESAN",
-      cargo: "Gestión Académica de Posgrado",
+    const COORDINADOR_SUPPLY = {
+      nombre: "Milagros Cruz Huillcas",
+      cargo: "Coordinación Académica · Maestría en Supply Management",
       telefono: "975 436 749",
       whatsapp: "51975436749",
-      correo: "informes@esan.edu.pe",
-      fotoArchivo: ""
+      correo: "mcruzh@esan.edu.pe",
+      fotoArchivo: "Milagros Cruz Huillcas.jpg"
     };
 
-    const PLANES_ESTUDIO_PDF = {
-      "Maestría en Gestión de la Ciberseguridad y Privacidad": {
-        acuerdo: "Acuerdo N° 235-08/2024 (28/08/2024)",
-        director: "Freddy Alvarado, MBA",
-        totalCreditos: "48.75 créditos",
-        totalSesiones: "390 sesiones",
-        totalHoras: "780 horas lectivas (45 min)",
-        periodosResumen: "5 periodos (4 periodos lectivos + Periodo V Seminario de Investigación II)",
-        proporcionModalidad: "30% presencial (ESAN y La Salle URL Barcelona) · 57% virtual síncrona · 43% a distancia",
-        grado: "Maestro en Gestión de la Ciberseguridad y Privacidad (Universidad ESAN, a nombre de la Nación).",
-        certificaciones: [
-          "Master en Gestión de la Ciberseguridad (Título propio otorgado por Universitat Ramon Llull – La Salle, España)."
-        ],
-        perfilEgresado: [
-          "Liderar estrategias, arquitectura, gobernanza, auditoría, respuesta a incidentes, ciberresiliencia y privacidad de datos en organizaciones."
-        ],
-        periodos: [
-          {
-            nombre: "Dictados actualmente (Periodo I)",
-            cursos: [
-              { codigo: "16517", nombre: "Ciberseguridad en la Cadena de Suministros", creditos: "1.5", sesiones: "12", horas: "24", extra: "Dictado vigente · IDENTIFY" },
-              { codigo: "16516", nombre: "Gobierno de Datos", creditos: "1.5", sesiones: "12", horas: "24", extra: "Dictado vigente · IDENTIFY" },
-              { codigo: "12633", nombre: "Gestión de Riesgos de Ciberseguridad", creditos: "1.5", sesiones: "12", horas: "24", extra: "Dictado vigente · IDENTIFY" },
-              { codigo: "12634", nombre: "Privacidad y Protección de Datos Personales", creditos: "1.5", sesiones: "12", horas: "24", extra: "Dictado vigente · IDENTIFY" },
-              { codigo: "16520", nombre: "Gobierno de la Ciberseguridad", creditos: "1.5", sesiones: "12", horas: "24", extra: "Dictado vigente · IDENTIFY" }
-            ]
-          },
-          {
-            nombre: "Periodo II",
-            cursos: [
-              { codigo: "16518", nombre: "Ciberseguridad y Métodos Ágiles", creditos: "1.5", sesiones: "12", horas: "24", extra: "PROTECT" },
-              { codigo: "16521", nombre: "Identidad y Gestión de Accesos", creditos: "1.5", sesiones: "12", horas: "24", extra: "PROTECT" },
-              { codigo: "16522", nombre: "Criptología, Criptografía y Criptoanálisis", creditos: "3", sesiones: "24", horas: "48", extra: "PROTECT" },
-              { codigo: "16525", nombre: "Gobierno y Seguridad Digital", creditos: "1.5", sesiones: "12", horas: "24", extra: "PROTECT" }
-            ]
-          },
-          {
-            nombre: "Periodo III – V",
-            cursos: [
-              { codigo: "16526", nombre: "Gestión de Seguridad de la Información", creditos: "1.5", sesiones: "12", horas: "24", extra: "DETECT" },
-              { codigo: "16527", nombre: "Arquitectura y Diseño de la Ciberseguridad", creditos: "1.5", sesiones: "12", horas: "24", extra: "DETECT" },
-              { codigo: "16534", nombre: "Respuesta a Incidentes de Ciberseguridad", creditos: "1.5", sesiones: "12", horas: "24", extra: "RESPOND / RECOVER" },
-              { codigo: "10249", nombre: "Seminario de Investigación II", creditos: "1.5", sesiones: "12", horas: "24", extra: "Tesis / Investigación" }
-            ]
-          }
-        ]
-      },
-      "Maestría en Dirección de Tecnologías y Transformación Empresarial": {
-        acuerdo: "Acuerdo N° 093-03/2024 (27/03/2024)",
-        director: "Eddy Morris Abarca, Ph.D.",
-        totalCreditos: "48.00 créditos",
-        totalSesiones: "384 sesiones",
-        totalHoras: "768 horas lectivas (45 min)",
-        periodosResumen: "5 periodos académicos (36 cursos obligatorios)",
-        proporcionModalidad: "59.38% a distancia · 40.63% presencial",
-        grado: "Maestro en Dirección de Tecnologías y Transformación Empresarial (Universidad ESAN, a nombre de la Nación).",
-        certificaciones: [
-          "Certificado en Gestión estratégica de las Tecnologías e innovación (periodos 1 y 2).",
-          "Certificado en Dirección avanzada en nuevas Tecnologías (periodos 3 y 4)."
-        ],
-        perfilEgresado: [
-          "Dirigir la estrategia y transformación digital con TI, arquitectura empresarial, ciberseguridad, IA y proyectos tecnológicos."
-        ],
-        periodos: [
-          {
-            nombre: "Todos los cursos obligatorios (36)",
-            cursos: CURSOS_36_MADITTE
-          }
-        ]
-      },
-      "Maestría en Gerencia de Servicios de Salud": {
-        acuerdo: "Acuerdo N° 105-03/2024 (27/03/2024)",
-        director: "César Neves Catter",
-        totalCreditos: "50.25 créditos",
-        totalSesiones: "318 sesiones",
-        totalHoras: "636 horas lectivas (45 min)",
-        periodosResumen: "5 periodos (4 periodos lectivos + Periodo V Seminario de Investigación II)",
-        proporcionModalidad: "Presencial",
-        grado: "Maestro en Gerencia de Servicios de Salud (Universidad ESAN, a nombre de la Nación).",
-        certificaciones: [
-          "Certificado en Administración de Servicios de Salud (periodos 1 y 2).",
-          "Certificado en Herramientas para la Gerencia de Servicios de Salud (periodo 3).",
-          "Certificado en Planeamiento y proyectos en salud (periodo 4)."
-        ],
-        perfilEgresado: [
-          "Dirigir instituciones y redes de servicios de salud (públicas y privadas) con visión estratégica, calidad, ética y sostenibilidad."
-        ],
-        periodos: [
-          {
-            nombre: "Dictados actualmente (Primer Periodo)",
-            cursos: [
-              { codigo: "02798", nombre: "Contabilidad y presupuesto", creditos: "1.50", sesiones: "12.00", horas: "24", extra: "Dictado vigente · Presencial" },
-              { codigo: "00181", nombre: "Comportamiento organizacional", creditos: "1.50", sesiones: "12.00", horas: "24", extra: "Dictado vigente · Presencial" },
-              { codigo: "10399", nombre: "Análisis y control financiero", creditos: "1.50", sesiones: "12.00", horas: "24", extra: "Dictado vigente · Presencial" },
-              { codigo: "00017", nombre: "Administración de operaciones", creditos: "1.50", sesiones: "12.00", horas: "24", extra: "Dictado vigente · Presencial" },
-              { codigo: "19620", nombre: "Gerencia estratégica empresarial", creditos: "1.50", sesiones: "12.00", horas: "24", extra: "Dictado vigente · Presencial" }
-            ]
-          }
-        ]
-      },
-      "Maestría en Finanzas y Tributación Empresarial": {
-        acuerdo: "Acuerdo N° 097-03/2024 (27/03/2024)",
-        director: "Paulo Cemitte Berry",
-        totalCreditos: "48.75 créditos",
-        totalSesiones: "390 sesiones",
-        totalHoras: "780 horas lectivas (45 min)",
-        periodosResumen: "5 periodos (incluye 4 cursos de Especialidad en el 4° periodo)",
-        proporcionModalidad: "58% a distancia · 42% presencial",
-        grado: "Maestro en Finanzas y Tributación Empresarial (Universidad ESAN, a nombre de la Nación).",
-        certificaciones: [
-          "Certificado de Especialidad: Tributación Internacional o Tributación Sectorial.",
-          "Certificado en Tributación Financiera (al concluir periodos 1 y 2).",
-          "Certificado en Procedimientos Tributarios (al concluir periodo 3)."
-        ],
-        perfilEgresado: [
-          "Diseñar estrategias fiscales y financieras con impacto en la planeación estratégica, reorganizaciones societarias y cumplimiento tributario."
-        ],
-        periodos: [
-          {
-            nombre: "Dictados actualmente (1° Periodo)",
-            cursos: [
-              { codigo: "19538", nombre: "Análisis de estados financieros para la toma de decisiones", creditos: "1.5", sesiones: "12", horas: "24", extra: "Dictado vigente · PRESENCIAL" },
-              { codigo: "969", nombre: "Matemática financiera", creditos: "1.5", sesiones: "12", horas: "24", extra: "Dictado vigente · A DISTANCIA" },
-              { codigo: "1746", nombre: "Finanzas aplicadas", creditos: "1.5", sesiones: "12", horas: "24", extra: "Dictado vigente · PRESENCIAL" },
-              { codigo: "16342", nombre: "Administración Tributaria y Procedimientos Tributarios", creditos: "1.5", sesiones: "12", horas: "24", extra: "Dictado vigente · A DISTANCIA" },
-              { codigo: "17898", nombre: "Aplicación de las NIFF en la tributación", creditos: "1.5", sesiones: "12", horas: "24", extra: "Dictado vigente · PRESENCIAL" }
-            ]
-          }
-        ]
-      },
-      "Maestría en Data Analytics & Artificial Intelligence": {
-        acuerdo: "Acuerdo N° 116-04/2024 (24/04/2024)",
-        director: "Eddy Morris Abarca, Ph.D.",
-        totalCreditos: "48.00 créditos",
-        totalSesiones: "384 sesiones",
-        totalHoras: "768 horas lectivas (45 min)",
-        periodosResumen: "5 periodos académicos",
-        proporcionModalidad: "59.38% a distancia · 40.63% presencial",
-        grado: "Maestro en Data Analytics & Artificial Intelligence (Universidad ESAN, a nombre de la Nación).",
-        certificaciones: [
-          "Certificado de Data Analytics y su aplicación en los negocios (periodos 1 y 2).",
-          "Certificado de Analítica Avanzada e Inteligencia artificial aplicada a las industrias (periodos 3 y 4)."
-        ],
-        perfilEgresado: [
-          "Liderar áreas de Data, Analítica e IA, diseñar arquitecturas/gobierno de datos y desplegar modelos con ética y privacidad."
-        ],
-        periodos: [
-          {
-            nombre: "Dictados actualmente (Período I)",
-            cursos: [
-              { codigo: "19512", nombre: "Fundamentos de business analytics", creditos: "1.50", sesiones: "12", horas: "24", extra: "Dictado vigente · Presencial" },
-              { codigo: "19513", nombre: "Estrategia de datos y alineamiento organizacional", creditos: "1.50", sesiones: "12", horas: "24", extra: "Dictado vigente · Presencial" },
-              { codigo: "19514", nombre: "Gobierno y calidad de datos", creditos: "1.50", sesiones: "12", horas: "24", extra: "Dictado vigente · A Distancia" },
-              { codigo: "19515", nombre: "Analítica descriptiva", creditos: "1.50", sesiones: "12", horas: "24", extra: "Dictado vigente · A Distancia" },
-              { codigo: "19516", nombre: "Arquitectura analítica y tecnológica", creditos: "1.50", sesiones: "12", horas: "24", extra: "Dictado vigente · Presencial" }
-            ]
-          }
-        ]
-      },
-      "Maestría en Dirección de Marketing e Innovación Digital": {
-        acuerdo: "Acuerdo N° 146-05/2024 (29/05/2024)",
-        director: "Carlos Guerrero Medina",
-        totalCreditos: "48.75 créditos",
-        totalSesiones: "390 sesiones",
-        totalHoras: "780 horas lectivas (45 min)",
-        periodosResumen: "5 periodos",
-        proporcionModalidad: "58% a distancia · 42% presencial",
-        grado: "Maestro en Dirección de Marketing e Innovación Digital (Universidad ESAN, a nombre de la Nación).",
-        certificaciones: [
-          "Certificado en Marketing estratégico (al concluir Periodo I).",
-          "Certificado en Product manager (al concluir Periodo II)."
-        ],
-        perfilEgresado: [
-          "Dirigir estrategias de marketing y transformación digital con análisis cuali-cuantitativo para cargos gerenciales y jefaturas de producto."
-        ],
-        periodos: [
-          {
-            nombre: "Dictados actualmente (Periodo I)",
-            cursos: [
-              { codigo: "4432", nombre: "DIRECCIÓN ESTRATÉGICA DEL MARKETING", creditos: "1.5", sesiones: "12", horas: "24", extra: "Dictado vigente · Mercado" },
-              { codigo: "19662", nombre: "INSIGHT CONSUMER Y CREACIÓN DE VALOR", creditos: "1.5", sesiones: "12", horas: "24", extra: "Dictado vigente · Mercado" },
-              { codigo: "19710", nombre: "DATA-DRIVEN Y ANALÍTICA DIGITAL", creditos: "1.5", sesiones: "12", horas: "24", extra: "Dictado vigente · Analítica" },
-              { codigo: "17864", nombre: "BUSINESS INTELLIGENCE Y DATA MINING", creditos: "1.5", sesiones: "12", horas: "24", extra: "Dictado vigente · Analítica" },
-              { codigo: "2728", nombre: "ESTRATEGIAS DE SEGMENTACIÓN Y POSICIONAMIENTO", creditos: "1.5", sesiones: "12", horas: "24", extra: "Dictado vigente · Estrategia" }
-            ]
-          }
-        ]
-      },
-      "Maestría en Dirección de Marketing y Ventas": {
-        acuerdo: "Acuerdo N° 101-03/2024 (27/03/2024)",
-        director: "Carlos Guerrero Medina",
-        totalCreditos: "48.75 créditos",
-        totalSesiones: "390 sesiones",
-        totalHoras: "780 horas lectivas (45 min)",
-        periodosResumen: "5 periodos",
-        proporcionModalidad: "58% a distancia · 42% presencial",
-        grado: "Maestro en Dirección de Marketing y Ventas (Universidad ESAN, a nombre de la Nación).",
-        certificaciones: [
-          "Certificado en Gestión de Marketing (al concluir Periodos I y II).",
-          "Certificado en Dirección Comercial (al concluir Periodos III y IV)."
-        ],
-        perfilEgresado: [
-          "Liderar la dirección estratégica de marketing, gestión de ventas, canales comerciales y comercio internacional."
-        ],
-        periodos: [
-          {
-            nombre: "Dictados actualmente (Periodo I)",
-            cursos: [
-              { codigo: "4432", nombre: "DIRECCIÓN ESTRATÉGICA DEL MARKETING", creditos: "1.5", sesiones: "12", horas: "24", extra: "Dictado vigente · Estrategia" },
-              { codigo: "19662", nombre: "INSIGHT CONSUMER Y CREACIÓN DE VALOR", creditos: "1.5", sesiones: "12", horas: "24", extra: "Dictado vigente · Analítica" },
-              { codigo: "5959", nombre: "DATA-DRIVEN MARKETING", creditos: "1.5", sesiones: "12", horas: "24", extra: "Dictado vigente · Analítica" },
-              { codigo: "839", nombre: "INVESTIGACIÓN DE MERCADOS", creditos: "1.5", sesiones: "12", horas: "24", extra: "Dictado vigente · Mercado" },
-              { codigo: "2728", nombre: "ESTRATEGIAS DE SEGMENTACIÓN Y POSICIONAMIENTO", creditos: "1.5", sesiones: "12", horas: "24", extra: "Dictado vigente · Estrategia" }
-            ]
-          }
-        ]
-      },
-      "Maestría en Project Management": {
-        acuerdo: "Acuerdo N° 094-03/2024 (27/03/2024)",
-        director: "Dirección de Programa · Project Management ESAN",
-        totalCreditos: "48.00 créditos",
-        totalSesiones: "384 sesiones",
-        totalHoras: "768 horas lectivas (45 min)",
-        periodosResumen: "5 periodos (36 cursos de la maestría)",
-        proporcionModalidad: "59% a distancia · 41% presencial",
-        grado: "Maestro en Project Management (Universidad ESAN, a nombre de la Nación).",
-        certificaciones: [
-          "Afiliación anual al Project Management Institute (PMI) y membresía profesional anual al PMI Lima Perú Chapter.",
-          "Preparación alineada a estándares PMI/PMBOK y certificación PMP."
-        ],
-        perfilEgresado: [
-          "Dirigir proyectos, programas, portafolios y PMO con estándares internacionales, agilidad, sostenibilidad (PM4R), BIM y liderazgo."
-        ],
-        periodos: [
-          {
-            nombre: "Todos los cursos de Project Management (36)",
-            cursos: CURSOS_36_PROJECT_MANAGEMENT
-          }
-        ]
-      }
+    const PLAN_SUPPLY = {
+      acuerdo: "Plan Vigente · Promoción 2026-1 · Universidad ESAN",
+      director: "Dirección de Programa · Supply Management ESAN",
+      totalCreditos: "51.50 créditos",
+      totalSesiones: "412 sesiones",
+      totalHoras: "824 horas lectivas (45 min)",
+      periodosResumen: "5 periodos (37 cursos de Supply Management)",
+      proporcionModalidad: "Presencial / Híbrida · Promoción 2026-1",
+      grado: "Maestro en Supply Management (Universidad ESAN, a nombre de la Nación).",
+      certificaciones: [
+        "Formación integral en estrategia sostenible, analítica de datos, S&OP, logística, compras, simulaciones (The Fresh Connection) y diseño de redes.",
+        "Preparación alineada a estándares internacionales de Supply Chain y gestión de proyectos (PMP)."
+      ],
+      perfilEgresado: [
+        "Liderar cadenas de suministro resilientes, sostenibles y de alto desempeño mediante analítica avanzada, transformación digital, gestión de riesgos y toma de decisiones ejecutivas."
+      ],
+      periodos: [
+        {
+          nombre: "Todos los cursos de Supply Management",
+          cursos: CURSOS_SUPPLY_MANAGEMENT
+        },
+        {
+          nombre: "Periodo I (PI)",
+          cursos: CURSOS_SUPPLY_MANAGEMENT.filter(c => c.codigo === "PI")
+        },
+        {
+          nombre: "Periodo II (PII)",
+          cursos: CURSOS_SUPPLY_MANAGEMENT.filter(c => c.codigo === "PII")
+        },
+        {
+          nombre: "Periodo III (PIII)",
+          cursos: CURSOS_SUPPLY_MANAGEMENT.filter(c => c.codigo === "PIII")
+        },
+        {
+          nombre: "Periodo IV y V (PIV - PV)",
+          cursos: CURSOS_SUPPLY_MANAGEMENT.filter(c => c.codigo === "PIV" || c.codigo === "PV")
+        }
+      ]
     };
 
     function candidateImagePaths(filename) {
@@ -2376,61 +2557,70 @@
     const ARRIVAL_MADRID_DAY = 6;
     const MADRID_DAYS = new Set([7, 10, 11, 12, 13, 14, 17, 18, 19, 20]);
 
-    const FALLBACK_ALUMNOS = [
-      { correo: "2607889@esan.edu.pe", codigo: "2607889", nombre: "Harold Eduardo Acosta Puma", promocion: "MADITTE/26-1", maestria: "Maestría en Dirección de Tecnologías y Transformación Empresarial" },
-      { correo: "22200248@esan.edu.pe", codigo: "22200248", nombre: "Alumno Ciberseguridad y Privacidad", promocion: "2026-1", maestria: "Maestría en Gestión de la Ciberseguridad y Privacidad" },
-      { correo: "24010001@esan.edu.pe", codigo: "24010001", nombre: "Alumno Gerencia de Servicios de Salud", promocion: "MAGSS/26-1", maestria: "Maestría en Gerencia de Servicios de Salud" },
-      { correo: "24024660@esan.edu.pe", codigo: "24024660", nombre: "Alumno Finanzas y Tributación", promocion: "2026-1", maestria: "Maestría en Finanzas y Tributación Empresarial" },
-      { correo: "24030001@esan.edu.pe", codigo: "24030001", nombre: "Alumno Data Analytics & AI", promocion: "2026-1", maestria: "Maestría en Data Analytics & Artificial Intelligence" },
-      { correo: "24040001@esan.edu.pe", codigo: "24040001", nombre: "Alumno Marketing e Innovación Digital", promocion: "2026-1", maestria: "Maestría en Dirección de Marketing e Innovación Digital" },
-      { correo: "24050001@esan.edu.pe", codigo: "24050001", nombre: "Alumno Marketing y Ventas", promocion: "2026-1", maestria: "Maestría en Dirección de Marketing y Ventas" },
-      { correo: "24070001@esan.edu.pe", codigo: "24070001", nombre: "Alumno Project Management", promocion: "2026-1", maestria: "Maestría en Project Management" }
+    const FALLBACK_ALUMNOS_SUPPLY = [
+      { correo: "2608772@esan.edu.pe", codigo: "2608772", nombre: "Jose Jonathan Aguirre Ruiz", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2606022@esan.edu.pe", codigo: "2606022", nombre: "Cesar Sandro Alan Renteria", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "0902058@esan.edu.pe", codigo: "0902058", nombre: "Cesar Alegria Barrientos", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2608744@esan.edu.pe", codigo: "2608744", nombre: "Paul Santos Almeida Vargas", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2607804@esan.edu.pe", codigo: "2607804", nombre: "Kelly Thais Almonacid Laura", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2608775@esan.edu.pe", codigo: "2608775", nombre: "Karina Sachi Alvarez Quichiz", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2603046@esan.edu.pe", codigo: "2603046", nombre: "Jose Francisco Ayala Carreño", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2605347@esan.edu.pe", codigo: "2605347", nombre: "Alonso Caceres Medina", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2603131@esan.edu.pe", codigo: "2603131", nombre: "Solansh Tiffany Castañeda Garcia", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2109262@esan.edu.pe", codigo: "2109262", nombre: "Jaime Enrique Coral Valdivia", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2608771@esan.edu.pe", codigo: "2608771", nombre: "Tulio Franz Drexler Gamarra", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2606950@esan.edu.pe", codigo: "2606950", nombre: "Alexander Jose Enriquez Señas", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2602683@esan.edu.pe", codigo: "2602683", nombre: "Atenas Thalia Gonzales Torres", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2608378@esan.edu.pe", codigo: "2608378", nombre: "Jhonny Guevara Latorre", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2100467@esan.edu.pe", codigo: "2100467", nombre: "Genesis Belen Jacobo Cullanco", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2608773@esan.edu.pe", codigo: "2608773", nombre: "Carlos Aurelio Luna Vargas", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2608770@esan.edu.pe", codigo: "2608770", nombre: "Sergio Andres Manrique Zumaran", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2604351@esan.edu.pe", codigo: "2604351", nombre: "Johanna Laura Mendoza Guevara", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2608004@esan.edu.pe", codigo: "2608004", nombre: "Harold Alfredo Mogollon Carrion", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2603473@esan.edu.pe", codigo: "2603473", nombre: "Ines Medali Moncada Lozano", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2606386@esan.edu.pe", codigo: "2606386", nombre: "Zaida Lorena Nicole Noa Alarcon", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2601920@esan.edu.pe", codigo: "2601920", nombre: "Jazmin Johana Patiño Perez", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2608774@esan.edu.pe", codigo: "2608774", nombre: "Tito Roque Junior Quevedo Guerrero", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2608742@esan.edu.pe", codigo: "2608742", nombre: "Jose Carlos Ruiz Ponce", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2508331@esan.edu.pe", codigo: "2508331", nombre: "Carlos Alexander Salvador Vergara", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2607538@esan.edu.pe", codigo: "2607538", nombre: "Jorge Luis Silva Guerrero", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2608296@esan.edu.pe", codigo: "2608296", nombre: "Melissa Alessandra Trinidad Aquise", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "1403092@esan.edu.pe", codigo: "1403092", nombre: "Johnny Javier Urbano Barriga", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2607909@esan.edu.pe", codigo: "2607909", nombre: "Pedro Andres Velasquez Alarcon", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2607509@esan.edu.pe", codigo: "2607509", nombre: "Yuri Yasmin Vera Cari", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2006307@esan.edu.pe", codigo: "2006307", nombre: "Alejandro Enrique Vinatea Lopez", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2608749@esan.edu.pe", codigo: "2608749", nombre: "Angela Vizcarra Castillo", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2518176@esan.edu.pe", codigo: "2518176", nombre: "Yarixa Yuleisy Alzugaray Rodriguez", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "1513859@esan.edu.pe", codigo: "1513859", nombre: "Hector Javier Azabache Vasquez", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2514446@esan.edu.pe", codigo: "2514446", nombre: "Suleika Nohely Espinoza Bravo", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2509783@esan.edu.pe", codigo: "2509783", nombre: "Angie Nicoll Fernandez Anzualdo", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2513718@esan.edu.pe", codigo: "2513718", nombre: "Jose Sanders Dway Gonzalez Diaz", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2511407@esan.edu.pe", codigo: "2511407", nombre: "Marco Antonio Huaman Mendoza", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2518301@esan.edu.pe", codigo: "2518301", nombre: "Edgar Macedo Geronimo", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2509874@esan.edu.pe", codigo: "2509874", nombre: "Paul Manuel Mendoza Neira", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "1702445@esan.edu.pe", codigo: "1702445", nombre: "Ronald Alberto Mori Palomino", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2517435@esan.edu.pe", codigo: "2517435", nombre: "Nicolas Daniel Palomino Cabrejos", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2305071@esan.edu.pe", codigo: "2305071", nombre: "Ximena Aracely Rojas Mamani", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2515704@esan.edu.pe", codigo: "2515704", nombre: "Jeffrey Rodrigo Saldivar Gómez", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2511194@esan.edu.pe", codigo: "2511194", nombre: "Santiago Orlando Sales Gonzales", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "1806037@esan.edu.pe", codigo: "1806037", nombre: "Gustavo Adolfo San Miguel Guizado", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2207110@esan.edu.pe", codigo: "2207110", nombre: "Irving Jose Sanchez Contreras", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO },
+      { correo: "2503892@esan.edu.pe", codigo: "2503892", nombre: "Andres Jhonatan Zavaleta Jara", promocion: "2026-1", maestria: PROGRAMA_OBJETIVO }
     ];
 
-    const PLANES_COMPLETOS = {
-      ...PLANES_ESTUDIO_PDF,
-      "Maestría en Supply Management": {
-        acuerdo: "Plan Vigente · Promoción 2026-1 · Universidad ESAN",
-        director: "Dirección de Programa · Supply Management ESAN",
-        totalCreditos: "51.50 créditos",
-        totalSesiones: "412 sesiones",
-        totalHoras: "824 horas lectivas (45 min)",
-        periodosResumen: "5 periodos (37 cursos de Supply Management)",
-        proporcionModalidad: "Presencial / Híbrida · Promoción 2026-1",
-        grado: "Maestro en Supply Management (Universidad ESAN, a nombre de la Nación).",
-        certificaciones: [
-          "Formación integral en estrategia sostenible, analítica de datos, S&OP, logística, compras, simulaciones (The Fresh Connection) y diseño de redes.",
-          "Preparación alineada a estándares internacionales de Supply Chain y gestión de proyectos (PMP)."
-        ],
-        perfilEgresado: [
-          "Liderar cadenas de suministro resilientes, sostenibles y de alto desempeño mediante analítica avanzada, transformación digital, gestión de riesgos y toma de decisiones ejecutivas."
-        ],
-        periodos: [
-          {
-            nombre: "Todos los cursos de Supply Management (37)",
-            cursos: CURSOS_SUPPLY_MANAGEMENT
-          }
-        ]
-      }
+    const MAESTRIA_SUPPLY = {
+      nombre: PROGRAMA_OBJETIVO,
+      tag: "MAESTRÍA EN SUPPLY MANAGEMENT",
+      duracion: PLAN_SUPPLY.totalCreditos,
+      cursos: `${CURSOS_SUPPLY_MANAGEMENT.length} cursos`,
+      costo: `${PLAN_SUPPLY.periodos.length} periodos · ${PLAN_SUPPLY.totalHoras}`,
+      modalidadPrincipal: PLAN_SUPPLY.proporcionModalidad,
+      modalidades: PLAN_SUPPLY.proporcionModalidad,
+      coordinador: COORDINADOR_SUPPLY,
+      planEstudio: PLAN_SUPPLY
     };
 
-    const FALLBACK_MAESTRIAS = Object.entries(PLANES_COMPLETOS).map(([nombre, plan]) => {
-      const vigentesCount = plan.periodos.reduce((acc, p) => acc + (p.cursos?.length || 0), 0);
-      return {
-        nombre,
-        tag: nombre.toUpperCase(),
-        duracion: plan.totalCreditos,
-        cursos: `${vigentesCount} cursos`,
-        costo: `${plan.periodos.length} periodos · ${plan.totalHoras}`,
-        modalidadPrincipal: plan.proporcionModalidad,
-        modalidades: plan.proporcionModalidad,
-        enfoque: `${plan.grado} · Director: ${plan.director} · ${plan.acuerdo}.`,
-        coordinador: COORDINADORES_POR_PROGRAMA[nombre] || COORDINADOR_DEFAULT
-      };
-    });
-
-    let alumnosCache = [];
-    let maestriasCache = [];
+    let alumnosCache = [...FALLBACK_ALUMNOS_SUPPLY];
     let currentSession = null;
     let activePeriodIdx = 0;
 
@@ -2546,136 +2736,107 @@
         "datos/alumnos_matriculados.json",
         "../datos/alumnos_matriculados.json"
       ]);
-      const loadedMaestrias = await fetchFirstOkJson([
-        `${origin}/datos/maestrias.json`,
-        "/datos/maestrias.json",
-        "./datos/maestrias.json",
-        "datos/maestrias.json",
-        "../datos/maestrias.json"
-      ]);
 
-      alumnosCache = Array.isArray(loadedAlumnos) && loadedAlumnos.length ? loadedAlumnos : FALLBACK_ALUMNOS;
-      const rawMaestrias = Array.isArray(loadedMaestrias) && loadedMaestrias.length ? loadedMaestrias : FALLBACK_MAESTRIAS;
-      maestriasCache = rawMaestrias.map(m => ({
-        ...m,
-        coordinador: COORDINADORES_POR_PROGRAMA[m.nombre] || m.coordinador || COORDINADOR_DEFAULT
-      }));
+      const sourceList = Array.isArray(loadedAlumnos) && loadedAlumnos.length ? loadedAlumnos : FALLBACK_ALUMNOS_SUPPLY;
+      const mergedMap = new Map();
+
+      [...FALLBACK_ALUMNOS_SUPPLY, ...sourceList].forEach(item => {
+        if (!item || typeof item !== "object") return;
+        const code = String(item.codigo ?? "").trim();
+        const mail = String(item.correo ?? "").trim().toLowerCase();
+        const key = code || mail;
+        if (!key) return;
+        const prev = mergedMap.get(key) || {};
+        const nombreCandidato = String(item.nombre || item.nombre_completo || item.alumno || "").trim();
+        const nombrePrev = String(prev.nombre || "").trim();
+        const nombreFinal =
+          (nombreCandidato && nombreCandidato !== code && !/^\d{6,8}$/.test(nombreCandidato))
+            ? nombreCandidato
+            : nombrePrev;
+
+        mergedMap.set(key, {
+          ...prev,
+          ...item,
+          codigo: code || String(prev.codigo ?? "").trim(),
+          correo: mail || String(prev.correo ?? "").trim().toLowerCase(),
+          nombre: nombreFinal
+        });
+      });
+
+      alumnosCache = Array.from(mergedMap.values());
     }
 
     function normalizarTexto(txt) {
       return String(txt || "")
         .toLowerCase()
         .normalize("NFD")
-        .replace(/[̀-ͯ]/g, "")
+        .replace(/[\u0300-\u036f]/g, "")
         .replace(/[^a-z0-9\s]/g, " ")
         .replace(/\s+/g, " ")
         .trim();
     }
 
-    function buscarCoordinadorPorNombre(nombreMaestria) {
-      if (COORDINADORES_POR_PROGRAMA[nombreMaestria] && COORDINADORES_POR_PROGRAMA[nombreMaestria].nombre) {
-        return COORDINADORES_POR_PROGRAMA[nombreMaestria];
-      }
-      if (normalizarTexto(nombreMaestria).includes("supply")) {
-        return {
-          nombre: "Milagros Cruz Huillcas",
-          cargo: "Coordinación Académica · Maestría en Supply Management",
-          telefono: "975 436 749",
-          whatsapp: "51975436749",
-          correo: "mcruzh@esan.edu.pe",
-          fotoArchivo: "Milagros Cruz Huillcas.jpg"
-        };
-      }
-      const normTarget = normalizarTexto(nombreMaestria);
-      for (const [key, val] of Object.entries(COORDINADORES_POR_PROGRAMA)) {
-        const normKey = normalizarTexto(key);
-        if (normKey === normTarget || normTarget.includes(normKey) || normKey.includes(normTarget)) {
-          return val;
-        }
-      }
-      return null;
-    }
+    function extraerNombreAlumno(record, fallbackCode = "") {
+      const codeLimpio = String(
+        record?.codigo ??
+        fallbackCode ??
+        String(record?.correo ?? "").split("@")[0] ??
+        ""
+      ).trim();
 
-    function buscarPlanEstudio(nombreMaestria) {
-      if (PLANES_COMPLETOS[nombreMaestria]) {
-        return PLANES_COMPLETOS[nombreMaestria];
-      }
-      const normTarget = normalizarTexto(nombreMaestria);
-      for (const [key, val] of Object.entries(PLANES_COMPLETOS)) {
-        const normKey = normalizarTexto(key);
-        if (normKey === normTarget || normTarget.includes(normKey) || normKey.includes(normTarget)) {
-          return val;
-        }
-      }
-      if (normTarget.includes("ciberseguridad")) return PLANES_ESTUDIO_PDF["Maestría en Gestión de la Ciberseguridad y Privacidad"];
-      if (normTarget.includes("salud")) return PLANES_ESTUDIO_PDF["Maestría en Gerencia de Servicios de Salud"];
-      if (normTarget.includes("tributacion")) return PLANES_ESTUDIO_PDF["Maestría en Finanzas y Tributación Empresarial"];
-      if (normTarget.includes("data analytics") || normTarget.includes("artificial intelligence")) return PLANES_ESTUDIO_PDF["Maestría en Data Analytics & Artificial Intelligence"];
-      if (normTarget.includes("innovacion digital")) return PLANES_ESTUDIO_PDF["Maestría en Dirección de Marketing e Innovación Digital"];
-      if (normTarget.includes("marketing y ventas")) return PLANES_ESTUDIO_PDF["Maestría en Dirección de Marketing y Ventas"];
-      if (normTarget.includes("tecnologia y transformacion") || normTarget.includes("tecnologias y transformacion") || normTarget.includes("transformacion empresarial")) {
-        return PLANES_ESTUDIO_PDF["Maestría en Dirección de Tecnologías y Transformación Empresarial"];
-      }
-      if (normTarget.includes("project management")) return PLANES_ESTUDIO_PDF["Maestría en Project Management"];
-      if (normTarget.includes("supply")) return PLANES_COMPLETOS["Maestría en Supply Management"];
-      return PLANES_COMPLETOS["Maestría en Supply Management"];
-    }
+      const mailLimpio = String(record?.correo ?? "").trim().toLowerCase();
+      const lista = Array.isArray(alumnosCache) ? alumnosCache : [];
 
-    function findMaestriaForStudent(student) {
-      const target = normalizarTexto(student.maestria || "");
-      const found = maestriasCache.find(m => {
-        const mn = normalizarTexto(m.nombre || "");
-        return mn === target || (target && (mn.includes(target) || target.includes(mn)));
+      const enCache = lista.find(a => {
+        const aCode = String(a?.codigo ?? "").trim();
+        const aMail = String(a?.correo ?? "").trim().toLowerCase();
+        return (
+          (codeLimpio && aCode === codeLimpio) ||
+          (mailLimpio && aMail === mailLimpio) ||
+          (codeLimpio && aMail.startsWith(`${codeLimpio}@`))
+        );
       });
-      const plan = buscarPlanEstudio(found?.nombre || student.maestria || "");
-      const vigentesCount = plan?.periodos?.[0]?.cursos?.length || null;
 
-      if (found) {
-        return {
-          ...found,
-          duracion: plan?.totalCreditos || found.duracion,
-          cursos: vigentesCount ? `${vigentesCount} cursos` : "Cursos dictados actualmente",
-          costo: plan ? `${plan.periodos.length} periodos · ${plan.totalHoras}` : found.costo,
-          modalidadPrincipal: plan?.proporcionModalidad || found.modalidadPrincipal,
-          modalidades: plan?.proporcionModalidad || found.modalidades,
-          coordinador: buscarCoordinadorPorNombre(found.nombre) || found.coordinador || COORDINADOR_DEFAULT,
-          planEstudio: plan
-        };
+      const candidates = [
+        record?.nombre,
+        record?.nombre_completo,
+        record?.nombreCompleto,
+        record?.alumno,
+        record?.nombres_apellidos,
+        enCache?.nombre,
+        enCache?.nombre_completo,
+        enCache?.alumno
+      ];
+
+      for (const val of candidates) {
+        const clean = String(val ?? "").trim();
+        if (clean && clean !== codeLimpio && !/^\d{6,8}$/.test(clean)) {
+          return clean;
+        }
       }
-      return {
-        nombre: student.maestria || "Maestría ESAN",
-        tag: "MAESTRÍA ESAN",
-        duracion: plan?.totalCreditos || "48 créditos",
-        cursos: vigentesCount ? `${vigentesCount} cursos` : "Cursos dictados actualmente",
-        costo: plan ? `${plan.periodos.length} periodos · ${plan.totalHoras}` : "Según plan",
-        modalidadPrincipal: plan?.proporcionModalidad || student.modalidad || "Semipresencial",
-        modalidades: plan?.proporcionModalidad || student.modalidad || "Semipresencial",
-        enfoque: plan ? `${plan.grado} · Director: ${plan.director} · ${plan.acuerdo}.` : "Programa de posgrado de Universidad ESAN.",
-        coordinador: buscarCoordinadorPorNombre(student.maestria) || COORDINADOR_DEFAULT,
-        planEstudio: plan
-      };
+
+      const fallbackMatch = FALLBACK_ALUMNOS_SUPPLY.find(a =>
+        (codeLimpio && String(a.codigo || "").trim() === codeLimpio) ||
+        (mailLimpio && String(a.correo || "").trim().toLowerCase() === mailLimpio)
+      );
+      if (fallbackMatch?.nombre && String(fallbackMatch.nombre).trim() !== codeLimpio) {
+        return String(fallbackMatch.nombre).trim();
+      }
+
+      return "Alumno matriculado";
     }
 
     function renderCurriculumSection(maestria) {
-      const plan = maestria.planEstudio || buscarPlanEstudio(maestria.nombre);
+      const plan = maestria.planEstudio || PLAN_SUPPLY;
       const subtitleEl = document.getElementById("curr-subtitle");
       const summaryBarEl = document.getElementById("curr-summary-bar");
       const tabsEl = document.getElementById("curr-period-tabs");
       const tbodyEl = document.getElementById("curr-table-body");
       const extraGridEl = document.getElementById("curr-extra-grid");
 
-      if (!plan) {
-        subtitleEl.textContent = "Consulta los cursos vigentes y la malla actual en el enlace superior.";
-        summaryBarEl.innerHTML = "";
-        tabsEl.innerHTML = "";
-        tbodyEl.innerHTML = `<tr><td colspan="6">Consulta la programación vigente y la malla actual en "Ver malla actual ↗".</td></tr>`;
-        extraGridEl.innerHTML = "";
-        return;
-      }
-
       if (activePeriodIdx >= plan.periodos.length) activePeriodIdx = 0;
 
-      subtitleEl.textContent = `${plan.acuerdo} · Director: ${plan.director} · Desplázate en la tabla para ver todos los cursos`;
+      subtitleEl.textContent = `${plan.acuerdo} · ${plan.director} · Desplázate en la tabla para ver todos los cursos`;
 
       summaryBarEl.innerHTML = `
         <span class="curr-pill">Créditos totales: ${plan.totalCreditos}</span>
@@ -2806,7 +2967,7 @@
       if (!currentSession) return [];
       const key = `esan_viaje_mayo2027_${currentSession.student.codigo || currentSession.student.correo}`;
       try {
-        return JSON.parse(localStorage.getItem(key) || "[]").slice(0, 3);
+        return JSON.parse(localStorage.getItem(key) || "[]").slice(0, 6);
       } catch (_) {
         return [];
       }
@@ -2816,23 +2977,26 @@
       if (!currentSession) return;
       const key = `esan_viaje_mayo2027_${currentSession.student.codigo || currentSession.student.correo}`;
       const existing = getSavedAgendaDays().filter(x => x.date !== entry.date);
-      const list = [entry, ...existing].slice(0, 3);
+      const list = [entry, ...existing].slice(0, 6);
       localStorage.setItem(key, JSON.stringify(list));
     }
 
     function renderMay2027Calendar() {
       const grid = document.getElementById("cal-grid");
-      const dateInput = document.getElementById("agenda-fecha");
       const saved = getSavedAgendaDays();
-      const extraRedDays = new Set(
-        saved
-          .filter(item => item.date && item.date.startsWith("2027-05-"))
-          .map(item => parseInt(item.date.slice(8, 10), 10))
-      );
+      const extraDays = new Set();
 
-      if (dateInput && !dateInput.value) {
-        dateInput.value = saved[0]?.date || "2027-05-06";
-      }
+      saved.forEach(item => {
+        if (!item?.date) return;
+        const parts = String(item.date).split(" a ");
+        parts.forEach(p => {
+          const trimP = p.trim();
+          if (trimP.startsWith("2027-05-")) {
+            const dNum = parseInt(trimP.slice(8, 10), 10);
+            if (!Number.isNaN(dNum)) extraDays.add(dNum);
+          }
+        });
+      });
 
       const leadingBlanks = 5;
       let html = "";
@@ -2845,10 +3009,10 @@
         if (BCN_DAYS.has(day)) classes.push("bcn-red");
         if (MADRID_DAYS.has(day)) classes.push("madrid-blue");
         if (day === ARRIVAL_MADRID_DAY) classes.push("arrival-dotted");
-        if (extraRedDays.has(day)) classes.push("user-extra-red");
+        if (extraDays.has(day)) classes.push("user-extra-day");
 
         const isoDay = `2027-05-${String(day).padStart(2, "0")}`;
-        html += `<button type="button" class="${classes.join(" ")}" data-day="${day}" data-date="${isoDay}" title="Seleccionar ${isoDay}">${day}</button>`;
+        html += `<button type="button" class="${classes.join(" ")}" data-day="${day}" data-date="${isoDay}" title="Colocar ${isoDay} en fecha adicional">${day}</button>`;
       }
 
       grid.innerHTML = html;
@@ -2858,25 +3022,31 @@
           const startEl = document.getElementById("agenda-fecha");
           const endEl = document.getElementById("agenda-fecha-fin");
           const clickedDate = btn.dataset.date;
-          if (!startEl.value || (startEl.value && endEl.value && clickedDate < startEl.value)) {
+          if (!startEl || !endEl || !clickedDate) return;
+
+          if (!startEl.value) {
             startEl.value = clickedDate;
-            if (!endEl.value || endEl.value < clickedDate) endEl.value = clickedDate;
+            endEl.value = clickedDate;
+          } else if (clickedDate < startEl.value) {
+            endEl.value = startEl.value;
+            startEl.value = clickedDate;
           } else {
             endEl.value = clickedDate;
           }
         });
       });
+
       const startInit = document.getElementById("agenda-fecha");
       const endInit = document.getElementById("agenda-fecha-fin");
-      if (startInit && !startInit.value) startInit.value = "2027-05-01";
-      if (endInit && !endInit.value) endInit.value = "2027-05-04";
+      if (startInit && !startInit.value) startInit.value = "2027-05-05";
+      if (endInit && !endInit.value) endInit.value = "2027-05-05";
 
       renderSavedAgendaChips();
     }
 
     function renderSavedAgendaChips() {
       const listEl = document.getElementById("agenda-saved-list");
-      const saved = getSavedAgendaDays().slice(0, 3);
+      const saved = getSavedAgendaDays().slice(0, 5);
       if (!saved.length) {
         listEl.innerHTML = "";
         return;
@@ -2895,9 +3065,9 @@
     }
 
     function renderCoordination(maestria) {
-      const c = maestria.coordinador || COORDINADOR_DEFAULT;
+      const c = maestria.coordinador || COORDINADOR_SUPPLY;
       const container = document.getElementById("coord-container");
-      const waMsg = encodeURIComponent(`Hola ${c.nombre}, soy ${currentSession?.student?.nombre || "alumno/a"} de ${maestria.nombre}.`);
+      const waMsg = encodeURIComponent(`Hola ${c.nombre}, soy ${currentSession?.student?.nombre || "alumno/a"} de ${PROGRAMA_OBJETIVO}.`);
       const waHref = `https://wa.me/${c.whatsapp}?text=${waMsg}`;
       const initials = inicialesNombre(c.nombre);
       const hasPhotoFile = Boolean(c.fotoArchivo);
@@ -2944,22 +3114,42 @@
       }
     }
 
-    function openPortal(student, maestria, opts = {}) {
-      currentSession = { student, maestria, firstLoginWithCode: Boolean(opts.firstLoginWithCode) };
+    function openPortal(student, maestria = MAESTRIA_SUPPLY, opts = {}) {
+      const adminMode = Boolean(opts.isAdmin || isAdminSession);
+      isAdminSession = adminMode;
+      const adminBtn = document.getElementById("btn-open-admin");
+      if (adminBtn) {
+        adminBtn.style.display = adminMode ? "inline-flex" : "none";
+      }
+      if (!adminMode) {
+        cerrarPanelAdmin();
+      }
+      const codigoAlumno = String(student?.codigo ?? "").trim();
+      const nombreAlumno = extraerNombreAlumno(student, codigoAlumno);
+      const studentConNombre = { ...student, codigo: codigoAlumno, nombre: nombreAlumno, maestria: PROGRAMA_OBJETIVO };
+
+      currentSession = {
+        student: studentConNombre,
+        maestria: MAESTRIA_SUPPLY,
+        firstLoginWithCode: Boolean(opts.firstLoginWithCode)
+      };
+      registrarVistaPlataforma(codigoAlumno);
+
       const noticeEl = document.getElementById("web-reset-notice");
-      if (noticeEl) noticeEl.style.display = "none";
+      if (noticeEl) {
+        noticeEl.style.display = "none";
+        noticeEl.innerHTML = "";
+      }
       activePeriodIdx = 0;
 
       document.getElementById("login-screen").style.display = "none";
       document.getElementById("portal-app").classList.add("active");
 
-      document.getElementById("top-program-name").textContent = maestria.nombre;
-      document.getElementById("top-student-info").textContent =
-        `${student.nombre} (${student.codigo || student.correo})`;
+      document.getElementById("top-program-name").textContent = PROGRAMA_OBJETIVO;
+      document.getElementById("top-student-info").textContent = nombreAlumno;
 
-      document.getElementById("hero-tag").textContent = maestria.tag || "PROGRAMA ASIGNADO";
-      document.getElementById("hero-title").textContent = maestria.nombre;
-      document.getElementById("hero-focus").textContent = maestria.enfoque || "";
+      document.getElementById("hero-tag").textContent = MAESTRIA_SUPPLY.tag;
+      document.getElementById("hero-title").textContent = PROGRAMA_OBJETIVO;
 
       document.getElementById("hero-direct-actions").innerHTML = `
         <a class="btn-direct" href="${ENLACES_OFICIALES.calendarioAcademico}" target="_blank" rel="noopener noreferrer">Calendario Académico ↗</a>
@@ -2967,35 +3157,57 @@
         <a class="btn-secondary-light" href="${ENLACES_OFICIALES.tramitesRegistros}" target="_blank" rel="noopener noreferrer">Registros ESAN ↗</a>
       `;
 
-      document.getElementById("card-alumno").textContent = student.nombre || "—";
-      document.getElementById("card-correo").textContent = student.correo || "—";
+      document.getElementById("card-alumno").textContent = studentConNombre.nombre || "Alumno matriculado";
+      document.getElementById("card-correo").textContent = studentConNombre.correo || "—";
 
-      const setStat = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v || "—"; };
-      setStat("stat-duracion", maestria.duracion);
-      setStat("stat-cursos", maestria.cursos);
-      setStat("stat-costo", maestria.costo);
-      setStat("stat-modalidad", maestria.modalidadPrincipal);
-
-      document.getElementById("footer-program-info").textContent = `${maestria.nombre} · ${student.correo}`;
+      document.getElementById("footer-program-info").textContent = `${PROGRAMA_OBJETIVO} · ${nombreAlumno} (${studentConNombre.correo || ""})`;
 
       initEsanLogos();
       renderModulesGrid();
-      renderCurriculumSection(maestria);
+      renderCurriculumSection(MAESTRIA_SUPPLY);
       renderMay2027Calendar();
-      renderCoordination(maestria);
+      renderCoordination(MAESTRIA_SUPPLY);
+      registrarVistaSeccion("portal_inicio");
 
       const botFabEl = document.getElementById("bot-fab");
       if (botFabEl) botFabEl.style.display = "inline-flex";
-      document.getElementById("bot-title").textContent = `Asistente · ${maestria.nombre}`;
-      document.getElementById("bot-sub").textContent = `Hola ${student.nombre}`;
+      document.getElementById("bot-title").textContent = `Asistente · ${PROGRAMA_OBJETIVO}`;
+      document.getElementById("bot-sub").textContent = nombreAlumno;
+      resetSessionQuestionCounts(codigoAlumno || studentConNombre.correo || "anonimo");
       const messagesEl = document.getElementById("bot-messages");
       messagesEl.innerHTML = "";
       appendBotMessage(
-        `¡Hola ${student.nombre}! Estoy disponible para ayudarte con ${maestria.nombre}: cursos, malla actual, certificaciones, grado, viaje internacional de mayo 2027, trámites y coordinación.`
+        `¡Hola ${nombreAlumno}! Pregunta sobre ${PROGRAMA_OBJETIVO}, tesis, retiro, reincorporación, traslado, idioma, matrícula o reconsideración de nota.`
       );
     }
 
     let pendingPasswordSession = null;
+
+    function cerrarModalCambioPassword() {
+      const modal = document.getElementById("pwd-modal-backdrop");
+      if (!modal) return;
+      modal.classList.remove("open");
+      document.getElementById("pwd-modal-error")?.classList.remove("show");
+      document.getElementById("new-password-input").value = "";
+      document.getElementById("confirm-password-input").value = "";
+    }
+
+    document.getElementById("pwd-modal-close")?.addEventListener("click", cerrarModalCambioPassword);
+    document.getElementById("pwd-modal-cancel")?.addEventListener("click", cerrarModalCambioPassword);
+    document.getElementById("pwd-modal-backdrop")?.addEventListener("click", (e) => {
+      if (e.target.id === "pwd-modal-backdrop") cerrarModalCambioPassword();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (document.getElementById("admin-modal-backdrop")?.classList.contains("open")) {
+          cerrarPanelAdmin();
+        }
+        if (document.getElementById("pwd-modal-backdrop")?.classList.contains("open")) {
+          cerrarModalCambioPassword();
+        }
+      }
+    });
+
     document.getElementById("pwd-change-form")?.addEventListener("submit", (e) => {
       e.preventDefault();
       if (!pendingPasswordSession) return;
@@ -3005,286 +3217,249 @@
       perr.classList.remove("show");
       perr.textContent = "";
 
+      const codeStr = String(pendingPasswordSession.code || "").trim();
+      const prevCustomPwd = codeStr ? localStorage.getItem(`esan_pwd_${codeStr}`) : null;
+      const correoStr = String(pendingPasswordSession.student?.correo || "").trim().toLowerCase();
+
       const hasMinLen = np.length >= 8;
       const hasUpper = /[A-Z]/.test(np);
       const hasLower = /[a-z]/.test(np);
       const hasNumber = /[0-9]/.test(np);
       const hasSpecial = /[^A-Za-z0-9]/.test(np);
-      const notSameAsCode = np.trim() !== pendingPasswordSession.code;
+      const notSameAsCode = np.trim() !== codeStr;
+      const notSameAsEmail = !correoStr || np.trim().toLowerCase() !== correoStr;
+      const notSameAsPrev = !prevCustomPwd || np !== prevCustomPwd;
 
-      if (!hasMinLen || !hasUpper || !hasLower || !hasNumber || !hasSpecial || !notSameAsCode) {
-        perr.textContent = "La contraseña debe tener al menos 8 caracteres, una mayúscula, minúsculas, al menos un número y un carácter especial, y ser distinta a tu código.";
+      if (!hasMinLen || !hasUpper || !hasLower || !hasNumber || !hasSpecial) {
+        perr.textContent = "La contraseña debe tener mínimo 8 caracteres e incluir mayúscula, minúscula y número o carácter especial.";
+        perr.classList.add("show");
+        return;
+      }
+      if (!notSameAsCode || !notSameAsEmail) {
+        perr.textContent = "La nueva contraseña no puede ser igual a tu código de alumno ni a tu correo.";
+        perr.classList.add("show");
+        return;
+      }
+      if (!notSameAsPrev) {
+        perr.textContent = "La nueva contraseña debe ser distinta a la contraseña anterior.";
         perr.classList.add("show");
         return;
       }
       if (np !== cp) {
-        perr.textContent = "Las contraseñas no coinciden.";
+        perr.textContent = "La confirmación no coincide con la nueva contraseña.";
         perr.classList.add("show");
         return;
       }
 
-      localStorage.setItem(`esan_pwd_${pendingPasswordSession.code}`, np);
-      localStorage.removeItem(`esan_needs_reset_${pendingPasswordSession.code}`);
-      const noticeEl = document.getElementById("web-reset-notice");
-      if (noticeEl) noticeEl.style.display = "none";
-      document.getElementById("pwd-modal-backdrop").classList.remove("open");
-      const { student, maestria } = pendingPasswordSession;
+      localStorage.setItem(`esan_pwd_${codeStr}`, np);
+      localStorage.removeItem(`esan_needs_reset_${codeStr}`);
+      renderResetNotice("");
+      cerrarModalCambioPassword();
+      const { student } = pendingPasswordSession;
       pendingPasswordSession = null;
-      openPortal(student, maestria);
+      openPortal(student, MAESTRIA_SUPPLY, { firstLoginWithCode: false });
     });
+
+    function renderFormattedBotText(containerEl, text) {
+      containerEl.innerHTML = "";
+      const lines = String(text || "").split("\n");
+      lines.forEach((line, lineIdx) => {
+        if (lineIdx > 0) containerEl.appendChild(document.createElement("br"));
+        const linkRegex = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+        let lastIndex = 0;
+        let match;
+        while ((match = linkRegex.exec(line)) !== null) {
+          if (match.index > lastIndex) {
+            containerEl.appendChild(document.createTextNode(line.slice(lastIndex, match.index)));
+          }
+          const a = document.createElement("a");
+          a.href = match[2];
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.className = "bot-inline-link";
+          a.textContent = match[1];
+          containerEl.appendChild(a);
+          lastIndex = match.index + match[0].length;
+        }
+        if (lastIndex < line.length) {
+          containerEl.appendChild(document.createTextNode(line.slice(lastIndex)));
+        }
+      });
+    }
 
     function appendBotMessage(text, who = "bot") {
       const box = document.getElementById("bot-messages");
       const div = document.createElement("div");
       div.className = `msg ${who}`;
-      div.textContent = text;
+      if (who === "bot") {
+        renderFormattedBotText(div, text);
+      } else {
+        div.textContent = text;
+      }
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
     }
-    function responderAgenteLocal(pregunta) {
-      if (!currentSession) {
-        return "Inicia sesión para consultar información de tu programa.";
-      }
 
-      const { maestria } = currentSession;
-      const plan = maestria.planEstudio || buscarPlanEstudio(maestria.nombre);
-      const c = maestria.coordinador || COORDINADOR_DEFAULT;
-      const p = normalizarTexto(pregunta);
-
-      // 1. Proceso de Tesis y Cronograma
-      if (
-        p.includes("originalidad") ||
-        p.includes("similitud") ||
-        p.includes("15") ||
-        p.includes("turnitin") ||
-        p.includes("visto bueno") ||
-        p.includes("vb") ||
-        p.includes("asesor")
-      ) {
-        return (
-          "Proceso de Tesis y Cronograma:\n" +
-          "• Reporte de originalidad / similitud: El documento completo (no incluir anexos y bibliografía) debe registrar un porcentaje menor al 15 % de similitud.\n" +
-          "• Visto bueno (VB) del asesor de tesis: Una vez formalizada la designación del asesor en el plazo establecido, todo avance de tesis presentado posteriormente a la Dirección debe contar obligatoriamente con el VB del asesor."
-        );
-      }
-
-      // 2. Retiro Voluntario, Reincorporación y Traslado de Maestría
-      if (
-        p.includes("retirarme") ||
-        p.includes("retiro") ||
-        p.includes("reincorpor") ||
-        p.includes("traslado") ||
-        p.includes("posterg") ||
-        p.includes("liquidacion") ||
-        p.includes("150") ||
-        p.includes("500")
-      ) {
-        return (
-          "Retiro Voluntario, Reincorporación y Traslado de Maestría:\n" +
-          "• Retiro de un curso: Debes presentar una carta formal dirigida a la Dirección de la Maestría, indicando el nombre del curso y los motivos que sustentan tu solicitud. Cantidad máxima: hasta cuatro (4) cursos durante la maestría. Plazo: antes de que se haya dictado el 75 % de las sesiones del curso. Aprobación: sujeta a evaluación y aprobación de la Dirección de la Maestría. Aspectos económicos: no genera devolución de dinero; para llevarlo nuevamente debes asumir los derechos académicos y gastos administrativos correspondientes. Los cursos retirados quedan pendientes y debes completarlos dentro de la vigencia de tu promoción de origen y hasta la fecha de entrega de la versión sustentable de la tesis.\n" +
-          "• Reincorporación tras retiro temporal/voluntario: Al reincorporarte, te adecuará estrictamente a la malla curricular vigente, costos, Reglamento General y disposiciones de la promoción a la que te reincorporas; además, se pierden los descuentos promocionales otorgados inicialmente y los créditos convalidados se descuentan del precio total de la nueva promoción.\n" +
-          "• Costos referenciales de retiro y reincorporación:\n" +
-          "  - Retiro: Gastos administrativos de S/ 150.00, más la liquidación correspondiente al total de créditos cursados hasta la fecha de presentación de la solicitud (el área de Registros Académicos no realiza simulaciones previas).\n" +
-          "  - Reincorporación: Costo de reincorporación de S/ 500.00 + gastos administrativos de S/ 150.00, sumado al valor de los créditos pendientes por llevar según la tarifa vigente de la promoción de destino.\n" +
-          "• Traslado interno a otra maestría: No es un traslado automático; el participante debe pasar por el proceso de Admisión regular de la maestría de destino y los cursos previamente aprobados son evaluados por la dirección del nuevo programa para determinar cuáles son convalidables.\n" +
-          "• Costos de postergación de ciclo: La liquidación y costos por retiro o postergación de ciclo los gestiona Registros Académicos ESAN (previa solicitud formal a través de la Coordinación)."
-        );
-      }
-
-      // 3. Requisito de Segundo Idioma (Inglés)
-      if (
-        p.includes("idioma") ||
-        p.includes("ingles") ||
-        p.includes("suficiencia") ||
-        p.includes("toefl") ||
-        p.includes("ielts") ||
-        p.includes("cambridge") ||
-        p.includes("exoneracion")
-      ) {
-        return (
-          "Requisito de Segundo Idioma (Inglés):\n" +
-          "• Nivel mínimo y acreditación: Los estudiantes deben acreditar el requisito de segundo idioma dentro del plazo máximo establecido en su cronograma académico (mediante examen de suficiencia en el Centro de Idiomas ESAN o presentando certificados internacionales válidos para exoneración) (idiomas@esan.edu.pe).\n" +
-          "• Consultas sobre examen de suficiencia: Toda consulta sobre puntajes mínimos, habilidades evaluadas (lectura, comprensión auditiva, producción oral/escrita), vigencia de certificados internacionales (TOEFL, IELTS, Cambridge) e inscripción al examen de suficiencia se canaliza directamente con el Centro de Idiomas ESAN (idiomas@esan.edu.pe)."
-        );
-      }
-
-      // 4. Matrícula, Cursos Desaprobados y Evaluaciones
-      if (
-        p.includes("matricula") ||
-        p.includes("extemporanea") ||
-        p.includes("desaprob") ||
-        p.includes("segunda matricula") ||
-        p.includes("reconsideracion") ||
-        p.includes("srn") ||
-        p.includes("nota") ||
-        p.includes("acta")
-      ) {
-        return (
-          "Matrícula, Cursos Desaprobados y Evaluaciones:\n" +
-          "• Matrícula extemporánea: Debe presentar una solicitud justificando el motivo (financiero, médico, etc.). Las áreas evaluarán si se habilita un plazo adicional para regularizar sus pagos y registrar su matrícula.\n" +
-          "• Recuperar un curso desaprobado (segunda matrícula): Es responsabilidad del alumno solicitar y hacer seguimiento para llevar el curso nuevamente en otra promoción o modalidad (presencial o virtual, según disponibilidad). Para proceder, la Coordinación verifica que el alumno no tenga deuda vencida, valida la vacante con la coordinación del programa de destino y le indica el procedimiento de pago y formulario de inscripción.\n" +
-          "• Reconsideración de nota: Se tramita mediante la Solicitud de Reconsideración de Nota (SRN) dentro del plazo establecido tras la publicación de actas, la cual es remitida al docente para su revisión y actualización en el sistema antes del cierre definitivo de actas."
-        );
-      }
-
-      // Cursos / Malla / Créditos / Periodos
-      if (
-        p.includes("curso") ||
-        p.includes("dictad") ||
-        p.includes("malla") ||
-        p.includes("credito") ||
-        p.includes("periodo") ||
-        p.includes("plan")
-      ) {
-        if (plan && Array.isArray(plan.periodos) && plan.periodos.length > 0) {
-          const periodo = plan.periodos[activePeriodIdx] || plan.periodos[0];
-          const cursos = Array.isArray(periodo.cursos) ? periodo.cursos : [];
-          const lista = cursos.map(x => `• ${x.nombre} (${x.codigo})`).join("\n");
-          return (
-            `${maestria.nombre}:\n` +
-            `${lista}\n` +
-            `• Créditos totales: ${plan.totalCreditos} (${plan.totalHoras}).`
-          );
+    function buscarGuiaDocumento(p) {
+      for (const doc of GUIA_DOCUMENTOS_MODULOS) {
+        if (doc.keys.some(k => p.includes(k))) {
+          return doc;
         }
       }
-
-      // Despedida / Agradecimiento
-      if (
-        p.includes("chau") ||
-        p.includes("adios") ||
-        p.includes("hasta luego") ||
-        p.includes("nos vemos") ||
-        p.includes("me voy") ||
-        p.includes("gracias")
-      ) {
-        return (
-          `¡Hasta pronto! Éxitos en tu ${maestria.nombre}.\n` +
-          `Si más adelante necesitas revisar tus cursos, trámites, tesis, agendar el viaje de mayo 2027 o contactar a ${c.nombre} (${c.correo}), aquí estaré.`
-        );
-      }
-
-      // Guía / Ubicación en el portal
-      if (
-        p.includes("donde") ||
-        p.includes("encontrar") ||
-        p.includes("ubic") ||
-        p.includes("seccion") ||
-        p.includes("tramite") ||
-        p.includes("constancia") ||
-        p.includes("tesis") ||
-        p.includes("calendario") ||
-        p.includes("reglamento")
-      ) {
-        return (
-          `Guía rápida dentro de tu portal de ${maestria.nombre}:\n` +
-          "• 1. Académico: Calendario académico, Reglamento general y Transparencia universitaria.\n" +
-          "• 2. Cursos y malla actual: Tabla con scroll de cursos de tu maestría + botón 'Ver malla actual'.\n" +
-          "• 3. Viaje internacional: Fechas proyectadas de mayo 2027 (Madrid · ESIC y Barcelona · Escola Europea) y agenda por rangos en Google Calendar.\n" +
-          "• 4. Trámites: Registros ESAN (constancias), validación de idioma y normativa.\n" +
-          "• 5. Grado y tesis: Reglamento de tesis y pronunciamiento sobre uso de IA.\n" +
-          `• 6. Contacto: Datos y WhatsApp directo de ${c.nombre} (${c.telefono} · ${c.correo}).`
-        );
-      }
-
-      // Viaje internacional Mayo 2027
-      if (
-        p.includes("viaje") ||
-        p.includes("mayo") ||
-        p.includes("2027") ||
-        p.includes("madrid") ||
-        p.includes("barcelona") ||
-        p.includes("esic")
-      ) {
-        return (
-          "Viaje internacional proyectado (Mayo 2027):\n" +
-          "• Barcelona · Escola Europea: días 1, 2, 3 y 4 de mayo de 2027 (en rojo).\n" +
-          "• Llegada a Madrid: 6 de mayo de 2027 (borde punteado azul).\n" +
-          "• Madrid · ESIC: días 7, 10, 11, 12, 13, 14, 17, 18, 19 y 20 de mayo de 2027 (en azul).\n" +
-          "Puedes agendar todo de golpe, por grupo o por rango de fechas en la sección '3. Viaje internacional'."
-        );
-      }
-
-      // Grado y certificaciones
-      if (
-        p.includes("grado") ||
-        p.includes("certific") ||
-        p.includes("diploma") ||
-        p.includes("pmp") ||
-        p.includes("pmi")
-      ) {
-        if (plan) {
-          const certs = (plan.certificaciones || []).map(x => `• ${x}`).join("\n");
-          return (
-            `Grado y certificaciones (${maestria.nombre}):\n` +
-            `• Grado: ${plan.grado}\n` +
-            `${certs}`
-          );
-        }
-      }
-
-      // Coordinación / Contacto
-      if (
-        p.includes("coordin") ||
-        p.includes("contacto") ||
-        p.includes("telefono") ||
-        p.includes("correo") ||
-        p.includes("whatsapp")
-      ) {
-        return (
-          `Coordinación de ${maestria.nombre}:\n` +
-          `• Nombre: ${c.nombre}\n` +
-          `• Cargo: ${c.cargo}\n` +
-          `• Teléfono / WhatsApp: ${c.telefono}\n` +
-          `• Correo: ${c.correo}`
-        );
-      }
-
-      return (
-        `Puedo ayudarte con tu ${maestria.nombre} en:\n` +
-        "• Cursos y malla curricular (sección '2. Cursos y malla actual').\n" +
-        "• Tesis y originalidad, retiro/reincorporación/traslado, segundo idioma y matrícula/notas.\n" +
-        "• Viaje internacional mayo 2027 y agenda por rangos en Google Calendar (sección '3. Viaje internacional').\n" +
-        `• Trámites, grado/certificaciones y contacto con ${c.nombre} (secciones 4, 5 y 6).`
-      );
+      return null;
     }
 
-    async function consultarAsistente(pregunta) {
+    function responderAgenteLocal(pregunta) {
       if (!currentSession) {
-        return "Inicia sesión para consultar información de tu programa.";
-      }
-      const localReply = responderAgenteLocal(pregunta);
-      const { student, maestria } = currentSession;
-      const correo = (student.correo || `${student.codigo}@esan.edu.pe`).trim();
-      const codigo = (student.codigo || "").trim();
-
-      if (!correo || !codigo || window.location.protocol === "file:") {
-        return localReply;
+        return { text: "Inicia sesión para consultar información de la Maestría en Supply Management.", sectionId: "" };
       }
 
-      try {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 3500);
-        const resp = await fetch("/api/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          signal: controller.signal,
-          body: JSON.stringify({
-            correo,
-            codigo,
-            pregunta,
-            coordinador: maestria.coordinador || null
-          })
-        });
-        clearTimeout(timer);
-        if (!resp.ok) return localReply;
-        const data = await resp.json();
-        if (data && typeof data.respuesta === "string" && data.respuesta.trim()) {
-          return data.respuesta.trim();
-        }
-        return localReply;
-      } catch (_) {
-        return localReply;
+      const plan = PLAN_SUPPLY;
+      const c = COORDINADOR_SUPPLY;
+      const p = normalizarTexto(pregunta);
+
+      if (p.includes("originalidad") || p.includes("similitud") || p.includes("15") || p.includes("turnitin")) {
+        return {
+          text: "El documento completo (no incluir anexos y bibliografía) debe registrar un porcentaje menor al 15 % de similitud.",
+          sectionId: "sec-grado"
+        };
       }
+
+      if (p.includes("visto bueno") || p.includes("vb") || p.includes("asesor")) {
+        return {
+          text: "Una vez formalizada la designación del asesor en el plazo establecido, todo avance de tesis presentado posteriormente a la Dirección debe contar obligatoriamente con el VB del asesor.",
+          sectionId: "sec-grado"
+        };
+      }
+
+      if (p.includes("retirarme") || p.includes("retirar") || p.includes("retiro de un curso") || p.includes("75") || (p.includes("proceso") && p.includes("curso"))) {
+        return {
+          text:
+            "Para solicitar el retiro de un curso, deberás presentar una carta formal dirigida a la Dirección de la Maestría, indicando el nombre del curso y los motivos que sustentan tu solicitud.\n" +
+            "Ten en cuenta las siguientes disposiciones:\n" +
+            "- Cantidad máxima: Puedes solicitar el retiro de hasta cuatro (4) cursos durante el desarrollo de la maestría.\n" +
+            "- Plazo de solicitud: La solicitud debe presentarse antes de que se haya dictado el 75 % de las sesiones del curso.\n" +
+            "- Aprobación: El retiro está sujeto a la evaluación y aprobación de la Dirección de la Maestría.\n" +
+            "- Aspectos económicos: El retiro no genera devolución de dinero. Para llevar nuevamente el curso, deberás asumir los derechos académicos y gastos administrativos correspondientes a la nueva inscripción.\n" +
+            "Asimismo, los cursos retirados quedarán pendientes de ser completados. Será tu responsabilidad coordinar con la Maestría su programación y disponibilidad, considerando que deberás completarlos dentro de la vigencia de tu promoción de origen y hasta la fecha de entrega de la versión sustentable de la tesis.",
+          sectionId: "sec-academico"
+        };
+      }
+
+      if (p.includes("reincorpor") && !p.includes("costo")) {
+        return {
+          text: "Al momento de solicitar la reincorporación, el participante se adecuará estrictamente a la malla curricular vigente, costos, Reglamento General y disposiciones vigentes de la promoción a la que se reincorpora. Además, se pierden los descuentos promocionales otorgados inicialmente y los créditos convalidados se descuentan del precio total de la nueva promoción.",
+          sectionId: "sec-academico"
+        };
+      }
+
+      if (p.includes("costo") && (p.includes("retiro") || p.includes("reincorpor"))) {
+        return {
+          text:
+            "- Retiro: Gastos administrativos de S/ 150.00, más la liquidación correspondiente al total de créditos cursados hasta la fecha de presentación de la solicitud (el área de Registros Académicos no realiza simulaciones previas).\n" +
+            "- Reincorporación: Costo de reincorporación de S/ 500.00 + gastos administrativos de S/ 150.00, sumado al valor de los créditos pendientes por llevar según la tarifa vigente de la promoción de destino.",
+          sectionId: "sec-tramites"
+        };
+      }
+
+      if (p.includes("traslado") || p.includes("otra maestria") || p.includes("quality") || p.includes("marketing")) {
+        return {
+          text: "No es un traslado automático; el participante debe pasar por el proceso de Admisión regular de la maestría de destino. Los cursos previamente aprobados son evaluados por la dirección del nuevo programa para determinar cuáles son convalidables.",
+          sectionId: "sec-academico"
+        };
+      }
+
+      if (p.includes("posterg") || p.includes("liquidacion")) {
+        return {
+          text: "La liquidación y costos por retiro o postergación de ciclo los gestiona Registros Académicos ESAN (previa solicitud formal a través de la Coordinación)",
+          sectionId: "sec-tramites"
+        };
+      }
+
+      if (p.includes("suficiencia") || p.includes("toefl") || p.includes("ielts") || p.includes("cambridge") || p.includes("exoneracion")) {
+        return {
+          text: "Toda consulta sobre puntajes mínimos, habilidades evaluadas (lectura, comprensión auditiva, producción oral/escrita), vigencia de certificados internacionales (TOEFL, IELTS, Cambridge) e inscripción al examen de suficiencia se canaliza directamente con el Centro de Idiomas ESAN (idiomas@esan.edu.pe).",
+          sectionId: "sec-tramites"
+        };
+      }
+
+      if (p.includes("idioma") || p.includes("ingles")) {
+        return {
+          text: "Los estudiantes deben acreditar el requisito de segundo idioma dentro del plazo máximo establecido en su cronograma académico (mediante examen de suficiencia en el Centro de Idiomas ESAN o presentando certificados internacionales válidos para exoneración) (idiomas@esan.edu.pe).",
+          sectionId: "sec-tramites"
+        };
+      }
+
+      if (p.includes("extemporanea") || p.includes("plazo ordinario")) {
+        return {
+          text: "Debe presentar una solicitud justificando el motivo (financiero, médico, etc.). Las áreas evaluarán si se habilita un plazo adicional para regularizar sus pagos y registrar su matrícula.",
+          sectionId: "sec-academico"
+        };
+      }
+
+      if (p.includes("desaprob") || p.includes("segunda matricula") || p.includes("recuperar")) {
+        return {
+          text: "Es responsabilidad del alumno solicitar y hacer seguimiento para llevar el curso nuevamente en otra promoción o modalidad (presencial o virtual, según disponibilidad). Para proceder, la Coordinación verifica que el alumno no tenga deuda vencida, valida la vacante con la coordinación del programa de destino y le indica el procedimiento de pago y formulario de inscripción.",
+          sectionId: "sec-academico"
+        };
+      }
+
+      if (p.includes("reconsideracion") || p.includes("nota") || p.includes("srn") || p.includes("acta")) {
+        return {
+          text: "- Reconsideración de nota: Se tramita mediante la Solicitud de Reconsideración de Nota (SRN) dentro del plazo establecido tras la publicación de actas, la cual es remitida al docente para su revisión y actualización en el sistema antes del cierre definitivo de actas.",
+          sectionId: "sec-academico"
+        };
+      }
+
+      const docMatch = buscarGuiaDocumento(p);
+      if (docMatch) {
+        return {
+          text: `${docMatch.titulo}:\n• Ruta: ${docMatch.pasos}.\n• Enlace directo: [${docMatch.titulo} ↗](${docMatch.url})`,
+          sectionId: docMatch.sectionId
+        };
+      }
+
+      if (p.includes("matricula") || p.includes("periodo")) {
+        return {
+          text:
+            "• 2.º periodo: 26 al 30 oct 2026\n" +
+            "• 3.er periodo: 7 al 11 jun 2027\n" +
+            "• 4.º periodo: 15 al 17 dic 2027 y 6 al 7 ene 2028\n" +
+            "• 5.º periodo: 26 al 30 jun 2028",
+          sectionId: "sec-academico"
+        };
+      }
+
+      if (p.includes("curso") || p.includes("malla") || p.includes("credito") || p.includes("plan") || p.includes("supply")) {
+        const periodo = plan.periodos[activePeriodIdx] || plan.periodos[0];
+        const cursos = (periodo.cursos || []).slice(0, 6).map(x => `• ${x.nombre} (${x.codigo})`).join("\n");
+        return {
+          text: `${periodo.nombre} (${plan.totalCreditos} totales):\n${cursos}\n• Ver todos en '2. Cursos y malla actual'.`,
+          sectionId: "sec-malla"
+        };
+      }
+
+      if (p.includes("viaje") || p.includes("mayo") || p.includes("2027") || p.includes("madrid") || p.includes("barcelona") || p.includes("esic")) {
+        return {
+          text:
+            "• Barcelona · Escola Europea: 1 al 4 mayo 2027 (rojo)\n" +
+            "• Llegada a Madrid: 6 mayo 2027 (borde punteado azul)\n" +
+            "• Madrid · ESIC: 7, 10–14 y 17–20 mayo 2027 (azul)",
+          sectionId: "sec-viaje"
+        };
+      }
+
+      if (p.includes("coordin") || p.includes("contacto") || p.includes("telefono") || p.includes("correo") || p.includes("whatsapp")) {
+        return {
+          text: `• ${c.nombre} (${c.cargo})\n• Tel: ${c.telefono} · ${c.correo}`,
+          sectionId: "sec-coordinacion"
+        };
+      }
+
+      return {
+        text: "Consulta sobre: originalidad/similitud de tesis, VB del asesor, retiro de curso, reincorporación, traslado interno, postergación, segundo idioma, matrícula extemporánea, curso desaprobado o reconsideración de nota.",
+        sectionId: ""
+      };
     }
 
     const userInputEl = document.getElementById("esan_usuario_input");
@@ -3301,38 +3476,81 @@
       }
     });
 
-    function resolveStudentAndMaestria(rawUser, code) {
-      let student = alumnosCache.find(a =>
-        String(a.codigo || "").trim() === code ||
-        String(a.correo || "").trim().toLowerCase() === rawUser ||
-        String(a.correo || "").trim().toLowerCase().startsWith(`${code}@`)
-      );
-      if (!student) {
-        const emailVal = rawUser.includes("@") ? rawUser : `${code}@esan.edu.pe`;
-        student = {
-          correo: emailVal,
-          codigo: code,
-          nombre: `Alumno ${code}`,
-          promocion: "2026-1",
-          maestria: "Maestría en Supply Management"
-        };
-      } else {
-        student = { ...student, maestria: "Maestría en Supply Management" };
+    function resolveStudentForSupply(rawUser, code) {
+      const cleanCode = String(code || "").trim();
+      const cleanUser = String(rawUser || "").trim().toLowerCase();
+
+      const lista = Array.isArray(alumnosCache) ? alumnosCache : [];
+      const found = lista.find(a => {
+        const aCode = String(a?.codigo ?? "").trim();
+        const aMail = String(a?.correo ?? "").trim().toLowerCase();
+        return (
+          (cleanCode && aCode === cleanCode) ||
+          (cleanUser && aMail === cleanUser) ||
+          (cleanCode && aMail.startsWith(`${cleanCode}@`))
+        );
+      });
+
+      const fallbackMatch = FALLBACK_ALUMNOS_SUPPLY.find(a => {
+        const fCode = String(a?.codigo ?? "").trim();
+        const fMail = String(a?.correo ?? "").trim().toLowerCase();
+        return (cleanCode && fCode === cleanCode) || (cleanUser && fMail === cleanUser);
+      });
+
+      const baseRecord = { ...(fallbackMatch || {}), ...(found || {}) };
+      const nombreResuelto = extraerNombreAlumno(baseRecord, cleanCode);
+
+      return {
+        ...baseRecord,
+        correo: String(baseRecord.correo || (cleanUser.includes("@") ? cleanUser : `${cleanCode}@esan.edu.pe`)).trim(),
+        codigo: String(baseRecord.codigo || cleanCode).trim(),
+        nombre: nombreResuelto,
+        promocion: String(baseRecord.promocion || "2026-1").trim(),
+        maestria: PROGRAMA_OBJETIVO
+      };
+    }
+
+    function renderResetNotice(code, customMessage = "") {
+      const noticeEl = document.getElementById("web-reset-notice");
+      if (!noticeEl) return;
+
+      if (!code) {
+        noticeEl.style.display = "none";
+        noticeEl.innerHTML = "";
+        return;
       }
-      const maestria = findMaestriaForStudent(student);
-      return { student, maestria };
+
+      const nombreVisible = extraerNombreAlumno(pendingPasswordSession?.student, code);
+      const texto = customMessage ||
+        `Ya ingresaste con tu cuenta (${nombreVisible}) y cerraste sesión. Actualiza tu contraseña aquí mismo dentro de la web o sal para intentarlo luego.`;
+
+      noticeEl.innerHTML = `
+        <div style="font-weight:700; color:var(--red); margin-bottom:3px;">Cambio de contraseña pendiente</div>
+        <p style="color:var(--muted); margin-bottom:8px; font-size:0.8rem;">${texto}</p>
+        <button type="button" id="btn-notice-reset-now" class="btn-link-subtle" style="color:var(--red); padding:0;">Configurar contraseña ahora →</button>
+      `;
+      noticeEl.style.display = "block";
+
+      document.getElementById("btn-notice-reset-now")?.addEventListener("click", async () => {
+        if (!pendingPasswordSession) {
+          const rawUser = (lockedUserValue || userInputEl.value).trim().toLowerCase();
+          const codeMatch = rawUser.match(/(\d{6,8})/);
+          const parsedCode = codeMatch ? codeMatch[1] : code;
+          if (!parsedCode) return;
+          if (!alumnosCache.length) await loadJsonSources();
+          const student = resolveStudentForSupply(rawUser, parsedCode);
+          pendingPasswordSession = { student, maestria: MAESTRIA_SUPPLY, code: parsedCode };
+        }
+        document.getElementById("pwd-modal-error").classList.remove("show");
+        document.getElementById("new-password-input").value = "";
+        document.getElementById("confirm-password-input").value = "";
+        document.getElementById("pwd-modal-backdrop").classList.add("open");
+      });
     }
 
     function openInPageResetModal(student, maestria, code, reasonText = "") {
       pendingPasswordSession = { student, maestria, code };
-      const noticeEl = document.getElementById("web-reset-notice");
-      const noticeTextEl = document.getElementById("web-reset-notice-text");
-      if (noticeEl) {
-        if (noticeTextEl && reasonText) {
-          noticeTextEl.textContent = reasonText;
-        }
-        noticeEl.style.display = "block";
-      }
+      renderResetNotice(code, reasonText);
       document.getElementById("pwd-modal-error").classList.remove("show");
       document.getElementById("pwd-modal-error").textContent = "";
       document.getElementById("new-password-input").value = "";
@@ -3346,13 +3564,33 @@
       errBox.classList.remove("show");
       errBox.textContent = "";
 
-      if (!alumnosCache.length || !maestriasCache.length) {
-        await loadJsonSources();
-      }
+      await loadJsonSources();
 
-      document.getElementById("pwd-modal-backdrop")?.classList.remove("open");
+      cerrarModalCambioPassword();
       const rawUser = (userInputEl.value || lockedUserValue || "").trim().toLowerCase();
       const rawPass = passInputEl.value;
+
+      if (normalizarCorreoAdmin(rawUser) === normalizarCorreoAdmin(ADMIN_EMAIL)) {
+        if (rawPass === ADMIN_PASSWORD) {
+          isAdminSession = true;
+          const adminUser = {
+            codigo: "ADMIN-ESAN",
+            correo: ADMIN_EMAIL,
+            nombre: "Administración · Maestrías Especializadas",
+            promocion: "Admin",
+            maestria: PROGRAMA_OBJETIVO
+          };
+          openPortal(adminUser, MAESTRIA_SUPPLY, { firstLoginWithCode: false, isAdmin: true });
+          abrirPanelAdmin();
+          return;
+        } else {
+          errBox.textContent = "Contraseña incorrecta para la cuenta administrativa.";
+          errBox.classList.add("show");
+          return;
+        }
+      }
+
+      isAdminSession = false;
 
       const codeMatch = rawUser.match(/(\d{6,8})/);
       const code = codeMatch ? codeMatch[1] : "";
@@ -3367,24 +3605,24 @@
       const resetFlagKey = `esan_needs_reset_${code}`;
       const savedCustomPwd = localStorage.getItem(pwdStorageKey);
       const needsResetAfterFirstLogout = localStorage.getItem(resetFlagKey) === "1";
-      const { student, maestria } = resolveStudentAndMaestria(rawUser, code);
+      const student = resolveStudentForSupply(rawUser, code);
 
       if (savedCustomPwd) {
         if (rawPass !== savedCustomPwd) {
-          errBox.textContent = "Contraseña incorrecta. Ingresa la contraseña que configuraste o haz clic en 'Restablecer o cambiar contraseña'.";
+          errBox.textContent = "Contraseña incorrecta. Ingresa la contraseña que configuraste o haz clic en 'Cambiar o restablecer contraseña'.";
           errBox.classList.add("show");
           return;
         }
-        openPortal(student, maestria, { firstLoginWithCode: false });
+        openPortal(student, MAESTRIA_SUPPLY, { firstLoginWithCode: false });
         return;
       }
 
       if (needsResetAfterFirstLogout) {
         openInPageResetModal(
           student,
-          maestria,
+          MAESTRIA_SUPPLY,
           code,
-          `Ya ingresaste por primera vez con tu código (${code}) y cerraste sesión. Restablece tu contraseña aquí mismo dentro de la web para continuar.`
+          `Ya ingresaste con tu código inicial y cerraste sesión. Actualiza tu contraseña aquí mismo dentro de la web o sal para intentarlo luego.`
         );
         return;
       }
@@ -3396,7 +3634,7 @@
         return;
       }
 
-      openPortal(student, maestria, { firstLoginWithCode: true });
+      openPortal(student, MAESTRIA_SUPPLY, { firstLoginWithCode: true });
     });
 
     document.getElementById("btn-open-reset-pwd")?.addEventListener("click", async () => {
@@ -3404,26 +3642,24 @@
       errBox.classList.remove("show");
       errBox.textContent = "";
 
-      if (!alumnosCache.length || !maestriasCache.length) {
-        await loadJsonSources();
-      }
+      await loadJsonSources();
 
       const rawUser = (lockedUserValue || userInputEl.value).trim().toLowerCase();
       const codeMatch = rawUser.match(/(\d{6,8})/);
       const code = codeMatch ? codeMatch[1] : "";
 
       if (!code) {
-        errBox.textContent = "Primero escribe tu correo (@esan.edu.pe) o código de alumno para restablecer tu contraseña.";
+        errBox.textContent = "Primero escribe tu correo (@esan.edu.pe) o código de alumno para cambiar tu contraseña.";
         errBox.classList.add("show");
         return;
       }
 
-      const { student, maestria } = resolveStudentAndMaestria(rawUser, code);
+      const student = resolveStudentForSupply(rawUser, code);
       openInPageResetModal(
         student,
-        maestria,
+        MAESTRIA_SUPPLY,
         code,
-        `Restablece tu contraseña dentro de la web para el código ${code}. Esta será tu contraseña vigente.`
+        `Configura una nueva contraseña para ${student.nombre}.`
       );
     });
 
@@ -3431,8 +3667,12 @@
       const prevSession = currentSession;
       const prevCode = prevSession?.student?.codigo || "";
       const hasCustomPwd = prevCode ? Boolean(localStorage.getItem(`esan_pwd_${prevCode}`)) : false;
-      const shouldPromptReset = Boolean(prevSession && prevCode && !hasCustomPwd);
+      const shouldPromptReset = Boolean(prevSession && prevCode && !hasCustomPwd && !isAdminSession);
 
+      isAdminSession = false;
+      cerrarPanelAdmin();
+      const adminBtn = document.getElementById("btn-open-admin");
+      if (adminBtn) adminBtn.style.display = "none";
       currentSession = null;
       lockedUserValue = "";
       passInputEl.value = "";
@@ -3442,25 +3682,23 @@
       const bf = document.getElementById("bot-fab");
       if (bf) bf.style.display = "none";
 
-      const noticeEl = document.getElementById("web-reset-notice");
-      const noticeTextEl = document.getElementById("web-reset-notice-text");
-      if (shouldPromptReset && prevSession && noticeEl) {
+      if (shouldPromptReset && prevSession) {
         localStorage.setItem(`esan_needs_reset_${prevCode}`, "1");
         if (prevCode && !userInputEl.value) {
           userInputEl.value = prevSession.student.correo || prevCode;
           lockedUserValue = userInputEl.value;
         }
-        if (noticeTextEl) {
-          noticeTextEl.textContent = `Cerraste sesión tras tu primer ingreso con tu código (${prevCode}). Para entrar en tu segunda sesión, restablece tu contraseña aquí mismo dentro de la web.`;
-        }
-        noticeEl.style.display = "block";
         pendingPasswordSession = {
           student: prevSession.student,
-          maestria: prevSession.maestria,
+          maestria: MAESTRIA_SUPPLY,
           code: prevCode
         };
-      } else if (noticeEl) {
-        noticeEl.style.display = "none";
+        renderResetNotice(
+          prevCode,
+          `Ya ingresaste con tu código inicial y cerraste sesión. Actualiza tu contraseña aquí mismo dentro de la web o sal para intentarlo luego.`
+        );
+      } else {
+        renderResetNotice("");
       }
     }
 
@@ -3468,35 +3706,36 @@
       performLogout();
     });
 
-    document.getElementById("btn-notice-reset-now")?.addEventListener("click", () => {
-      document.getElementById("pwd-modal-error").classList.remove("show");
-      document.getElementById("new-password-input").value = "";
-      document.getElementById("confirm-password-input").value = "";
-      document.getElementById("pwd-modal-backdrop").classList.add("open");
-    });
-
     document.getElementById("btn-theme").addEventListener("click", () => {
       document.body.classList.toggle("dark");
     });
 
+    document.querySelectorAll(".topbar-nav .nav-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const targetSec = btn.dataset.targetSec || "";
+        const secLog = btn.dataset.seccion || "";
+        if (targetSec) navegarASeccion(targetSec, secLog);
+      });
+    });
+
     document.getElementById("btn-gcal-default-only").addEventListener("click", () => {
       if (!currentSession) return;
-      openDefaultTripInGoogleCalendar(currentSession.maestria.nombre);
+      openDefaultTripInGoogleCalendar(PROGRAMA_OBJETIVO);
     });
 
     document.getElementById("btn-gcal-rojas")?.addEventListener("click", () => {
       if (!currentSession) return;
-      openTripGroupInGoogleCalendar(currentSession.maestria.nombre, "rojo");
+      openTripGroupInGoogleCalendar(PROGRAMA_OBJETIVO, "rojo");
     });
 
     document.getElementById("btn-gcal-llegada")?.addEventListener("click", () => {
       if (!currentSession) return;
-      openTripGroupInGoogleCalendar(currentSession.maestria.nombre, "llegada");
+      openTripGroupInGoogleCalendar(PROGRAMA_OBJETIVO, "llegada");
     });
 
     document.getElementById("btn-gcal-azules")?.addEventListener("click", () => {
       if (!currentSession) return;
-      openTripGroupInGoogleCalendar(currentSession.maestria.nombre, "azul");
+      openTripGroupInGoogleCalendar(PROGRAMA_OBJETIVO, "azul");
     });
 
     document.getElementById("agenda-form").addEventListener("submit", (e) => {
@@ -3521,10 +3760,10 @@
 
       const labelRango = fechaInicio === fechaFin ? fechaInicio : `${fechaInicio} a ${fechaFin}`;
       const selectedUrl = buildGCalUrl(
-        `Viaje Internacional (${currentSession.maestria.nombre}) — ${motivo}`,
+        `Viaje Internacional (${PROGRAMA_OBJETIVO}) — ${motivo}`,
         startCompact,
         endExclusiveCompact,
-        `Rango agendado (${labelRango}) — ${motivo}.`,
+        `Fecha/rango adicional del alumno (${labelRango}) — ${motivo}.`,
         "España"
       );
 
@@ -3538,6 +3777,7 @@
     const botClose = document.getElementById("bot-close");
 
     botFab.addEventListener("click", () => {
+      if (!currentSession) return;
       const isOpen = botPanel.classList.toggle("open");
       botFab.setAttribute("aria-expanded", String(isOpen));
     });
@@ -3546,6 +3786,38 @@
       botPanel.classList.remove("open");
       botFab.setAttribute("aria-expanded", "false");
     });
+
+    async function consultarAsistente(pregunta) {
+      const userId = currentSession?.student?.codigo || currentSession?.student?.correo || "anonimo";
+      registrarPreguntaFrecuente(pregunta, userId);
+
+      const localResp = responderAgenteLocal(pregunta);
+      if (localResp && localResp.sectionId) {
+        navegarASeccion(localResp.sectionId, "");
+      }
+
+      if (window.location.protocol !== "file:") {
+        try {
+          const resp = await fetch(`${API_BASE}/api/chat`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              pregunta,
+              maestria: PROGRAMA_OBJETIVO,
+              alumno: currentSession?.student || null
+            })
+          });
+          if (resp.ok) {
+            const data = await resp.json();
+            if (data && typeof data.respuesta === "string" && data.respuesta.trim()) {
+              return data.respuesta.trim();
+            }
+          }
+        } catch (_) {}
+      }
+
+      return localResp ? localResp.text : "Consulta sobre: originalidad/similitud de tesis, VB del asesor, retiro de curso, reincorporación, traslado interno, postergación, segundo idioma, matrícula extemporánea, curso desaprobado o reconsideración de nota.";
+    }
 
     async function enviarPreguntaBot(q) {
       appendBotMessage(q, "user");
@@ -3568,9 +3840,9 @@
       enviarPreguntaBot(text);
     });
 
+    initPasswordEyeToggles();
     initEsanLogos();
     loadJsonSources();
-  
-</script>
+  </script>
 </body>
 </html>
