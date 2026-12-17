@@ -8,6 +8,7 @@ Luego abre:  http://127.0.0.1:8000/   (sirve el portal, las fuentes y las imáge
 
 Endpoints:
     GET  /api/salud    -> estado del servidor y si hay GEMINI_API_KEY
+    GET  /api/metricas -> métricas consolidadas desde eventos_portal.json
     POST /api/sesion   -> {correo, codigo}                       valida al alumno y devuelve SU maestría
     POST /api/evento   -> {correo, codigo, maestria, seccion}    registra vista/clic de sección real
     POST /api/chat     -> {correo, codigo, pregunta, coordinador?}  respuesta del Asistente ESAN
@@ -36,6 +37,7 @@ from agente_maestrias import (
 BASE_DIR = Path(__file__).resolve().parent
 CARPETA_PORTAL = BASE_DIR / "portal-maestrias-esan"
 CARPETA_DATOS = CARPETA_PORTAL / "datos"
+RUTA_LOG_EVENTOS = CARPETA_DATOS / "eventos_portal.json"
 _LOCK_LOG = Lock()
 
 
@@ -49,20 +51,55 @@ class EventoSeccion(BaseModel):
 def _clasificar_tema_fallback(pregunta: str) -> str:
     t = (pregunta or "").lower()
     if any(k in t for k in ("curso", "malla", "credito", "crédito", "silabo", "sílabo", "periodo")):
-        return "cursos_creditos"
+        return "Cursos y malla"
     if any(
         k in t
-        for k in ("retiro", "tramite", "trámite", "constancia", "certificado", "matricula", "matrícula", "pago")
+        for k in (
+            "retiro",
+            "tramite",
+            "trámite",
+            "constancia",
+            "certificado",
+            "matricula",
+            "matrícula",
+            "pago",
+            "idioma",
+            "reincorpor",
+        )
     ):
-        return "tramites_retiro"
+        return "Trámites y pagos"
     if any(k in t for k in ("viaje", "madrid", "barcelona", "esic", "mayo 2027", "visa", "ministerio")):
-        return "viaje_internacional"
+        return "Viaje 2027"
+    if any(k in t for k in ("tesis", "grado", "similitud", "originalidad", "asesor")):
+        return "Grado y tesis"
     if any(
         k in t
         for k in ("coordinador", "coordinadora", "correo", "telefono", "teléfono", "contacto", "asesor")
     ):
-        return "coordinacion"
-    return "otros"
+        return "Contacto"
+    return "Otros"
+
+
+def _normalizar_seccion_metricas(sec: str) -> str:
+    raw = str(sec or "").strip()
+    mapa = {
+        "academico": "1. Académico",
+        "1. académico": "1. Académico",
+        "1. academico": "1. Académico",
+        "malla": "2. Cursos y malla",
+        "2. cursos y malla": "2. Cursos y malla",
+        "viaje": "3. Viaje 2027",
+        "3. viaje 2027": "3. Viaje 2027",
+        "tramites": "4. Trámites",
+        "4. trámites": "4. Trámites",
+        "4. tramites": "4. Trámites",
+        "grado": "5. Grado y tesis",
+        "5. grado y tesis": "5. Grado y tesis",
+        "coordinacion": "6. Contacto",
+        "contacto": "6. Contacto",
+        "6. contacto": "6. Contacto",
+    }
+    return mapa.get(raw.lower(), raw)
 
 
 def _registrar_evento_fallback(
@@ -71,7 +108,6 @@ def _registrar_evento_fallback(
     maestria: str = "",
     extra: Optional[dict] = None,
 ) -> None:
-    ruta_log = CARPETA_DATOS / "eventos_portal.json"
     ahora = datetime.now()
     registro = {
         "timestamp": ahora.isoformat(timespec="seconds"),
@@ -84,11 +120,11 @@ def _registrar_evento_fallback(
         registro.update(extra)
 
     with _LOCK_LOG:
-        ruta_log.parent.mkdir(parents=True, exist_ok=True)
+        RUTA_LOG_EVENTOS.parent.mkdir(parents=True, exist_ok=True)
         datos = []
-        if ruta_log.exists():
+        if RUTA_LOG_EVENTOS.exists():
             try:
-                raw = ruta_log.read_text(encoding="utf-8").strip()
+                raw = RUTA_LOG_EVENTOS.read_text(encoding="utf-8").strip()
                 if raw:
                     parsed = json.loads(raw)
                     if isinstance(parsed, list):
@@ -96,7 +132,7 @@ def _registrar_evento_fallback(
             except Exception:
                 datos = []
         datos.append(registro)
-        ruta_log.write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
+        RUTA_LOG_EVENTOS.write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def _cargar_modulo_log():
@@ -123,6 +159,105 @@ if _mod_log is not None:
 else:
     _clasificar_tema = _clasificar_tema_fallback
     registrar_evento = _registrar_evento_fallback
+
+
+def _leer_eventos_log() -> list[dict]:
+    if not RUTA_LOG_EVENTOS.exists():
+        return []
+    try:
+        raw = RUTA_LOG_EVENTOS.read_text(encoding="utf-8").strip()
+        if not raw:
+            return []
+        data = json.loads(raw)
+        return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
+def _construir_metricas_desde_log(filtro_maestria: str = "") -> dict:
+    eventos = _leer_eventos_log()
+    filtro = (filtro_maestria or "").strip().lower()
+
+    secciones_base = [
+        "1. Académico",
+        "2. Cursos y malla",
+        "3. Viaje 2027",
+        "4. Trámites",
+        "5. Grado y tesis",
+        "6. Contacto",
+    ]
+    vistas_por_seccion = {s: 0 for s in secciones_base}
+    conteo_documentos: dict[str, int] = {}
+    conteo_preguntas: dict[str, int] = {}
+    conteo_temas: dict[str, int] = {}
+    usuarios_unicos: set[str] = set()
+
+    total_sesiones = 0
+    total_consultas = 0
+    total_aperturas_pdf = 0
+    total_aperturas_docs = 0
+
+    for ev in eventos:
+        if not isinstance(ev, dict):
+            continue
+        maes_ev = str(ev.get("maestria", "")).strip().lower()
+        if filtro and maes_ev and maes_ev != filtro:
+            continue
+
+        tipo = str(ev.get("tipo", "")).strip()
+        codigo = str(ev.get("codigo", "")).strip()
+        if codigo and codigo != "ADMIN-ESAN":
+            usuarios_unicos.add(codigo)
+
+        if tipo == "login":
+            total_sesiones += 1
+        elif tipo == "seccion":
+            sec_norm = _normalizar_seccion_metricas(ev.get("seccion", ""))
+            if sec_norm:
+                vistas_por_seccion[sec_norm] = vistas_por_seccion.get(sec_norm, 0) + 1
+        elif tipo == "documento":
+            doc_nombre = str(ev.get("documento", "")).strip()
+            if doc_nombre:
+                total_aperturas_docs += 1
+                es_pdf = bool(ev.get("esPdf")) or bool(ev.get("es_pdf")) or ".pdf" in doc_nombre.lower()
+                if es_pdf:
+                    total_aperturas_pdf += 1
+                conteo_documentos[doc_nombre] = conteo_documentos.get(doc_nombre, 0) + 1
+        elif tipo == "consulta_chat":
+            total_consultas += 1
+            pregunta = str(ev.get("pregunta") or ev.get("pregunta_resumen") or "").strip()
+            if pregunta:
+                conteo_preguntas[pregunta] = conteo_preguntas.get(pregunta, 0) + 1
+            tema = str(ev.get("tema") or _clasificar_tema(pregunta)).strip()
+            conteo_temas[tema] = conteo_temas.get(tema, 0) + 1
+
+    top_documentos = [
+        {"documento": doc, "vistas": cnt}
+        for doc, cnt in sorted(conteo_documentos.items(), key=lambda x: x[1], reverse=True)
+    ]
+    top_preguntas = [
+        {"pregunta": preg, "veces": cnt}
+        for preg, cnt in sorted(conteo_preguntas.items(), key=lambda x: x[1], reverse=True)
+    ]
+
+    return {
+        "ok": True,
+        "fuente": "backend_local",
+        "resumen": {
+            "alumnosUnicos": len(usuarios_unicos),
+            "totalSesiones": total_sesiones,
+            "totalConsultas": total_consultas,
+            "totalAperturasPdf": total_aperturas_pdf,
+            "totalAperturasDocs": total_aperturas_docs,
+            "documentoMasConsultado": top_documentos[0] if top_documentos else None,
+            "preguntaMasFrecuente": top_preguntas[0] if top_preguntas else None,
+        },
+        "alumnosActivos": sorted(usuarios_unicos),
+        "vistasPorSeccion": vistas_por_seccion,
+        "topDocumentos": top_documentos[:10],
+        "topPreguntas": top_preguntas[:10],
+        "conteoTemas": conteo_temas,
+    }
 
 
 app = FastAPI(title="API Portal Maestrías ESAN")
@@ -185,6 +320,11 @@ def salud():
     }
 
 
+@app.get("/api/metricas")
+def obtener_metricas(maestria: str = ""):
+    return _construir_metricas_desde_log(maestria)
+
+
 @app.post("/api/sesion")
 def iniciar_sesion(datos: Credenciales):
     contexto = obtener_contexto_alumno(datos.correo, datos.codigo)
@@ -195,6 +335,7 @@ def iniciar_sesion(datos: Credenciales):
         "login",
         codigo=contexto["alumno"].get("codigo", datos.codigo),
         maestria=contexto["alumno"].get("maestria", ""),
+        extra={"correo": contexto["alumno"].get("correo", datos.correo)},
     )
     return contexto
 

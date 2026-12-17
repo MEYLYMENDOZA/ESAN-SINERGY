@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maestría en Supply Management — Intranet Académica ESAN</title>
+  <title>Portal de Maestrías Especializadas — Intranet Académica ESAN</title>
   <link rel="icon" href="data:," />
   <style>
     :root {
@@ -104,7 +104,7 @@
     .login-hero p {
       margin-top: 14px;
       color: #cbd5e1;
-      max-width: 520px;
+      max-width: 540px;
       font-size: 0.96rem;
     }
 
@@ -572,6 +572,17 @@
       border-color: var(--red);
     }
 
+    .link-meta-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
     .link-arrow {
       font-size: 0.78rem;
       font-weight: 700;
@@ -579,7 +590,6 @@
       white-space: nowrap;
     }
 
-    /* ================= TIMELINE FECHAS DE MATRÍCULA & COMUNICACIONES ================= */
     .timeline-block {
       margin-top: 16px;
       background: var(--surface);
@@ -651,7 +661,6 @@
       margin-top: 2px;
     }
 
-    /* ================= MALLA CURRICULAR Y CURSOS DICTADOS ACTUALMENTE ================= */
     .curriculum-summary-bar {
       display: flex;
       flex-wrap: wrap;
@@ -777,7 +786,6 @@
       margin-bottom: 4px;
     }
 
-    /* ================= VIAJE INTERNACIONAL + CALENDARIO MAYO 2027 ================= */
     .trip-notice {
       background: rgba(217, 119, 6, 0.12);
       border: 1px solid rgba(217, 119, 6, 0.35);
@@ -1074,7 +1082,6 @@
       white-space: nowrap;
     }
 
-    /* ================= COORDINACIÓN Y WHATSAPP ================= */
     .coord-card {
       display: grid;
       grid-template-columns: auto 1fr auto;
@@ -1153,7 +1160,6 @@
       background: #15803d;
     }
 
-    /* ================= MODAL TRÁMITE / CONSTANCIA / CAMBIO CLAVE / PANEL ADMIN ================= */
     .doc-modal-backdrop {
       display: none;
       position: fixed;
@@ -1181,117 +1187,6 @@
       overflow-y: auto;
     }
 
-    .admin-modal-card {
-      width: min(780px, 100%);
-    }
-
-    .admin-kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .admin-kpi-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-    }
-
-    .admin-kpi-label {
-      font-size: 0.72rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-
-    .admin-kpi-val {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--ink);
-      margin-top: 2px;
-    }
-
-    .admin-chart-wrap {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-      margin-bottom: 14px;
-    }
-
-    .admin-chart-bars {
-      display: flex;
-      align-items: flex-end;
-      gap: 8px;
-      height: 120px;
-      padding-top: 12px;
-    }
-
-    .admin-bar-col {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      height: 100%;
-      justify-content: flex-end;
-    }
-
-    .admin-bar-fill {
-      width: 100%;
-      max-width: 44px;
-      background: var(--red);
-      border-radius: 6px 6px 0 0;
-      min-height: 6px;
-      transition: height 0.2s ease;
-    }
-
-    .admin-bar-num {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .admin-bar-lbl {
-      font-size: 0.68rem;
-      color: var(--muted);
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
-    }
-
-    .admin-faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .admin-faq-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background: var(--surface);
-      border: 1px solid var(--line-soft);
-      border-radius: var(--radius-sm);
-      padding: 8px 11px;
-      font-size: 0.8rem;
-    }
-
-    .admin-faq-count {
-      background: var(--red-soft);
-      color: var(--red);
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      white-space: nowrap;
-    }
-
     .modal-close-btn {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -1308,7 +1203,6 @@
       color: var(--red);
     }
 
-    /* ================= BOT WIDGET ================= */
     .bot-fab {
       position: fixed;
       right: 18px;
@@ -1520,6 +1414,443 @@
       justify-content: space-between;
     }
 
+    /* ================= PANEL ADMINISTRATIVO ================= */
+    #admin-view {
+      display: none;
+      min-height: 100vh;
+      background: #f3f5f8;
+      color: #0f172a;
+    }
+
+    body.dark #admin-view {
+      background: #070b12;
+      color: #f1f5f9;
+    }
+
+    #admin-view.active {
+      display: block;
+    }
+
+    .admin-topbar {
+      background: #0b192c;
+      color: #ffffff;
+      border-bottom: 4px solid #d41134;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .admin-topbar-inner {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .admin-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #ff6b85;
+    }
+
+    .admin-topbar-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .admin-topbar-sub {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    .admin-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .admin-btn-sec {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-btn-sec:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .admin-btn-danger {
+      background: #d41134;
+      border: 1px solid #d41134;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-btn-danger:hover {
+      background: #a60b27;
+    }
+
+    .admin-main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0 54px;
+    }
+
+    .admin-page-head {
+      background: linear-gradient(125deg, #060b14 0%, #0b192c 62%, #142844 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      border-left: 5px solid #d41134;
+      box-shadow: 0 2px 8px rgba(11, 25, 44, 0.08);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .admin-page-head h2 {
+      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-top: 4px;
+      color: #ffffff;
+    }
+
+    .admin-page-head p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    .admin-badge-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f8fafc;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .admin-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .admin-kpi-box {
+      background: #ffffff;
+      border: 1px solid #dbe2ea;
+      border-top: 3px solid #d41134;
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 8px rgba(11, 25, 44, 0.06);
+    }
+
+    body.dark .admin-kpi-box {
+      background: #0f1623;
+      border-color: #223047;
+    }
+
+    .admin-kpi-label {
+      font-size: 0.72rem;
+      color: #526071;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 800;
+    }
+
+    body.dark .admin-kpi-label {
+      color: #94a3b8;
+    }
+
+    .admin-kpi-val {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 4px;
+      line-height: 1.15;
+    }
+
+    body.dark .admin-kpi-val {
+      color: #f1f5f9;
+    }
+
+    .admin-kpi-sub {
+      font-size: 0.78rem;
+      color: #526071;
+      margin-top: 4px;
+    }
+
+    body.dark .admin-kpi-sub {
+      color: #94a3b8;
+    }
+
+    .admin-panel-card {
+      background: #ffffff;
+      border: 1px solid #dbe2ea;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(11, 25, 44, 0.06);
+      margin-bottom: 18px;
+    }
+
+    body.dark .admin-panel-card {
+      background: #0f1623;
+      border-color: #223047;
+    }
+
+    .admin-card-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e8eef5;
+    }
+
+    body.dark .admin-card-title {
+      color: #f1f5f9;
+      border-bottom-color: #1a2538;
+    }
+
+    .admin-card-title-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .admin-card-title-left::before {
+      content: "";
+      width: 4px;
+      height: 16px;
+      border-radius: 2px;
+      background: #d41134;
+      display: inline-block;
+    }
+
+    .admin-chart-bars {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      align-items: end;
+      height: 165px;
+      padding: 14px 10px 8px;
+      background: #f8fafc;
+      border: 1px solid #e8eef5;
+      border-radius: 8px;
+    }
+
+    body.dark .admin-chart-bars {
+      background: #131c2d;
+      border-color: #1a2538;
+    }
+
+    .admin-bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      height: 100%;
+      min-width: 0;
+    }
+
+    .admin-bar-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    body.dark .admin-bar-num {
+      color: #f1f5f9;
+    }
+
+    .admin-bar-track {
+      width: 100%;
+      max-width: 46px;
+      height: 95px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .admin-bar-fill {
+      width: 100%;
+      background: linear-gradient(180deg, #d41134 0%, #a60b27 100%);
+      border-radius: 6px 6px 2px 2px;
+      min-height: 6px;
+    }
+
+    .admin-bar-lbl {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #526071;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    body.dark .admin-bar-lbl {
+      color: #94a3b8;
+    }
+
+    .admin-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+
+    .admin-faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .admin-faq-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #e8eef5;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: #0f172a;
+    }
+
+    body.dark .admin-faq-row {
+      background: #131c2d;
+      border-color: #1a2538;
+      color: #f1f5f9;
+    }
+
+    .admin-faq-count {
+      background: rgba(212, 17, 52, 0.12);
+      color: #d41134;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      white-space: nowrap;
+    }
+
+    .admin-status-active {
+      background: rgba(22, 163, 74, 0.14);
+      color: #15803d;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      white-space: nowrap;
+    }
+
+    body.dark .admin-status-active {
+      background: rgba(22, 163, 74, 0.22);
+      color: #86efac;
+    }
+
+    .admin-status-inactive {
+      background: rgba(100, 116, 139, 0.14);
+      color: #475569;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      white-space: nowrap;
+    }
+
+    body.dark .admin-status-inactive {
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+    }
+
+    .admin-roster-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .admin-search-input {
+      flex: 1;
+      min-width: 210px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #dbe2ea;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    body.dark .admin-search-input {
+      background: #131c2d;
+      border-color: #223047;
+      color: #f1f5f9;
+    }
+
+    .admin-search-input:focus {
+      border-color: #d41134;
+    }
+
+    .admin-roster-scroll {
+      max-height: 310px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 2px;
+    }
+
+    @media (max-width: 1024px) {
+      .admin-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 900px) {
       #login-screen {
         grid-template-columns: 1fr;
@@ -1534,6 +1865,16 @@
       .trip-info-grid,
       .trip-calendar-layout,
       .coord-card,
+      .admin-two-col {
+        grid-template-columns: 1fr;
+      }
+      .admin-chart-bars {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        height: auto;
+      }
+    }
+
+    @media (max-width: 600px) {
       .admin-kpi-grid {
         grid-template-columns: 1fr;
       }
@@ -1547,12 +1888,12 @@
         <span class="brand-badge">
           <img class="esan-logo-img" src="../images/logoUNIVERS.ESAN-021.png" alt="Logo Universidad ESAN" />
           <span class="topbar-logo" style="display:none;">ESAN</span>
-          <span>INTRANET ACADÉMICA · SUPPLY MANAGEMENT</span>
+          <span>PORTAL DE MAESTRÍAS ESPECIALIZADAS · ESAN</span>
         </span>
         <div class="login-hero">
-          <h1>Maestría en <span>Supply Management</span></h1>
+          <h1>Portal de Maestrías <span>Especializadas</span></h1>
           <p>
-            Acceso privado por código de alumno para la Maestría en Supply Management. Revisa los cursos vigentes, accede a trámites oficiales, agenda el viaje de mayo 2027 en Google Calendar y contacta a coordinación.
+            Acceso privado por código de alumno para programas de posgrado como la Maestría en Supply Chain Management. Consulta tu malla vigente, abre documentos y PDFs oficiales, agenda el viaje de mayo 2027 en Google Calendar y contacta a coordinación.
           </p>
         </div>
 
@@ -1560,10 +1901,6 @@
           <div class="login-feat">
             <strong>Agenda en Google Calendar</strong>
             <span>Agenda de golpe los días marcados o programa el rango adicional que elijas.</span>
-          </div>
-          <div class="login-feat">
-            <strong>Malla de Supply Management</strong>
-            <span>Consulta las 37 asignaturas de gestión y estrategia de cadena de suministro.</span>
           </div>
         </div>
       </div>
@@ -1621,7 +1958,7 @@
             <span class="field-hint">Usa tu código de alumno en tu primer ingreso o tu contraseña actualizada.</span>
           </div>
 
-          <button type="submit" id="btn-login-submit" class="btn-primary">Ingresar a Supply Management</button>
+          <button type="submit" id="btn-login-submit" class="btn-primary">Ingresar al Portal de Maestrías Especializadas</button>
 
           <div style="margin-top:10px; text-align:center;">
             <button type="button" id="btn-open-reset-pwd" class="btn-link-subtle">Cambiar o restablecer contraseña</button>
@@ -1638,7 +1975,7 @@
           <img class="esan-logo-img" src="../images/logoUNIVERS.ESAN-021.png" alt="Universidad ESAN" />
           <span class="topbar-logo" style="display:none;">ESAN</span>
           <div class="topbar-title">
-            <strong id="top-program-name">Maestría en Supply Management</strong>
+            <strong id="top-program-name">Maestría en Supply Chain Management</strong>
             <span id="top-student-info">Alumno</span>
           </div>
         </div>
@@ -1663,8 +2000,8 @@
     <section class="hero-banner">
       <div class="wrap hero-grid">
         <div>
-          <span class="program-tag" id="hero-tag">MAESTRÍA EN SUPPLY MANAGEMENT</span>
-          <h2 id="hero-title">Maestría en Supply Management</h2>
+          <span class="program-tag" id="hero-tag">PORTAL DE MAESTRÍAS ESPECIALIZADAS · SUPPLY CHAIN MANAGEMENT</span>
+          <h2 id="hero-title">Maestría en Supply Chain Management</h2>
           <div class="hero-actions" id="hero-direct-actions"></div>
         </div>
 
@@ -1899,7 +2236,7 @@
     <footer class="site-footer">
       <div class="wrap">
         <div>
-          <div>Universidad ESAN · Maestría en Supply Management</div>
+          <div>Universidad ESAN · Portal de Maestrías Especializadas (Maestría en Supply Chain Management)</div>
           <div class="footer-channels" aria-label="Canales oficiales de Maestrías ESAN">
             <a class="footer-channel-link" href="https://whatsapp.com/channel/0029Vb7WtaY9cDDcALmV0j0P" target="_blank" rel="noopener noreferrer">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.36.12 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.78 1.48h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.49-8.41zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.84 9.84 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 7c0 5.45-4.44 9.89-9.89 9.89zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
@@ -1915,33 +2252,93 @@
             </a>
           </div>
         </div>
-        <span id="footer-program-info">Maestría en Supply Management · Intranet Académica</span>
+        <span id="footer-program-info">Maestría en Supply Chain Management · Portal de Maestrías Especializadas</span>
       </div>
     </footer>
   </div>
 
-  <!-- MODAL PANEL ADMINISTRATIVO -->
-  <div class="doc-modal-backdrop" id="admin-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
-    <div class="doc-modal-card admin-modal-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px;">
-        <span style="font-weight:800; color:var(--red); font-size:0.82rem;">● PANEL ADMINISTRATIVO · SUPPLY MANAGEMENT</span>
-        <button type="button" id="admin-modal-close" class="modal-close-btn" aria-label="Cerrar panel">✕ Cerrar</button>
+  <!-- VISTA PANEL ADMINISTRATIVO -->
+  <section id="admin-view" aria-label="Panel Administrativo">
+    <header class="admin-topbar">
+      <div class="admin-topbar-inner">
+        <div class="admin-brand">
+          <img class="esan-logo-img" src="../images/logoUNIVERS.ESAN-021.png" alt="Logo Universidad ESAN" />
+          <span class="topbar-logo" style="display:none;">ESAN</span>
+          <div>
+            <div class="admin-eyebrow">● Panel Administrativo · Portal de Maestrías Especializadas</div>
+            <div class="admin-topbar-title">Gestión, Métricas Centralizadas y Seguimiento Académico</div>
+            <div class="admin-topbar-sub">Sincronizado con servidor local (/api/metricas) y respaldo real de navegador</div>
+          </div>
+        </div>
+        <div class="admin-actions">
+          <button type="button" id="admin-btn-theme" class="admin-btn-sec">Tema claro/oscuro</button>
+          <button type="button" id="admin-btn-refresh" class="admin-btn-sec">Actualizar métricas</button>
+          <button type="button" id="admin-btn-reset-metrics" class="admin-btn-sec">Reiniciar contadores</button>
+          <button type="button" id="admin-btn-logout" class="admin-btn-danger">Cerrar sesión</button>
+        </div>
       </div>
-      <h4 id="admin-modal-title" style="font-size:1.08rem; font-weight:800; margin-bottom:10px;">Métricas, vistas de alumnos y preguntas frecuentes</h4>
+    </header>
+
+    <main class="admin-main">
+      <div class="admin-page-head">
+        <div>
+          <span class="admin-eyebrow">Maestría en Supply Chain Management · Promoción 2026-1</span>
+          <h2>Panel de Control Administrativo (Datos Centralizados)</h2>
+          <p id="admin-sync-subtitle">Conectado a tu servidor local para consolidar las métricas reales del portal.</p>
+        </div>
+        <span class="admin-badge-pill" id="admin-session-badge">Sesión: Administración ESAN</span>
+      </div>
 
       <div class="admin-kpi-grid" id="admin-kpi-grid"></div>
 
-      <div class="admin-chart-wrap">
-        <div style="font-size:0.82rem; font-weight:800; margin-bottom:4px;">Vistas de la plataforma (leads / sesiones y secciones)</div>
+      <div class="admin-panel-card">
+        <div class="admin-card-title">
+          <span class="admin-card-title-left">Vistas por sección de la plataforma</span>
+          <span class="card-subtitle" id="admin-sections-source-label">Conteo centralizado / local</span>
+        </div>
         <div class="admin-chart-bars" id="admin-chart-bars"></div>
       </div>
 
-      <div>
-        <div style="font-size:0.82rem; font-weight:800; margin-bottom:8px;">Preguntas más frecuentes realizadas por los alumnos</div>
-        <div class="admin-faq-list" id="admin-faq-list"></div>
+      <div class="admin-two-col">
+        <div class="admin-panel-card" style="margin-bottom:0;">
+          <div class="admin-card-title">
+            <span class="admin-card-title-left">Top 10 preguntas más frecuentes al asistente</span>
+            <span class="card-subtitle" id="admin-top10-label">Ranking real por repeticiones</span>
+          </div>
+          <div class="admin-faq-list" id="admin-faq-list"></div>
+        </div>
+
+        <div class="admin-panel-card" style="margin-bottom:0;">
+          <div class="admin-card-title">
+            <span class="admin-card-title-left">Aperturas de PDFs y documentos oficiales</span>
+            <span class="card-subtitle" id="admin-pdf-total-label">0 aperturas</span>
+          </div>
+          <div class="admin-roster-scroll" id="admin-pdf-list"></div>
+        </div>
       </div>
-    </div>
-  </div>
+
+      <div class="admin-two-col">
+        <div class="admin-panel-card" style="margin-bottom:0;">
+          <div class="admin-card-title">
+            <span class="admin-card-title-left">Estado real de alumnos (Activos vs. No ingresados)</span>
+            <span class="card-subtitle" id="admin-roster-count-label">48 alumnos</span>
+          </div>
+          <div class="admin-roster-toolbar">
+            <input type="search" id="admin-roster-search" class="admin-search-input" placeholder="Buscar por nombre, código, correo o estado..." />
+          </div>
+          <div class="admin-roster-scroll" id="admin-roster-list"></div>
+        </div>
+
+        <div class="admin-panel-card" style="margin-bottom:0;">
+          <div class="admin-card-title">
+            <span class="admin-card-title-left">Bitácora reciente de actividad real</span>
+            <span class="card-subtitle">Últimos eventos registrados</span>
+          </div>
+          <div class="admin-roster-scroll" id="admin-activity-log"></div>
+        </div>
+      </div>
+    </main>
+  </section>
 
   <!-- MODAL CAMBIO / RESTABLECIMIENTO DE CONTRASEÑA -->
   <div class="doc-modal-backdrop" id="pwd-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pwd-modal-title">
@@ -2019,10 +2416,10 @@
     <span>Asistente ESAN</span>
   </button>
 
-  <aside class="bot-panel" id="bot-panel" aria-label="Asistente de Supply Management">
+  <aside class="bot-panel" id="bot-panel" aria-label="Asistente de Supply Chain Management">
     <div class="bot-header">
       <div>
-        <strong id="bot-title">Asistente · Maestría en Supply Management</strong>
+        <strong id="bot-title">Asistente · Maestría en Supply Chain Management</strong>
         <span id="bot-sub">Consultas del programa</span>
       </div>
       <button type="button" class="bot-close" id="bot-close" aria-label="Cerrar asistente">✕</button>
@@ -2038,16 +2435,18 @@
     <div class="bot-messages" id="bot-messages"></div>
 
     <form class="bot-form" id="bot-form">
-      <input id="bot-input" type="text" placeholder="Escribe tu consulta sobre Supply Management..." autocomplete="off" required />
+      <input id="bot-input" type="text" placeholder="Escribe tu consulta sobre Supply Chain Management..." autocomplete="off" required />
       <button type="submit">Enviar</button>
     </form>
   </aside>
 
   <script>
-    const PROGRAMA_OBJETIVO = "Maestría en Supply Management";
+    const PROGRAMA_OBJETIVO = "Maestría en Supply Chain Management";
+    const PORTAL_GENERAL_NOMBRE = "Portal de Maestrías Especializadas";
     const ADMIN_EMAIL = "maestrías.especializadas@esan.edu.pe";
     const ADMIN_PASSWORD = "maestrías123!";
     let isAdminSession = false;
+    let latestRemoteMetrics = null;
 
     function normalizarCorreoAdmin(val) {
       return String(val || "")
@@ -2081,12 +2480,30 @@
       });
     }
 
-    const ADMIN_STORAGE_KEY = "esan_supply_admin_telemetry_real_v1";
+    const ADMIN_STORAGE_KEY = "esan_maestrias_especializadas_telemetry_real_v2";
 
-    function loadTelemetry() {
-      const defaults = {
+    function formatHoraLocal(isoStr) {
+      try {
+        const d = isoStr ? new Date(isoStr) : new Date();
+        return d.toLocaleString("es-PE", {
+          day: "2-digit",
+          month: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+      } catch (_) {
+        return "";
+      }
+    }
+
+    function createDefaultTelemetry() {
+      return {
         platformViews: 0,
+        chatbotRequests: 0,
+        pdfOpensTotal: 0,
         uniqueStudents: [],
+        studentLastSeen: {},
         sectionViews: {
           "1. Académico": 0,
           "2. Cursos y malla": 0,
@@ -2096,35 +2513,31 @@
           "6. Contacto": 0
         },
         faqCounts: {},
-        sessionQuestionCounts: {}
+        pdfCounts: {},
+        sessionQuestionCounts: {},
+        recentActivity: []
       };
+    }
 
+    function loadTelemetry() {
+      const defaults = createDefaultTelemetry();
       try {
         const raw = JSON.parse(localStorage.getItem(ADMIN_STORAGE_KEY) || "null");
-        if (!raw) {
-          return {
-            platformViews: 0,
-            uniqueStudents: [],
-            sectionViews: { ...defaults.sectionViews },
-            faqCounts: {},
-            sessionQuestionCounts: {}
-          };
-        }
+        if (!raw) return defaults;
         return {
           platformViews: Number(raw.platformViews) || 0,
+          chatbotRequests: Number(raw.chatbotRequests) || 0,
+          pdfOpensTotal: Number(raw.pdfOpensTotal) || 0,
           uniqueStudents: Array.isArray(raw.uniqueStudents) ? raw.uniqueStudents : [],
+          studentLastSeen: { ...(raw.studentLastSeen || {}) },
           sectionViews: { ...defaults.sectionViews, ...(raw.sectionViews || {}) },
           faqCounts: { ...(raw.faqCounts || {}) },
-          sessionQuestionCounts: { ...(raw.sessionQuestionCounts || {}) }
+          pdfCounts: { ...(raw.pdfCounts || {}) },
+          sessionQuestionCounts: { ...(raw.sessionQuestionCounts || {}) },
+          recentActivity: Array.isArray(raw.recentActivity) ? raw.recentActivity.slice(0, 30) : []
         };
       } catch (_) {
-        return {
-          platformViews: 0,
-          uniqueStudents: [],
-          sectionViews: { ...defaults.sectionViews },
-          faqCounts: {},
-          sessionQuestionCounts: {}
-        };
+        return defaults;
       }
     }
 
@@ -2134,21 +2547,83 @@
       } catch (_) {}
     }
 
-    function registrarVistaPlataforma(codigoAlumno = "") {
+    async function enviarEventoBackendLocal(eventObj) {
+      if (window.location.protocol === "file:") return;
+      const actor = currentSession?.student || {};
+      const seccionVal = String(eventObj.seccion ?? "").trim();
+      if (!seccionVal && eventObj.tipo !== "seccion") return;
+      try {
+        await fetch(`${API_BASE}/api/evento`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            correo: eventObj.correo ?? actor.correo ?? "",
+            codigo: eventObj.codigo ?? actor.codigo ?? "",
+            maestria: eventObj.maestria ?? PROGRAMA_OBJETIVO,
+            seccion: seccionVal || "portal_inicio"
+          })
+        });
+      } catch (_) {}
+    }
+
+    async function fetchCentralMetricsFromServer() {
+      if (window.location.protocol === "file:") return null;
+      const url = `${API_BASE}/api/metricas?maestria=${encodeURIComponent(PROGRAMA_OBJETIVO)}`;
+      try {
+        const resp = await fetch(url, { method: "GET", cache: "no-store" });
+        if (!resp.ok) return null;
+        const data = await resp.json();
+        if (!data || data.ok === false) return null;
+        return data;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function pushActivityLog(t, texto) {
+      const item = {
+        time: formatHoraLocal(new Date().toISOString()),
+        text: texto
+      };
+      t.recentActivity = [item, ...(Array.isArray(t.recentActivity) ? t.recentActivity : [])].slice(0, 30);
+    }
+
+    function registrarVistaPlataforma(codigoAlumno = "", nombreAlumno = "") {
       if (isAdminSession) return;
       const t = loadTelemetry();
       t.platformViews = (Number(t.platformViews) || 0) + 1;
       const codeStr = String(codigoAlumno || "").trim();
-      if (codeStr && !t.uniqueStudents.includes(codeStr)) {
-        t.uniqueStudents.push(codeStr);
+      if (codeStr) {
+        if (!t.uniqueStudents.includes(codeStr)) {
+          t.uniqueStudents.push(codeStr);
+        }
+        t.studentLastSeen[codeStr] = new Date().toISOString();
+        pushActivityLog(t, `Ingreso activo: ${nombreAlumno || codeStr} (${codeStr})`);
       }
+      saveTelemetry(t);
+    }
+
+    function registrarAperturaPdfODocumento(tituloDoc, urlDoc, esPdf = true) {
+      const t = loadTelemetry();
+      const label = String(tituloDoc || "Documento").trim();
+      const isPdfDoc = Boolean(esPdf || /\.pdf(\?|$)/i.test(String(urlDoc || "")) || /pdf/i.test(label));
+      if (isPdfDoc) {
+        t.pdfOpensTotal = (Number(t.pdfOpensTotal) || 0) + 1;
+      }
+      const keyName = isPdfDoc ? `${label} (PDF)` : label;
+      t.pdfCounts[keyName] = (Number(t.pdfCounts[keyName]) || 0) + 1;
+
+      const actor = currentSession?.student?.nombre || currentSession?.student?.codigo || "Alumno";
+      pushActivityLog(t, `Abrió "${keyName}" · ${actor}`);
       saveTelemetry(t);
     }
 
     function registrarPreguntaFrecuente(pregunta, usuarioId = "anonimo") {
       const clean = String(pregunta || "").trim();
-      if (!clean) return;
+      if (!clean) return 0;
       const t = loadTelemetry();
+      t.chatbotRequests = (Number(t.chatbotRequests) || 0) + 1;
+
       const matchedKey = Object.keys(t.faqCounts).find(
         k => normalizarTexto(k) === normalizarTexto(clean)
       );
@@ -2158,6 +2633,9 @@
       const normPregunta = normalizarTexto(clean);
       const userMapKey = `${usuarioId}::${normPregunta}`;
       t.sessionQuestionCounts[userMapKey] = (Number(t.sessionQuestionCounts[userMapKey]) || 0) + 1;
+
+      const actor = currentSession?.student?.nombre || usuarioId;
+      pushActivityLog(t, `Consultó al bot (${actor}): "${clean}"`);
       saveTelemetry(t);
       return t.sessionQuestionCounts[userMapKey];
     }
@@ -2171,79 +2649,267 @@
       saveTelemetry(t);
     }
 
-    function renderAdminPanel() {
+    function renderAdminPanel(remoteData = null) {
+      if (remoteData && remoteData.ok !== false) {
+        latestRemoteMetrics = remoteData;
+      }
+      const rem = latestRemoteMetrics;
       const t = loadTelemetry();
-      const totalPreguntas = Object.values(t.faqCounts).reduce((acc, v) => acc + (Number(v) || 0), 0);
+
+      const localPreguntas = Object.values(t.faqCounts).reduce((acc, v) => acc + (Number(v) || 0), 0);
+      const totalPedidosBot = rem?.resumen?.totalConsultas != null
+        ? Math.max(Number(rem.resumen.totalConsultas) || 0, Number(t.chatbotRequests) || localPreguntas)
+        : (Number(t.chatbotRequests) || localPreguntas);
+
+      const localAperturasDocs = Object.values(t.pdfCounts).reduce((acc, v) => acc + (Number(v) || 0), 0);
+      const remPdfTotal = rem?.resumen?.totalAperturasPdf != null ? Number(rem.resumen.totalAperturasPdf) : null;
+      const remDocsTotal = rem?.resumen?.totalAperturasDocs != null ? Number(rem.resumen.totalAperturasDocs) : null;
+      const totalAperturasPdf = remPdfTotal != null ? Math.max(remPdfTotal, Number(t.pdfOpensTotal) || 0) : (Number(t.pdfOpensTotal) || 0);
+      const totalAperturasDocs = remDocsTotal != null ? Math.max(remDocsTotal, localAperturasDocs) : localAperturasDocs;
+
       const alumnosLista = Array.isArray(alumnosCache) && alumnosCache.length ? alumnosCache : FALLBACK_ALUMNOS_SUPPLY;
+      const activosRemotos = Array.isArray(rem?.alumnosActivos) ? rem.alumnosActivos.map(String) : [];
+      const activosSet = new Set([...t.uniqueStudents.map(String), ...activosRemotos]);
+      const activosCount = rem?.resumen?.alumnosUnicos != null
+        ? Math.max(Number(rem.resumen.alumnosUnicos) || 0, activosSet.size)
+        : activosSet.size;
+      const pctActivos = alumnosLista.length ? Math.round((activosCount / alumnosLista.length) * 100) : 0;
+
+      const totalSesiones = rem?.resumen?.totalSesiones != null
+        ? Math.max(Number(rem.resumen.totalSesiones) || 0, Number(t.platformViews) || 0)
+        : (Number(t.platformViews) || 0);
+
+      const syncSubEl = document.getElementById("admin-sync-subtitle");
+      if (syncSubEl) {
+        syncSubEl.textContent = rem
+          ? "Sincronizado con servidor local (/api/metricas) + respaldo real de navegador."
+          : "Mostrando métricas locales del navegador (inicia el servidor en 127.0.0.1:8000 para sincronizar en red).";
+      }
 
       document.getElementById("admin-kpi-grid").innerHTML = `
         <div class="admin-kpi-box">
-          <div class="admin-kpi-label">Vistas de la plataforma</div>
-          <div class="admin-kpi-val">${t.platformViews}</div>
+          <div class="admin-kpi-label">Aperturas reales de PDF</div>
+          <div class="admin-kpi-val">${totalAperturasPdf}</div>
+          <div class="admin-kpi-sub">${totalAperturasDocs} aperturas totales de documentos/enlaces</div>
         </div>
         <div class="admin-kpi-box">
-          <div class="admin-kpi-label">Alumnos activos registrados</div>
-          <div class="admin-kpi-val">${t.uniqueStudents.length} / ${alumnosLista.length}</div>
+          <div class="admin-kpi-label">Pedidos reales al chatbot</div>
+          <div class="admin-kpi-val">${totalPedidosBot}</div>
+          <div class="admin-kpi-sub">${Object.keys(t.faqCounts).length} preguntas distintas registradas</div>
         </div>
         <div class="admin-kpi-box">
-          <div class="admin-kpi-label">Consultas en el asistente</div>
-          <div class="admin-kpi-val">${totalPreguntas}</div>
+          <div class="admin-kpi-label">Alumnos activos que ingresaron</div>
+          <div class="admin-kpi-val">${activosCount} / ${alumnosLista.length}</div>
+          <div class="admin-kpi-sub">${pctActivos}% del padrón han ingresado al portal</div>
+        </div>
+        <div class="admin-kpi-box">
+          <div class="admin-kpi-label">Ingresos a la plataforma</div>
+          <div class="admin-kpi-val">${totalSesiones}</div>
+          <div class="admin-kpi-sub">Sesiones de alumno registradas</div>
         </div>
       `;
 
-      const secEntries = Object.entries(t.sectionViews);
+      const mergedSections = { ...t.sectionViews };
+      if (rem && rem.vistasPorSeccion && typeof rem.vistasPorSeccion === "object") {
+        Object.keys(mergedSections).forEach(secKey => {
+          const rVal = Number(rem.vistasPorSeccion[secKey]) || 0;
+          const lVal = Number(mergedSections[secKey]) || 0;
+          mergedSections[secKey] = Math.max(rVal, lVal);
+        });
+      }
+
+      const secSrcLbl = document.getElementById("admin-sections-source-label");
+      if (secSrcLbl) {
+        secSrcLbl.textContent = rem ? "Consolidado servidor local + navegador" : "Conteo local en navegador";
+      }
+
+      const secEntries = Object.entries(mergedSections);
       const maxVal = Math.max(1, ...secEntries.map(([, v]) => Number(v) || 0));
       document.getElementById("admin-chart-bars").innerHTML = secEntries.map(([label, count]) => {
         const num = Number(count) || 0;
-        const pct = Math.max(8, Math.round((num / maxVal) * 100));
+        const pct = num === 0 ? 5 : Math.max(14, Math.round((num / maxVal) * 100));
         return `
           <div class="admin-bar-col" title="${label}: ${num} vistas">
             <span class="admin-bar-num">${num}</span>
-            <div class="admin-bar-fill" style="height:${pct}%;"></div>
+            <div class="admin-bar-track">
+              <div class="admin-bar-fill" style="height:${pct}%;"></div>
+            </div>
             <span class="admin-bar-lbl">${label}</span>
           </div>
         `;
       }).join("");
 
-      const faqSorted = Object.entries(t.faqCounts)
+      const faqMap = new Map();
+      Object.entries(t.faqCounts).forEach(([q, c]) => {
+        faqMap.set(q, Math.max(faqMap.get(q) || 0, Number(c) || 0));
+      });
+      if (Array.isArray(rem?.topPreguntas)) {
+        rem.topPreguntas.forEach(item => {
+          if (!item?.pregunta) return;
+          const existingKey = Array.from(faqMap.keys()).find(k => normalizarTexto(k) === normalizarTexto(item.pregunta));
+          const key = existingKey || String(item.pregunta).trim();
+          faqMap.set(key, Math.max(faqMap.get(key) || 0, Number(item.veces) || 0));
+        });
+      }
+
+      const faqSorted = Array.from(faqMap.entries())
         .sort((a, b) => (Number(b[1]) || 0) - (Number(a[1]) || 0))
-        .slice(0, 6);
+        .slice(0, 10);
 
-      const alumnosHtml = alumnosLista.map((a, idx) => `
-        <div class="admin-faq-row">
-          <span>${idx + 1}. <strong>${a.nombre || "Alumno matriculado"}</strong> (${a.codigo || ""} · ${a.correo || ""})</span>
-          <span class="admin-faq-count">${t.uniqueStudents.includes(String(a.codigo || "")) ? "Activo" : a.promocion || "2026-1"}</span>
-        </div>
-      `).join("");
+      const top10Lbl = document.getElementById("admin-top10-label");
+      if (top10Lbl) {
+        top10Lbl.textContent = `Top ${faqSorted.length} de 10 máx.`;
+      }
 
-      document.getElementById("admin-faq-list").innerHTML = `
-        ${faqSorted.length ? faqSorted.map(([q, c]) => `
-          <div class="admin-faq-row">
-            <span>${q}</span>
-            <span class="admin-faq-count">${c} consultas</span>
-          </div>
-        `).join("") : `<div class="admin-faq-row"><span>Aún no se han registrado consultas de alumnos en el asistente.</span><span class="admin-faq-count">0 consultas</span></div>`}
-        <div style="font-size:0.82rem; font-weight:800; margin:10px 0 6px;">Listado de alumnos matriculados (${alumnosLista.length})</div>
-        <div style="max-height:180px; overflow-y:auto; display:flex; flex-direction:column; gap:5px;">
-          ${alumnosHtml}
-        </div>
-      `;
+      document.getElementById("admin-faq-list").innerHTML = faqSorted.length
+        ? faqSorted.map(([q, c], idx) => `
+            <div class="admin-faq-row">
+              <span><strong>#${idx + 1}</strong> · ${q}</span>
+              <span class="admin-faq-count">${c} ${Number(c) === 1 ? "vez" : "veces"}</span>
+            </div>
+          `).join("")
+        : `<div class="admin-faq-row"><span>Aún no se han realizado consultas reales al asistente.</span><span class="admin-faq-count">0 veces</span></div>`;
+
+      const pdfMap = new Map();
+      Object.entries(t.pdfCounts).forEach(([docName, c]) => {
+        pdfMap.set(docName, Math.max(pdfMap.get(docName) || 0, Number(c) || 0));
+      });
+      if (Array.isArray(rem?.topDocumentos)) {
+        rem.topDocumentos.forEach(item => {
+          if (!item?.documento) return;
+          const key = String(item.documento).trim();
+          pdfMap.set(key, Math.max(pdfMap.get(key) || 0, Number(item.vistas) || 0));
+        });
+      }
+
+      const pdfSorted = Array.from(pdfMap.entries())
+        .sort((a, b) => (Number(b[1]) || 0) - (Number(a[1]) || 0));
+
+      const pdfTotLbl = document.getElementById("admin-pdf-total-label");
+      if (pdfTotLbl) {
+        pdfTotLbl.textContent = `${totalAperturasPdf} PDF · ${totalAperturasDocs} total`;
+      }
+
+      document.getElementById("admin-pdf-list").innerHTML = pdfSorted.length
+        ? pdfSorted.map(([docName, c]) => `
+            <div class="admin-faq-row">
+              <span>${docName}</span>
+              <span class="admin-faq-count">${c} ${Number(c) === 1 ? "apertura" : "aperturas"}</span>
+            </div>
+          `).join("")
+        : `<div class="admin-faq-row"><span>Aún no se ha abierto ningún PDF o documento oficial en esta sesión/navegador.</span><span class="admin-faq-count">0</span></div>`;
+
+      const filterText = normalizarTexto(document.getElementById("admin-roster-search")?.value || "");
+      const filtrados = alumnosLista.filter(a => {
+        const isAct = activosSet.has(String(a.codigo || ""));
+        const estadoTexto = isAct ? "activo ingresado" : "no ha ingresado sin ingreso";
+        if (!filterText) return true;
+        const hay = normalizarTexto(`${a.nombre || ""} ${a.codigo || ""} ${a.correo || ""} ${a.promocion || ""} ${estadoTexto}`);
+        return hay.includes(filterText);
+      });
+
+      const countLbl = document.getElementById("admin-roster-count-label");
+      if (countLbl) {
+        countLbl.textContent = `${activosCount} activos · ${filtrados.length} visibles`;
+      }
+
+      document.getElementById("admin-roster-list").innerHTML = filtrados.length
+        ? filtrados.map((a, idx) => {
+            const codeStr = String(a.codigo || "");
+            const isAct = activosSet.has(codeStr);
+            const lastSeen = t.studentLastSeen?.[codeStr] ? ` · Último ingreso: ${formatHoraLocal(t.studentLastSeen[codeStr])}` : "";
+            const badgeClass = isAct ? "admin-status-active" : "admin-status-inactive";
+            const badgeText = isAct ? "Activo (Ingresó)" : "Sin ingreso";
+            return `
+              <div class="admin-faq-row">
+                <div>
+                  <div style="font-weight:700;">${idx + 1}. ${a.nombre || "Alumno matriculado"}</div>
+                  <div style="font-size:0.75rem; color:var(--muted);">${a.codigo || "—"} · ${a.correo || "—"}${lastSeen}</div>
+                </div>
+                <span class="${badgeClass}">${badgeText}</span>
+              </div>
+            `;
+          }).join("")
+        : `<div class="admin-faq-row"><span>No se encontraron alumnos con ese filtro.</span></div>`;
+
+      const logs = Array.isArray(t.recentActivity) ? t.recentActivity : [];
+      document.getElementById("admin-activity-log").innerHTML = logs.length
+        ? logs.map(entry => `
+            <div class="admin-faq-row">
+              <span>${entry.text}</span>
+              <span class="admin-faq-count">${entry.time || ""}</span>
+            </div>
+          `).join("")
+        : `<div class="admin-faq-row"><span>Sin eventos registrados todavía.</span><span class="admin-faq-count">—</span></div>`;
+    }
+
+    async function mostrarVistaAdministrador() {
+      isAdminSession = true;
+      const loginScreen = document.getElementById("login-screen");
+      const portalApp = document.getElementById("portal-app");
+      const adminView = document.getElementById("admin-view");
+      if (loginScreen) loginScreen.style.display = "none";
+      if (portalApp) {
+        portalApp.classList.remove("active");
+        portalApp.style.display = "none";
+      }
+      if (adminView) {
+        adminView.classList.add("active");
+        adminView.style.display = "block";
+      }
+      renderAdminPanel();
+      const remoteData = await fetchCentralMetricsFromServer();
+      if (remoteData) {
+        renderAdminPanel(remoteData);
+      }
+    }
+
+    function ocultarVistaAdministrador() {
+      const adminView = document.getElementById("admin-view");
+      if (adminView) {
+        adminView.classList.remove("active");
+        adminView.style.display = "none";
+      }
     }
 
     function abrirPanelAdmin() {
       if (!isAdminSession) return;
-      renderAdminPanel();
-      document.getElementById("admin-modal-backdrop")?.classList.add("open");
+      mostrarVistaAdministrador();
     }
 
     function cerrarPanelAdmin() {
-      document.getElementById("admin-modal-backdrop")?.classList.remove("open");
+      ocultarVistaAdministrador();
     }
 
     document.getElementById("btn-open-admin")?.addEventListener("click", abrirPanelAdmin);
-    document.getElementById("admin-modal-close")?.addEventListener("click", cerrarPanelAdmin);
-    document.getElementById("admin-modal-backdrop")?.addEventListener("click", (e) => {
-      if (e.target.id === "admin-modal-backdrop") cerrarPanelAdmin();
+    document.getElementById("admin-roster-search")?.addEventListener("input", () => renderAdminPanel());
+    document.getElementById("admin-btn-theme")?.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+    });
+    document.getElementById("admin-btn-refresh")?.addEventListener("click", async () => {
+      const remoteData = await fetchCentralMetricsFromServer();
+      renderAdminPanel(remoteData);
+    });
+    document.getElementById("admin-btn-reset-metrics")?.addEventListener("click", () => {
+      if (!confirm("¿Deseas reiniciar todos los contadores reales locales de métricas, PDFs, preguntas y alumnos activos?")) return;
+      latestRemoteMetrics = null;
+      const fresh = createDefaultTelemetry();
+      saveTelemetry(fresh);
+      renderAdminPanel();
+    });
+    document.getElementById("admin-btn-logout")?.addEventListener("click", () => {
+      isAdminSession = false;
+      currentSession = null;
+      lockedUserValue = "";
+      ocultarVistaAdministrador();
+      const portalApp = document.getElementById("portal-app");
+      const loginScreen = document.getElementById("login-screen");
+      if (portalApp) {
+        portalApp.classList.remove("active");
+        portalApp.style.display = "none";
+      }
+      if (loginScreen) loginScreen.style.display = "grid";
+      if (passInputEl) passInputEl.value = "";
     });
 
     async function registrarVistaSeccion(seccionNombre) {
@@ -2261,21 +2927,11 @@
         const t = loadTelemetry();
         t.sectionViews[key] = (Number(t.sectionViews[key]) || 0) + 1;
         saveTelemetry(t);
-      }
-
-      if (window.location.protocol === "file:") return;
-      try {
-        await fetch(`${API_BASE}/api/evento`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            correo: currentSession.student?.correo || "",
-            codigo: currentSession.student?.codigo || "",
-            maestria: PROGRAMA_OBJETIVO,
-            seccion: seccionNombre
-          })
+        enviarEventoBackendLocal({
+          tipo: "seccion",
+          seccion: key
         });
-      } catch (_) {}
+      }
     }
 
     function navegarASeccion(sectionId, seccionLog = "") {
@@ -2327,7 +2983,8 @@
         titulo: "Reglamento General de Maestrías",
         pasos: "Módulo Académico → 2.do enlace: Reglamento General de Maestrías",
         url: ENLACES_OFICIALES.reglamentoGeneral,
-        sectionId: "sec-academico"
+        sectionId: "sec-academico",
+        esPdf: true
       },
       {
         keys: ["transferencia universitaria posgrado", "transferencia universitaria", "transferencia"],
@@ -2362,7 +3019,8 @@
         titulo: "Reglamento de Tesis de Grado de Maestrías",
         pasos: "Módulo Grado y Titulación → 1.er enlace: Reglamento de Tesis de Grado de Maestrías",
         url: ENLACES_OFICIALES.reglamentoTesis,
-        sectionId: "sec-grado"
+        sectionId: "sec-grado",
+        esPdf: true
       },
       {
         keys: ["pronunciamiento sobre el uso de la ia", "pronunciamiento sobre el uso de ia", "uso de la ia", "ia", "inteligencia artificial"],
@@ -2452,7 +3110,7 @@
 
     const COORDINADOR_SUPPLY = {
       nombre: "Milagros Cruz Huillcas",
-      cargo: "Coordinación Académica · Maestría en Supply Management",
+      cargo: "Coordinación Académica · Maestría en Supply Chain Management",
       telefono: "975 436 749",
       whatsapp: "51975436749",
       correo: "mcruzh@esan.edu.pe",
@@ -2461,13 +3119,13 @@
 
     const PLAN_SUPPLY = {
       acuerdo: "Plan Vigente · Promoción 2026-1 · Universidad ESAN",
-      director: "Dirección de Programa · Supply Management ESAN",
+      director: "Dirección de Programa · Supply Chain Management ESAN",
       totalCreditos: "51.50 créditos",
       totalSesiones: "412 sesiones",
       totalHoras: "824 horas lectivas (45 min)",
-      periodosResumen: "5 periodos (37 cursos de Supply Management)",
+      periodosResumen: "5 periodos (37 cursos de Supply Chain Management)",
       proporcionModalidad: "Presencial / Híbrida · Promoción 2026-1",
-      grado: "Maestro en Supply Management (Universidad ESAN, a nombre de la Nación).",
+      grado: "Maestro en Supply Chain Management (Universidad ESAN, a nombre de la Nación).",
       certificaciones: [
         "Formación integral en estrategia sostenible, analítica de datos, S&OP, logística, compras, simulaciones (The Fresh Connection) y diseño de redes.",
         "Preparación alineada a estándares internacionales de Supply Chain y gestión de proyectos (PMP)."
@@ -2477,7 +3135,7 @@
       ],
       periodos: [
         {
-          nombre: "Todos los cursos de Supply Management",
+          nombre: "Todos los cursos de Supply Chain Management",
           cursos: CURSOS_SUPPLY_MANAGEMENT
         },
         {
@@ -2610,7 +3268,7 @@
 
     const MAESTRIA_SUPPLY = {
       nombre: PROGRAMA_OBJETIVO,
-      tag: "MAESTRÍA EN SUPPLY MANAGEMENT",
+      tag: `${PORTAL_GENERAL_NOMBRE.toUpperCase()} · SUPPLY CHAIN MANAGEMENT`,
       duracion: PLAN_SUPPLY.totalCreditos,
       cursos: `${CURSOS_SUPPLY_MANAGEMENT.length} cursos`,
       costo: `${PLAN_SUPPLY.periodos.length} periodos · ${PLAN_SUPPLY.totalHoras}`,
@@ -2888,7 +3546,10 @@
       `;
     }
 
-    function abrirModalTramite(label, url) {
+    let modalTramiteActual = { label: "", url: "", esPdf: false };
+
+    function abrirModalTramite(label, url, esPdf = false) {
+      modalTramiteActual = { label, url, esPdf };
       const info = INFO_TRAMITES[url] || {
         titulo: label,
         precio: "S/ 60.00",
@@ -2904,7 +3565,11 @@
       document.getElementById("doc-modal-plazo").textContent = info.plazo;
       document.getElementById("doc-modal-desc").textContent = info.descripcion;
       document.getElementById("doc-modal-reqs").innerHTML = info.requisitos.map(r => `<li>${r}</li>`).join("");
-      document.getElementById("doc-modal-go").href = url;
+      const goLink = document.getElementById("doc-modal-go");
+      goLink.href = url;
+      goLink.onclick = () => {
+        registrarAperturaPdfODocumento(info.titulo || label, url, esPdf);
+      };
       document.getElementById("doc-modal-backdrop").classList.add("open");
     }
 
@@ -2921,45 +3586,56 @@
     function renderLinkList(targetId, links, interceptarModal = false) {
       const el = document.getElementById(targetId);
       if (!el) return;
-      el.innerHTML = links.map(l => `
-        <a class="direct-link-row" href="${l.url}" target="_blank" rel="noopener noreferrer">
-          <span>${l.label}</span>
-          <span class="link-arrow">Abrir ↗</span>
-        </a>
-      `).join("");
+      el.innerHTML = links.map((l, idx) => {
+        const isPdf = Boolean(l.esPdf || /\.pdf(\?|$)/i.test(String(l.url || "")));
+        const badgeHtml = isPdf ? `<span class="link-meta-badge">PDF</span>` : "";
+        return `
+          <a class="direct-link-row" href="${l.url}" data-link-idx="${idx}" target="_blank" rel="noopener noreferrer">
+            <span>${l.label}</span>
+            <span style="display:inline-flex; align-items:center; gap:8px;">
+              ${badgeHtml}
+              <span class="link-arrow">Abrir ↗</span>
+            </span>
+          </a>
+        `;
+      }).join("");
 
-      if (interceptarModal) {
-        el.querySelectorAll(".direct-link-row").forEach((a, idx) => {
-          a.addEventListener("click", (ev) => {
+      el.querySelectorAll(".direct-link-row").forEach((a, idx) => {
+        const item = links[idx];
+        const isPdf = Boolean(item.esPdf || /\.pdf(\?|$)/i.test(String(item.url || "")));
+        a.addEventListener("click", (ev) => {
+          if (interceptarModal) {
             ev.preventDefault();
-            abrirModalTramite(links[idx].label, links[idx].url);
-          });
+            abrirModalTramite(item.label, item.url, isPdf);
+          } else {
+            registrarAperturaPdfODocumento(item.label, item.url, isPdf);
+          }
         });
-      }
+      });
     }
 
     function renderModulesGrid() {
       renderLinkList("mod-academico-links", [
-        { label: "Calendario Académico", url: ENLACES_OFICIALES.calendarioAcademico },
-        { label: "Reglamento General de Maestrías", url: ENLACES_OFICIALES.reglamentoGeneral },
-        { label: "Transparencia Universitaria (Posgrado)", url: ENLACES_OFICIALES.transparencia },
-        { label: "Página Oficial de Maestrías", url: ENLACES_OFICIALES.paginaOriginal }
+        { label: "Calendario Académico", url: ENLACES_OFICIALES.calendarioAcademico, esPdf: false },
+        { label: "Reglamento General de Maestrías", url: ENLACES_OFICIALES.reglamentoGeneral, esPdf: true },
+        { label: "Transparencia Universitaria (Posgrado)", url: ENLACES_OFICIALES.transparencia, esPdf: false },
+        { label: "Página Oficial de Maestrías", url: ENLACES_OFICIALES.paginaOriginal, esPdf: false }
       ]);
 
       renderLinkList("mod-viaje-links", [
-        { label: "Ministerio de Asuntos Exteriores de España", url: ENLACES_OFICIALES.ministerioEspana },
-        { label: "Ver malla actual y documentos del programa", url: ENLACES_OFICIALES.documentoGeneral }
+        { label: "Ministerio de Asuntos Exteriores de España", url: ENLACES_OFICIALES.ministerioEspana, esPdf: false },
+        { label: "Ver malla actual y documentos del programa", url: ENLACES_OFICIALES.documentoGeneral, esPdf: false }
       ]);
 
       renderLinkList("mod-tramites-links", [
-        { label: "Trámites con Registros ESAN", url: ENLACES_OFICIALES.tramitesRegistros },
-        { label: "Validación de Certificado de Idioma", url: ENLACES_OFICIALES.validacionIdioma },
-        { label: "Transparencia Universitaria (Posgrado)", url: ENLACES_OFICIALES.transparencia }
+        { label: "Trámites con Registros ESAN", url: ENLACES_OFICIALES.tramitesRegistros, esPdf: false },
+        { label: "Validación de Certificado de Idioma", url: ENLACES_OFICIALES.validacionIdioma, esPdf: false },
+        { label: "Transparencia Universitaria (Posgrado)", url: ENLACES_OFICIALES.transparencia, esPdf: false }
       ], true);
 
       renderLinkList("mod-grado-links", [
-        { label: "Reglamento de Tesis de Grado de Maestrías", url: ENLACES_OFICIALES.reglamentoTesis },
-        { label: "Pronunciamiento sobre el Uso de IA", url: ENLACES_OFICIALES.pronunciamientoIA }
+        { label: "Reglamento de Tesis de Grado de Maestrías", url: ENLACES_OFICIALES.reglamentoTesis, esPdf: true },
+        { label: "Pronunciamiento sobre el Uso de IA", url: ENLACES_OFICIALES.pronunciamientoIA, esPdf: false }
       ]);
     }
 
@@ -3133,7 +3809,7 @@
         maestria: MAESTRIA_SUPPLY,
         firstLoginWithCode: Boolean(opts.firstLoginWithCode)
       };
-      registrarVistaPlataforma(codigoAlumno);
+      registrarVistaPlataforma(codigoAlumno, nombreAlumno);
 
       const noticeEl = document.getElementById("web-reset-notice");
       if (noticeEl) {
@@ -3146,16 +3822,22 @@
       document.getElementById("portal-app").classList.add("active");
 
       document.getElementById("top-program-name").textContent = PROGRAMA_OBJETIVO;
-      document.getElementById("top-student-info").textContent = nombreAlumno;
+      document.getElementById("top-student-info").textContent = `${nombreAlumno} · ${PORTAL_GENERAL_NOMBRE}`;
 
       document.getElementById("hero-tag").textContent = MAESTRIA_SUPPLY.tag;
       document.getElementById("hero-title").textContent = PROGRAMA_OBJETIVO;
 
-      document.getElementById("hero-direct-actions").innerHTML = `
-        <a class="btn-direct" href="${ENLACES_OFICIALES.calendarioAcademico}" target="_blank" rel="noopener noreferrer">Calendario Académico ↗</a>
-        <a class="btn-secondary-light" href="${ENLACES_OFICIALES.reglamentoGeneral}" target="_blank" rel="noopener noreferrer">Reglamento General ↗</a>
-        <a class="btn-secondary-light" href="${ENLACES_OFICIALES.tramitesRegistros}" target="_blank" rel="noopener noreferrer">Registros ESAN ↗</a>
+      const heroActionsEl = document.getElementById("hero-direct-actions");
+      heroActionsEl.innerHTML = `
+        <a class="btn-direct" data-hero-doc="Calendario Académico" data-hero-pdf="false" href="${ENLACES_OFICIALES.calendarioAcademico}" target="_blank" rel="noopener noreferrer">Calendario Académico ↗</a>
+        <a class="btn-secondary-light" data-hero-doc="Reglamento General de Maestrías" data-hero-pdf="true" href="${ENLACES_OFICIALES.reglamentoGeneral}" target="_blank" rel="noopener noreferrer">Reglamento General (PDF) ↗</a>
+        <a class="btn-secondary-light" data-hero-doc="Trámites con Registros ESAN" data-hero-pdf="false" href="${ENLACES_OFICIALES.tramitesRegistros}" target="_blank" rel="noopener noreferrer">Registros ESAN ↗</a>
       `;
+      heroActionsEl.querySelectorAll("a").forEach(a => {
+        a.addEventListener("click", () => {
+          registrarAperturaPdfODocumento(a.dataset.heroDoc || a.textContent.trim(), a.href, a.dataset.heroPdf === "true");
+        });
+      });
 
       document.getElementById("card-alumno").textContent = studentConNombre.nombre || "Alumno matriculado";
       document.getElementById("card-correo").textContent = studentConNombre.correo || "—";
@@ -3278,6 +3960,11 @@
           a.rel = "noopener noreferrer";
           a.className = "bot-inline-link";
           a.textContent = match[1];
+          const linkTitle = match[1];
+          const linkHref = match[2];
+          a.addEventListener("click", () => {
+            registrarAperturaPdfODocumento(linkTitle, linkHref, /\.pdf(\?|$)/i.test(linkHref));
+          });
           containerEl.appendChild(a);
           lastIndex = match.index + match[0].length;
         }
@@ -3311,7 +3998,7 @@
 
     function responderAgenteLocal(pregunta) {
       if (!currentSession) {
-        return { text: "Inicia sesión para consultar información de la Maestría en Supply Management.", sectionId: "" };
+        return { text: "Inicia sesión para consultar información de la Maestría en Supply Chain Management.", sectionId: "" };
       }
 
       const plan = PLAN_SUPPLY;
@@ -3573,15 +4260,17 @@
       if (normalizarCorreoAdmin(rawUser) === normalizarCorreoAdmin(ADMIN_EMAIL)) {
         if (rawPass === ADMIN_PASSWORD) {
           isAdminSession = true;
-          const adminUser = {
-            codigo: "ADMIN-ESAN",
-            correo: ADMIN_EMAIL,
-            nombre: "Administración · Maestrías Especializadas",
-            promocion: "Admin",
-            maestria: PROGRAMA_OBJETIVO
+          currentSession = {
+            student: {
+              codigo: "ADMIN-ESAN",
+              correo: ADMIN_EMAIL,
+              nombre: "Administración · Maestrías Especializadas",
+              promocion: "Admin",
+              maestria: PROGRAMA_OBJETIVO
+            },
+            maestria: MAESTRIA_SUPPLY
           };
-          openPortal(adminUser, MAESTRIA_SUPPLY, { firstLoginWithCode: false, isAdmin: true });
-          abrirPanelAdmin();
+          mostrarVistaAdministrador();
           return;
         } else {
           errBox.textContent = "Contraseña incorrecta para la cuenta administrativa.";
@@ -3788,23 +4477,23 @@
     });
 
     async function consultarAsistente(pregunta) {
-      const userId = currentSession?.student?.codigo || currentSession?.student?.correo || "anonimo";
+      const correoActual = String(currentSession?.student?.correo || "").trim();
+      const codigoActual = String(currentSession?.student?.codigo || "").trim();
+      const userId = codigoActual || correoActual || "anonimo";
       registrarPreguntaFrecuente(pregunta, userId);
 
       const localResp = responderAgenteLocal(pregunta);
-      if (localResp && localResp.sectionId) {
-        navegarASeccion(localResp.sectionId, "");
-      }
 
-      if (window.location.protocol !== "file:") {
+      if (window.location.protocol !== "file:" && correoActual && codigoActual) {
         try {
           const resp = await fetch(`${API_BASE}/api/chat`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
+              correo: correoActual,
+              codigo: codigoActual,
               pregunta,
-              maestria: PROGRAMA_OBJETIVO,
-              alumno: currentSession?.student || null
+              coordinador: currentSession?.maestria?.coordinador || null
             })
           });
           if (resp.ok) {
@@ -3816,7 +4505,9 @@
         } catch (_) {}
       }
 
-      return localResp ? localResp.text : "Consulta sobre: originalidad/similitud de tesis, VB del asesor, retiro de curso, reincorporación, traslado interno, postergación, segundo idioma, matrícula extemporánea, curso desaprobado o reconsideración de nota.";
+      return localResp
+        ? localResp.text
+        : "Consulta sobre: originalidad/similitud de tesis, VB del asesor, retiro de curso, reincorporación, traslado interno, postergación, segundo idioma, matrícula extemporánea, curso desaprobado o reconsideración de nota.";
     }
 
     async function enviarPreguntaBot(q) {
